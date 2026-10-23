@@ -1,1597 +1,2515 @@
 import { StaticTranslations } from "../translations";
+import { TESTIMONIAL_TOPICS } from "../../data/testimonialTopics";
+
+// Konu Çeviri Sözlüğü (Topic Translations Mapping in Turkish)
+const TOPIC_TRANSLATIONS_TR: Record<string, string> = {
+  "All": "Tümü",
+  "Addiction": "Bağımlılık",
+  "ADHD": "DEHB (Dikkat Eksikliği ve Hiperaktivite)",
+  "Aggression": "Saldırganlık ve Öfke",
+  "Agitation": "Huzursuzluk ve Ajitasyon",
+  "Alertness": "Zindelik ve Uyanıklık",
+  "Allergies": "Alerjiler",
+  "Anger": "Öfke ve Hiddet",
+  "Ankle Ache": "Ayak Bileği Ağrısı",
+  "Anxiety": "Kaygı ve Endişe",
+  "Anxity": "Anksiyete ve Tedirginlik",
+  "Arguing": "Tartışma Eğilimi",
+  "Attention": "Dikkat ve Odaklanma",
+  "Autism": "Otizm Desteği",
+  "Back pain": "Sırt ve Bel Ağrısı",
+  "Balance": "Denge ve Uyum",
+  "Behavioral patterns": "Davranış Kalıpları",
+  "Bitterness": "Kırgınlık ve Küskünlük",
+  "Bloating": "Şişkinlik",
+  "Blood pressure": "Kan Basıncı / Tansiyon",
+  "Blood sugar": "Kan Şekeri",
+  "Body aches": "Vücut Ağrıları",
+  "Body itching": "Vücut Kaşıntısı",
+  "Breathing difficulty": "Nefes Darlığı",
+  "Calm": "Huzur",
+  "Calmness": "Sakinlik",
+  "Cold": "Soğuk Algınlığı",
+  "Concentration": "Konsantrasyon",
+  "Confidence": "Özgüven",
+  "Confusion": "Kafa Karışıklığı",
+  "Consultation": "Danışmanlık",
+  "Control": "Özdenetim",
+  "Course": "Terapi Süreci",
+  "Covid": "Kovid İyileşme Süreci",
+  "CP": "Serebral Palsi (CP)",
+  "Crying": "Ağlama Nöbetleri",
+  "Dementia": "Demans",
+  "Depression": "Depresyon",
+  "Detachment": "Kabullenme ve Serbest Bırakma",
+  "Diabetes": "Diyabet",
+  "Disinterested": "İlgisizlik ve İsteksizlik",
+  "Disrespect": "Saygısızlık",
+  "Emergency": "Acil Durum ve Kriz Desteği",
+  "Emoions": "Duygular",
+  "Emotion": "Duygu",
+  "Emotional connection": "Duygusal Bağ",
+  "Emotional Imbalance": "Duygusal Dengesizlik",
+  "Emotions": "Duygular",
+  "Enthusiastic": "Coşku ve İstek",
+  "Epilepsy": "Epilepsi",
+  "Exhaustion": "Tükenmişlik ve Yorgunluk",
+  "Extra marital affair": "İlişki Sorunları",
+  "Extreme stress": "Aşırı Stres",
+  "Facial patches": "Yüz Lekeleri",
+  "Fear": "Korku",
+  "Fears": "Korkular",
+  "Fever": "Ateş",
+  "Food poisoning": "Gıda Zehirlenmesi",
+  "Grateful": "Minnettarlık",
+  "Guilt": "Suçluluk Duygusu",
+  "Hair loss": "Saç Dökülmesi",
+  "Hairfall": "Saç Dökülmesi",
+  "Happiness": "Mutluluk ve Yaşam Sevinci",
+  "Headache": "Baş Ağrısı",
+  "Hyper": "Hiperaktivite",
+  "Illusion": "Yanılsama ve Kuruntular",
+  "Impatient": "Sabırsızlık",
+  "Improve cource": "Süreç İçinde İyileşme",
+  "Insomnia": "Uykusuzluk (İnsomnia)",
+  "Interactive": "Etkileşim",
+  "Kidney stone": "Böbrek Taşı",
+  "Knee arthritis": "Diz Kireçlenmesi (Artrit)",
+  "Knee operation": "Diz Ameliyatı",
+  "Lack of motivation": "Motivasyon Eksikliği",
+  "Loss of cartilage": "Kıkırdak Kaybı",
+  "Low BP": "Düşük Tansiyon",
+  "Low confidence": "Özgüven Eksikliği",
+  "Maigrain": "Migren",
+  "Medicine": "İlaç ve Tedavi",
+  "Menopause": "Menopoz",
+  "Mental issues": "Zihinsel ve Ruhsal Sorunlar",
+  "Migraine": "Migren",
+  "Mouth burning sensation": "Ağızda Yanma Hissi",
+  "Mouth swollen": "Ağız Şişmesi",
+  "Negativity": "Olumsuzluk ve Karamsarlık",
+  "Not Stepping": "Harekete Geçememe / Tıkanıklık",
+  "OCD": "OKB (Obsesif Kompulsif Bozukluk)",
+  "Overtired": "Aşırı Yorgunluk",
+  "Pain": "Ağrı ve Sızı",
+  "Panic attacks": "Panik Ataklar",
+  "Past trauma": "Geçmiş Travmalar",
+  "Patience": "Sabır",
+  "Physical issues": "Fiziksel Rahatsızlıklar",
+  "Positive": "Pozitiflik",
+  "Quick response": "Hızlı Sonuç",
+  "Regret": "Pişmanlık",
+  "Relationship issues": "İlişki Problemleri",
+  "Relationship probelms": "İlişki Sorunları",
+  "Remedies": "Doğal Çözümler ve Kürler",
+  "Remedy": "Doğal Çözüm / Öz",
+  "Remedy result": "Tedavi Sonucu",
+  "Rescue": "Acil Kurtarma / İlk Destek",
+  "Rescue remedy": "Rescue Remedy (Acil Durum Kürü)",
+  "Rude": "Kırıcılık ve Sertlik",
+  "Running nose": "Burun Akıntısı",
+  "Sadness": "Hüzün ve Keder",
+  "Screen addiction": "Ekran Bağımlılığı",
+  "Self doubt": "Kendinden Şüphe Etme",
+  "Severe grief": "Derin Yas ve Acı",
+  "Shame": "Utanç",
+  "Shock": "Şok ve Sarsıntı",
+  "Shouting": "Bağırma ve Öfke Patlaması",
+  "Sleep": "Uyku",
+  "Sleep disorder": "Uyku Bozukluğu",
+  "Sleep issue": "Uyku Problemi",
+  "Sleep issues": "Uyku Sorunları",
+  "Sneezing": "Hapşırma",
+  "Stomach pain": "Mide Ağrısı",
+  "Stress": "Stres ve Gerginlik",
+  "Studies": "Ders ve Sınav Stresi",
+  "Stuttering": "Kekemelik",
+  "Sulking": "Küsme ve Alınganlık",
+  "Surgery": "Ameliyat Süreci",
+  "Swelling, tiredness": "Şişlik ve Yorgunluk",
+  "Teeth removal": "Diş Çekimi",
+  "Throat congestion": "Boğaz Tıkanıklığı / Balgam",
+  "Throat pain": "Boğaz Ağrısı",
+  "Thyroid": "Tiroid",
+  "Trauma": "Travma",
+  "Travel anxiety": "Seyahat Kaygısı",
+  "Trembling": "Titreme",
+  "Urinary incontinence": "İdrar Kaçırma",
+  "Vomiting": "Kusma",
+  "Weakness": "Halsizlik ve Güçsüzlük",
+  "Weight loss": "Kilo Kaybı",
+  "Worry": "Endişe ve Kaygı"
+};
 
 export const translations: StaticTranslations = {
   "navbar": {
-    "home": "Anasayfa",
+    "home": "Ana Sayfa",
     "export": "İhracat",
     "therapy": "Terapi",
     "contact": "İletişim",
-    "admin": "Yönetim",
+    "myBookings": "Randevularım",
+    "admin": "Yönetici",
     "console": "Konsol",
     "language": "Dil",
-    "selectLanguage": "Kutsal Dil Seçimi",
+    "selectLanguage": "Kutsal Dili Seçin",
     "subTitle": "Tarım & Aura Kliniği",
-    "searchPlaceholder": "Dil arayın...",
-    "myBookings": "My Bookings",
-    "toggleMenu": "Toggle navigation scope",
-    "adminTitle": "Administrator Control Board"
+    "searchPlaceholder": "Dil ara...",
+    "toggleMenu": "Gezinme menüsünü aç/kapat",
+    "adminTitle": "Yönetici Kontrol Paneli"
   },
   "footer": {
-    "desc": "Kurumsal tarımsal tedarik zinciri ve küresel baharat dağıtımını, seçkin kuantum ses ve floral biyo-frekans sağlık klinikleriyle birleştiren, yüksek titreşimli elit bir ekosistem.",
+    "desc": "Kurumsal tarımsal tedarik zinciri ve küresel baharat ihracatını üst düzey kuantum ses ve çiçeksel biyofrekans sağlık klinikleriyle birleştiren seçkin, yüksek titreşimli ekosistem.",
     "agriTitle": "Tarımsal Bölüm",
-    "wellnessTitle": "Sağlık Bölümü",
-    "corpTitle": "Kurumsal Ofis",
+    "wellnessTitle": "Sağlık ve Terapi Bölümü",
+    "corpTitle": "Kurumsal Merkez",
     "agriLink1": "Seçkin Baharatlar & Mutfak Mücevherleri",
-    "agriLink2": "Saflaştırılmış Himalaya Shilajit Reçinesi",
+    "agriLink2": "Arındırılmış Himalaya Şilajit Reçinesi",
     "agriLink3": "Saf Organik Aromaterapi Özleri",
-    "agriLink4": "Özel Fitosaniter Sertifikasyon",
+    "agriLink4": "Özel Bitki Sağlığı (Fitossaniter) Sertifikasyonu",
     "agriStatus": "● %100 İzlenebilirlik Denetimli",
-    "wellnessLink1": "Edward Bach Floral Danışmanlıkları",
-    "wellnessLink2": "Usui Reiki Kromatik Uyum",
-    "wellnessLink3": "432Hz Kuvars Polifonik Akort",
-    "wellnessLink4": "Özel Rezidans Oturumu Planlayın",
+    "wellnessLink1": "Bach Çiçekleri Terapisi",
+    "wellnessLink2": "Rekkhanoho Terapisi",
+    "wellnessLink3": "432Hz Kuvars Polifonik Uyumlamaları",
+    "wellnessLink4": "Özel Rezidans Seansı Ayarlayın",
     "corpOffice": "Küresel Ticaret Ofisi:",
-    "corpSanctuary": "Sağlık Sığınağı:",
+    "corpSanctuary": "Sağlık ve Şifa Sığınağı:",
     "rights": "Tüm hakları saklıdır. Tescilli Ticari Kuruluş.",
-    "myBookings": "My Bookings",
-    "badgeApeda": "APEDA CERTIFIED",
-    "badgeFssai": "FSSAI STANDARD EXPORT",
-    "badgeUsda": "USDA ORGANIC compliant"
+    "myBookings": "Randevularım",
+    "badgeApeda": "APEDA SERTİFİKALI",
+    "badgeFssai": "FSSAI STANDART İHRACAT",
+    "badgeUsda": "USDA ORGANIC UYUMLU"
   },
   "home": {
-    "heroTitle": "Küresel Ticaret ve Bütünsel İyileşmenin Yakınsaması",
-    "heroSubtitle": "Dharaaveda, birinci sınıf tarımsal tedarik zincirlerini onarıcı enerjik terapilerle uyumlu hale getiriyor.",
+    "heroTitle": "Küresel Ticaret ile Bütünsel Şifanın Buluştuğu Nokta",
+    "heroSubtitle": "Dharaaveda, üst düzey tarımsal tedarik zincirlerini yenileyici enerjetik terapilerle uyum içinde buluşturur.",
     "ctaExports": "İhracatı Keşfedin",
     "ctaTherapies": "Terapileri Keşfedin",
-    "aboutTitle": "Dünyanın Ödül ve Bireysel İyileşme Arasında Köprü Kurmak",
-    "aboutSubtitle": "ÇİFT BÖLÜM FELSEFEMİZ",
-    "aboutDesc1": "Dharaaveda, uluslararası ticaret ve bütünsel sağlıklı yaşamın kesiştiği noktada faaliyet göstermektedir. Gerçek refahın hem küresel hem de son derece kişisel olduğuna inanıyoruz.",
-    "aboutDesc2": "Tarım Bölümümüz, birinci sınıf baharatları ve kurutulmuş ürünleri dünya çapında dağıtmak için doğrudan organik küçük mülklerle ortaklık yapmaktadır. Aynı zamanda Terapi Bölümümüz Wayanad'da sinir sistemi dengesini ve hücresel canlılığı yeniden sağlamak için elektromanyetik sessiz sığınaklar inşa ediyor.",
+    "aboutTitle": "Toprağın Bereketini Bireysel İyileşmeyle Birleştiriyoruz",
+    "aboutSubtitle": "İKİ SÜTUNLU FELSEFEMİZ",
+    "aboutDesc1": "Dharaaveda Global Exim, doğadan ilham alan bütünsel sağlığı teşvik ederken, en yüksek kalitedeki Hint tarım ürünlerini uluslararası pazarlara sunmaya adanmıştır. Uluslararası kalite standartlarını karşılayan etik kaynaklı baharatlar, kurutulmuş sebzeler, meyve ve sebze tozları, şifalı otlar, darı, pirinç, gıda bileşenleri ve katma değerli ürünler konusunda uzmanız.",
+    "aboutDesc2": "Küresel ihracat faaliyetlerimizin yanı sıra bütünsel sağlık bölümümüz, fiziksel, duygusal ve zihinsel refahı destekleyen doğal şifa terapileri sunmaktadır. Bach Çiçek Terapisi, sesle şifa, meditasyon, enerji şifası, farkındalık ve diğer bütünsel esenlik uygulamalarıyla bireylerin dengelerini bulmalarına ve daha sağlıklı bir yaşam sürmelerine yardımcı oluyoruz. Kaliteye, sürdürülebilirliğe ve esenliğe olan bağlılığımız dünya çapındaki topluluklar için değer yaratır.",
     "showcaseTitle": "Bölümlerimizi Keşfedin",
-    "showcaseSubtitle": "Özel alanlarımıza girmek için bir sektör seçin",
+    "showcaseSubtitle": "Uzmanlaşmış alanlarımıza adım atmak için bir bölüm seçin",
+
     "exportCardTitle": "İhracat Bölümü",
-    "exportCardDesc": "Hindistan'ın derin botanik çiftliklerini birinci sınıf küresel eczaneler, kozmetik mağazaları ve gıda ithalatçılarıyla birleştirmek. Mutlak bitki sağlığı uyumluluğu altında gönderilen birinci sınıf baharatlar, tahıllar ve adaptojenik özler.",
-    "exportHighlight1": "APEDA ve SGS Sertifikalı",
-    "exportHighlight2": "Doğrudan çiftlik kaynak kullanımı",
-    "exportHighlight3": "Küresel deniz ve hava rotası",
-    "exportHighlight4": "Toplu özel ambalaj",
+    "exportCardSubtitle": "Küresel Kurumsal Ticaret",
+    "exportCardBadge": "KÜRESEL TEDARİK ZİNCİRİ",
+    "exportCardDesc": "Dharaaveda Global Exim, üstün kaliteli Hint tarım, gıda, sağlık ve Panchgavya ürünleri için güvenilir küresel tedarik ortağınızdır. Tane baharatlar, baharat karışımları, kurutulmuş sebzeler, egzotik taze sebzeler, otlar, meyve ve sebze tozları, darı, pirinç, gıda bileşenleri, atıştırmalıklar, katma değerli gıda ürünleri ve otantik Panchgavya ürünlerini uluslararası pazarlara sunmak için sertifikalı çiftçiler, üreticiler ve kooperatiflerle iş birliği yapıyoruz. Her sevkiyat sorumlu bir şekilde tedarik edilir, gerektiğinde NABL akreditasyonlu laboratuvarlarca test edilir ve uluslararası gıda güvenliği ve ihracat standartlarını karşılar; küresel tedarik zinciri boyunca güvenilirlik, izlenebilirlik ve mükemmellik sağlar.",
+
+    "exportCardHighlight1": "APEDA Tescilli İhracatçı",
+    "exportCardHighlight2": "FSSAI Lisanslı İhracatçı",
+    "exportCardHighlight3": "IEC & GST Uyumlu",
+    "exportCardHighlight4": "NABL Laboratuvarında Test Edilmiş Ürünler",
+    "exportCardHighlight5": "İhracat Dokümantasyon Desteği",
+    "exportCardHighlight6": "Özel Özel Marka (Private Label) & OEM Ambalajı",
+    "exportCardHighlight7": "Deniz, Hava ve Çok Modlu Lojistik",
+    "exportCardHighlight8": "Küresel Kalite Güvencesi",
+    "exportCardHighlight9": "Sürdürülebilir & Etik Tedarik",
+    "exportCardHighlight10": "Toptan & Perakende Ambalaj Çözümleri",
+
+    "exportHighlight1": "APEDA & SGS Sertifikalı",
+    "exportHighlight2": "Doğrudan Çiftlikten Tedarik",
+    "exportHighlight3": "Küresel Deniz ve Hava Taşımacılığı Güzergahları",
+    "exportHighlight4": "Özel Dökme Ambalajlama",
+
     "exportCardBtn": "İhracat Hizmetlerini Görüntüle",
     "therapyCardTitle": "Terapi Bölümü",
-    "therapyCardDesc": "Biyolojik alanınızı uyumlu hale getirin, derin yaşam döngüsü travmasını temizleyin ve mutlak bedensel huzuru yeniden sağlayın. Çiçek özlerini, Reiki çakra hizalamasını ve polifonik kuvars sesi şifasını harmanlayan kapsamlı danışmanlık.",
-    "therapyHighlight1": "Bach Çiçek Terapisi",
-    "therapyHighlight2": "Usui Reiki Hizalanması",
-    "therapyHighlight3": "Duygusal Sağlık",
-    "therapyHighlight4": "432Hz Sesle İyileşme",
-    "therapyCardBtn": "Terapi Hizmetlerini Görüntüle",
+
+    "therapyCardSubtitle": "Yenileyici & Bütünsel Esenlik",
+
+    "therapyCardBadge": "BİYOFİLD UYUMLAMASI",
+
+    "therapyCardDesc":
+      "Bütünsel esenliğe nazik ve kişiselleştirilmiş bir yaklaşımla içsel dengeyi, duygusal hafifliği ve daha derin bir zindelik hissini yeniden kazanın.",
+
+    "therapyCardDesc2":
+      "Sağlık seanslarımız, köklü kadim bilgeliği çağdaş esenlik uygulamalarıyla kusursuzca harmanlayarak rahatlama, öz farkındalık, duygusal berraklık, bilinçli tefekkür ve kişisel yenilenme için sakin ve destekleyici bir ortam sunar.",
+
+    "therapySectionTitle": "Terapilerimiz",
+
+    "therapyHighlight1": "Bach Çiçekleri Terapisi",
+
+    "therapyHighlight1Desc":
+      "Bireysel ihtiyaçlara göre uyarlanmış; duygusal dengeyi, öz farkındalığı ve içsel huzuru destekleyen kişiye özel çiçek özleri danışmanlığı.",
+
+    "therapyHighlight2": "Duygusal Esenlik Seansları",
+
+    "therapyHighlight2Desc":
+      "Duygusal tefekkür, derinlemesine öz anlayış, gevşeme ve içsel uyum için güvenli bir alan yaratan kişiselleştirilmiş ve destekleyici seanslar.",
+
+    "therapyHighlight3": "Rekkhanho Sağlık Terapisi",
+
+    "therapyHighlight3Desc":
+      "Derin rahatlama, bilinçli beden farkındalığı ve genel denge ile canlılığı geliştirmeye odaklanan geleneksel bir esenlik uygulaması.",
+
+    "therapyCardBtn": "Sağlık Hizmetlerini Keşfedin",
     "whyTitle": "Neden Dharaaveda'yı Seçmelisiniz?",
-    "whySubtitle": "Lojistik ve sağlıklı yaşamda tavizsiz standartlar",
+    "whySubtitle": "Lojistikte ve Esenlikte Tavizsiz Standartlar",
     "whyTrustTitle": "Mutlak Güven",
-    "whyTrustDesc": "Tam şeffaflık, bitki sağlığına tam uyumluluk ve sertifikalı gizlilik protokolleri.",
+    "whyTrustDesc": "Eksiksiz şeffaflık, titiz bitki sağlığı uyumu ve sertifikalı gizlilik protokolleri.",
     "whyQualityTitle": "Vedik Kalite",
-    "whyQualityDesc": "Doğrudan çiftlikten limana izlenebilirlik ve özel formüle edilmiş biyo-frekans çözümleri.",
-    "whyExpertiseTitle": "Kanıtlanmış Uzmanlık",
-    "whyExpertiseDesc": "Nesiller boyu süren tarımsal miras, sertifikalı enerjik uygulayıcılarla eşleşiyor.",
+    "whyQualityDesc": "Çiftlikten limana doğrudan izlenebilirlik ve özel biyofrekans şifa özleri.",
+    "whyExpertiseTitle": "Köklü Uzmanlık",
+    "whyExpertiseDesc": "Sertifikalı enerji terapistleri ile bir araya gelen nesiller boyu tarım geleneği.",
     "whyReachTitle": "Küresel Erişim",
-    "whyReachDesc": "Reliable freight shipping lanes delivering to leading importers in 34+ countries.",
+    "whyReachDesc": "34'ten fazla ülkedeki önde gelen ithalatçılara hizmet veren güvenilir deniz kargo hatları.",
     "whyHolisticTitle": "Bütünsel Sağlık",
-    "whyHolisticDesc": "Saf, doğal dağ sığınaklarında derin hücresel şifa.",
-    "highlightsTitle": "Öne Çıkanlar",
-    "highlightsSubtitle": "Faaliyetlerimizin temel odak alanları",
-    "exportHighlightTitle": "İhracat Bölümü Odak Noktası",
-    "therapyHighlightTitle": "Terapi Bölümü Odak Noktası",
-    "highlightsExport1": "Tarım Ürünleri",
+    "whyHolisticDesc": "Bozulmamış dağ sığınaklarında derin hücresel yenilenme.",
+    "highlightsTitle": "Öne Çıkan Başlıklar",
+    "highlightsSubtitle": "Faaliyet alanlarımızın temel odak noktaları",
+    "exportHighlightTitle": "İhracat Bölümü Odağı",
+    "therapyHighlightTitle": "Terapi Bölümü Odağı",
+    "highlightsExport1": "Tarımsal Ürünler",
     "highlightsExport1Desc": "Elle hasat edilmiş Cavendish muzları, Alphonso mangoları ve organik şeker kamışı özleri.",
-    "highlightsExport2": "Elit Baharatlar",
-    "highlightsExport2Desc": "Salem zerdeçalı, koyu kakule, Guntur biberi ve Malabar karabiberi.",
+    "highlightsExport2": "Seçkin Baharatlar",
+    "highlightsExport2Desc": "Salem zerdeçalı, dolgun kakule, Guntur acı biberi ve Malabar tane karabiberi.",
     "highlightsExport3": "Kurutulmuş Ürünler",
-    "highlightsExport3Desc": "Düşük sıcaklıkta soğan gevreği, püskürtülerek kurutulmuş domates ve pancar tozları.",
+    "highlightsExport3Desc": "Düşük sıcaklıkta kurutulmuş soğan pulları, püskürtmeyle kurutulmuş domates ve pancar tozları.",
     "highlightsExport4": "Küresel Lojistik",
-    "highlightsExport4Desc": "Özel vakum bariyeri yalıtımı, SGS sertifikaları ve özel bağlantı noktası dosyaları.",
-    "highlightsTherapy1": "Bach Çiçek Terapisi",
-    "highlightsTherapy1Desc": "Aktif bilişsel stres ve sinir salımı için seçilmiş özel sıvı ilaçlar.",
-    "highlightsTherapy2": "Rekkhanoho / Reiki",
-    "highlightsTherapy2Desc": "Non-invazif biyoalan çakra dengelemesi ve kromatik enerji alanı restorasyonu.",
-    "highlightsTherapy3": "Duygusal Sağlık",
-    "highlightsTherapy3Desc": "Yaşam tarzı yorgunluğunu ortadan kaldırmak için tasarlanmış sinir sistemi iyileşme protokolleri.",
+    "highlightsExport4Desc": "Özel vakumlu mühürleme, SGS denetimleri ve uçtan uca liman gümrükleme desteği.",
+    "highlightsTherapy1": "Bach Çiçekleri Terapisi",
+    "highlightsTherapy1Desc": "Bilişsel stres ve nöronal rahatlama için kalibre edilmiş özel hazırlanmış sıvı özler.",
+    "highlightsTherapy2": "Rekkhanoho",
+    "highlightsTherapy2Desc": "Nazik biyofield çakra hizalaması ve kromatik enerji alanı uyumlaması.",
+    "highlightsTherapy3": "Duygusal Esenlik",
+    "highlightsTherapy3Desc": "Kronik tükenmişlik durumlarını çözmek için yapılandırılmış sinir sistemi restorasyon protokolleri.",
     "highlightsTherapy4": "Enerji Şifası",
-    "highlightsTherapy4Desc": "Elektromanyetik içermeyen odalar içinde 432Hz polifonik kuvars şarkı söyleyen ses uyumları.",
-    "statsTitle": "Operasyonel Ayak İzimiz",
-    "statsSubtitle": "Küresel etkimizi ve klinik başarımızı ölçmek",
+    "highlightsTherapy4Desc": "Elektromanyetik korumalı alanlarda 432Hz polifonik kuvars çanak uyumlamaları.",
+    "statsTitle": "Operasyonel Varlığımız",
+    "statsSubtitle": "Küresel etkimizin ve iyileşme sonuçlarımızın ölçümü",
     "statCountries": "Hizmet Verilen Ülkeler",
     "statProducts": "Ürün Kategorileri",
-    "statSessions": "Terapi Seansları",
+    "statSessions": "Tamamlanan Seanslar",
     "statSatisfaction": "Müşteri Memnuniyeti",
-    "testimonialsTitle": "Rezonans Sesleri",
-    "testimonialsSubtitle": "Ticari ortaklarımızdan ve kutsal alan ziyaretçilerimizden geri bildirimler",
+    "testimonialsTitle": "Rezonansın Sesleri",
+    "testimonialsSubtitle": "Ticari ortaklarımızdan ve terapi konuklarımızdan geri bildirimler",
     "ctaTitle": "Yolculuğunuza Başlayın",
-    "ctaSubtitle": "Özel bölüm masalarımızla bağlantı kurun",
+    "ctaSubtitle": "Uzmanlaşmış bölümlerimizle bağlantı kurun",
     "ctaExportBoxTitle": "İhracat Çözümleri mi Arıyorsunuz?",
-    "ctaExportBoxDesc": "Toplu konteyner sözleşmeleri, özelleştirilmiş paketleme veya lojistik uyumluluğu için Emtia Arbitraj masamızla bağlantı kurun.",
-    "ctaExportBoxBtn": "İhracat Masası ile konuşun",
-    "ctaTherapyBoxTitle": "Bütünsel Şifa mı arıyorsunuz?",
-    "ctaTherapyBoxDesc": "Özel bir danışmanlık randevusu alın veya biyolojik alan uyumu için Wayanad dağ sığınağımızda bir villada konaklama rezervasyonu yapın.",
-    "ctaTherapyBoxBtn": "Kitap Sığınağı Alımı"
+    "ctaExportBoxDesc": "Büyük ölçekli konteyner sözleşmeleri, özel ambalajlama veya lojistik süreçler için emtia ticareti masamızla iletişime geçin.",
+    "ctaExportBoxBtn": "İhracat Masasına Ulaşın",
+    "ctaTherapyBoxTitle": "Bütünsel Şifa mı Arıyorsunuz?",
+    "ctaTherapyBoxDesc": "Özel bir danışmanlık planlayın veya biyofrekans uyumlaması için Wayanad'daki dağ sığınağımızda bir villa konaklaması ayırtın.",
+    "ctaTherapyBoxBtn": "Sığınak Başvurusu Yapın"
   },
   "export": {
     "division": "Uluslararası Ticaret Bölümü",
-    "heroTitle": "Seçkin Ürün Lojistiği",
-    "heroDesc": "DharaAveda, derin Hint bitki çiftliklerini küresel eczaneler, kozmetik evleri ve gıda ithalatçıları ile buluşturur. Sistemlerimiz, otantik Himalaya shilajit, dolgun kakule, vetiver baz yağları ve adaptojenik özlerin mutlak fitosaniter uyumluluk altında izlenebilir dökme nakliyesini garanti eder.",
-    "apedaAuth": "APEDA Yetkili",
-    "sgsPurity": "SGS Saflık Laboratuvarı Onaylı",
-    "cargoTransit": "KÜRESEL KARGO NAKLİYESİ",
+    "heroTitle": "KÜRESEL TEDARİK ZİNCİRİNDE MÜKEMMELLİK",
+    "heroDesc": "Dharaaveda Global Exim, birinci sınıf tarım ürünleri, gıda bileşenleri ve doğal sağlık ürünlerini dünya çapındaki müşterilere ihraç etme konusunda uzmanlaşmıştır. Tedarik, kalite güvencesi ve lojistikten oluşan entegre ağımız; güvenilir sevkiyatlar, uçtan uca izlenebilirlik ve uluslararası ticaret ve gıda güvenliği standartlarına tam uyum sağlar.",
+    "apedaAuth": "Etik Tedarik",
+    "sgsPurity": "Küresel Lojistik",
+    "cargoTransit": "KÜRESEL KARGO TRANSİTİ",
     "cargoDesc": "Deniz & Hava Taşımacılığı Rotaları",
     "secure": "GÜVENLİ",
     "catalogue": "DİNAMİK KATALOG",
     "selectGoods": "Tarımsal Ürünleri Seçin",
     "searchPlaceholder": "Kategori veya ürün arayın...",
-    "noMatch": "Parametrelerinize uygun kategori veya ürün bulunamadı.",
-    "adjustSearch": "Arama sorgunuzu değiştirmeyi deneyin.",
-    "freightNetworks": "Küresel Navlun Ağları",
-    "operationsTitle": "Dürüstlük Üzerine Kurulu Ticari Operasyonlar",
-    "sgsTitle": "Tam SGS Doğrulaması",
-    "sgsDesc": "Her parti, gaz kromatografisi ve analitik saflık testlerinden geçer. Fitosaniter uyum, liman gümrüklerinde sorunsuz bir rotayı garanti eder.",
-    "isoTitle": "ISO Karşılıklı Standart",
-    "isoDesc": "Titiz uluslararası hijyen kuralları altında faaliyet gösteriyoruz. Vakumlu paketleme, taşıma sırasında kozmik UV ışınlarını bloke ederek tazeliği korur.",
-    "originTitle": "Wayanad Doğrudan Menşei",
-    "originDesc": "Baharat çiftliğimiz, gereksiz aracıları ortadan kaldırarak yerel Vedik küçük ölçekli çiftçilere doğrudan adil ücret ödenmesini sağlar.",
+    "noMatch": "Kriterlerinize uyan kategori veya ürün bulunamadı.",
+    "adjustSearch": "Arama teriminizi değiştirmeyi deneyin.",
+    "freightNetworks": "Küresel Kargo Ağları",
+    "operationsTitle": "Dürüstlük ve Güven Üzerine Kurulu Ticaret",
+    "sgsTitle": "Kapsamlı SGS Doğrulaması",
+    "sgsDesc": "Her parti gaz kromatografisi ve saflık testlerinden geçer. Bitki sağlığı uyumu, limanlarda sorunsuz gümrük geçişini garanti eder.",
+    "isoTitle": "Karşılıklı ISO Standartları",
+    "isoDesc": "Katı uluslararası hijyen standartlarına göre çalışılır. Vakumlu ambalajlar UV ışınlarını engeller ve nakliye süresince tazeliği korur.",
+    "originTitle": "Doğrudan Wayanad Menşei",
+    "originDesc": "Baharat tarlalarımız aracıları ortadan kaldırarak doğrudan yerel Vedik çiftçilere adil getiri sağlar.",
     "fastTrack": "HIZLI TEKLİF",
-    "speakArbitrage": "Emtia Arbitraj masamızla görüşün",
-    "arbitrageDesc": "Özel nem içeriği, yüksek tonaj veya deniz konteyneri nakliye sözleşmelerine mi ihtiyacınız var? Öncelikli ticaret yönetimi için doğrudan bağlantı kurun.",
-    "cargoTimelines": "Tipik Kargo Zaman Çizelgesi",
-    "sgsClearance": "SGS analiz onayı:",
+    "speakArbitrage": "Emtia Ticareti Masamızla Görüşün",
+    "arbitrageDesc": "Özel nem seviyeleri, büyük tonajlar veya deniz konteyneri sözleşmeleri mi gerekiyor? Öncelikli hizmet için doğrudan bize ulaşın.",
+    "cargoTimelines": "Tipik Kargo Teslimat Süreleri",
+    "sgsClearance": "SGS Analiz Onayı:",
     "sgsDays": "4-5 İş Günü",
-    "packagingPrep": "Özel paketleme hazırlığı:",
+    "packagingPrep": "Özel Ambalaj Hazırlığı:",
     "packagingDays": "5-7 İş Günü",
-    "portOfLoad": "FOB yükleme limanı:",
+    "portOfLoad": "FOB Yükleme Limanı:",
     "portName": "Nhava Sheva, Mumbai",
+    "secureTransit": "GÜVENLİ TRANSİT",
+    "readyStatus": "%100 HAZIR",
+    "qualityHighlights": "İhracat Kalite Standartları",
+    "keyBenefits": "Temel Avantajlar",
+    "shippingPacking": "Küresel Sevkiyat & Ambalaj",
+    "packageLabel": "Ambalaj:",
+    "capabilityLabel": "Kapasite:",
     "showcaseCategories": {
       "spices": {
-        "badge": "Baharatlar ve Çeşniler Bölümü",
-        "title": "Elit Baharatlar ve Otantik Baharatlar",
-        "description": "Mutlak mikrobiyolojik güvenlik standartlarına göre öğütülmüş Veda sınıfı aromatikler, sıcak biberler ve karmaşık mutfak tozları. Doğrudan çiftlikten kaynak kullanımı, güçlü yağ içeriklerini ve yoğun lezzet profillerini garanti eder.",
+        "badge": "Baharat & Çeşni Masası",
+        "title": "Seçkin Baharatlar & Otantik Çeşniler",
+        "description": "Vedik standartlarda aromalar, acı biberler ve en sıkı mikrobiyolojik güvenlik standartlarında öğütülmüş ince mutfak tozları. Doğrudan çiftlikten tedarik, yüksek uçucu yağ seviyelerini ve yoğun lezzet profillerini garanti eder.",
         "highlights": [
-          "Kurkumin Altın zerdeçal seçimi (>%5)",
-          "Piperin kontrollü Tellicherry karabiber",
-          "Sudan Boyası negatif Guntur biberleri",
-          "Kriyojenik düşük sıcaklıkta hijyenik frezeleme"
+          "Curcumin Gold Zerdeçal Seçkisi (>%5)",
+          "Piperin Testli Tellicherry Tane Karabiber",
+          "Sudan Boyası İçermeyen Guntur Acı Biberi",
+          "Kriyojenik, Hijyenik Düşük Sıcaklık Öğütme"
         ],
         "benefits": [
-          "Yüksek uçucu uçucu yağ tutma",
-          "Bozulmamış aroma ve lezzet stabilitesi",
-          "%100 organik, katkısız işleme",
-          "Aflatoksin açısından güvenli küresel uyumluluk"
+          "Uçucu eterik yağların yüksek oranda korunması",
+          "Olağanüstü aroma ve lezzet kararlılığı",
+          "Katkısız %100 organik işleme",
+          "Aflatoksin güvenli küresel uyumluluk"
         ],
-        "packaging": "Poli astarlı 25 kg'lık çok katmanlı Kraft torbalar, vakumlu paket seçenekleri.",
-        "capability": "Konsolide karışık LCL konteyner gönderileri veya FCL başına 20 Metrik Ton'a kadar.",
-        "shippingInfo": "FOB Nhava Sheva (Mumbai) veya Mundra Limanı. Hava kargo öncelikli yönlendirme.",
+        "packaging": "Polietilen astarlı 25 kg çok katlı kraft torbalar, vakumlu ambalaj seçenekleri.",
+        "capability": "Konsolide karma LCL konteyner sevkiyatları veya FCL başına 20 tona kadar.",
+        "shippingInfo": "FOB Nhava Sheva (Mumbai) veya Mundra Limanı. Öncelikli hava kargo rotaları.",
         "features": [
           {
-            "title": "Kurkumin Altın",
-            "desc": "Gıda ve klinik kullanımlar için %5'i aşan aktif kurkumin seviyeleri taşıyan altın zerdeçal tozu."
+            "title": "Curcumin Gold",
+            "desc": "Gıda ve sağlık uygulamaları için %5'in üzerinde aktif kurkumin içeren altın zerdeçal tozu."
           },
           {
-            "title": "Malabar Biberi",
-            "desc": "Derin piperine sıcaklığı ve karmaşık orman notaları için ödüllendirilen ekstra koyu karabiber meyveleri."
+            "title": "Malabar Karabiberi",
+            "desc": "Yoğun piperin acılığı ve karmaşık orman notaları ile öne çıkan ekstra dolgun siyah karabiber taneleri."
           },
           {
-            "title": "Dondurularak Öğütülmüş Biber",
-            "desc": "Guntur Sannam biber tozu, ısının neden olduğu yağ kaybını engellemek için kriyojenik kontroller altında öğütülür."
+            "title": "Kriyo-Öğütülmüş Biber",
+            "desc": "Isı kaynaklı uçucu yağ kaybını önlemek için kriyojenik olarak öğütülmüş Guntur Sannam acı biber tozu."
           },
           {
             "title": "Narenciye Kişniş",
-            "desc": "Premium Malwa tohumları, ince elek halinde öğütülerek narenciye sıcaklığındaki uçucu fraksiyonları paketler."
+            "desc": "Ferahlatıcı narenciye aromaları bakımından zengin, ince öğütülmüş birinci sınıf Malwa tohumları."
           }
         ]
       },
       "veg_powders": {
-        "badge": "Bitkisel Tozlar Masası",
-        "title": "Saf Kurutulmuş Bitkisel Tozlar",
-        "description": "Biyoaktif besinleri, renk profillerini ve lezzet derinliğini korumak için sıkı bir şekilde kontrol edilen düşük sıcaklıklarda kurutulan tarım sebzeleri. Tüketime hazır gıdalar, karıştırıcılar ve farmasötik formülasyonlar için idealdir.",
+        "badge": "Sebze Tozu Masası",
+        "title": "Saf Kurutulmuş Sebze Tozları",
+        "description": "Doğanın İyiliği, Ustalıkla Korunmuş\n\nDharaaveda Global Exim, modern dehidrasyon teknolojisi kullanılarak özenle seçilmiş taze sebzelerden üretilen birinci sınıf kurutulmuş sebze tozları sunmaktadır. Ürünlerimiz doğal rengini, aromasını, tadını ve besin değerini koruyarak çeşitli gıda işleme ve endüstriyel uygulamalar için mükemmel bir uyum sağlar.\n\nSıkı hijyenik koşullarda ve uluslararası kalite standartlarına uygun olarak üretilen sebze tozlarımıza dünya genelindeki gıda üreticileri, nutrasötik şirketleri, çeşni üreticileri ve ihracatçılar güvenmektedir. Küresel müşterilerimizin farklı ihtiyaçlarını karşılamak için tutarlı kalite, güvenilir tedarik ve özel ambalajlama çözümleri sunuyoruz.",
         "highlights": [
-          "%100 gerçek bitkisel katılar, sıfır katkı maddesi",
-          "Hücreyi koruyan düşük sıcaklıkta kurutma",
-          "Mükemmel kuru çözünürlük ve dağılım",
-          "Serbest akışlı, topaklanmayan doğal kalite"
+          "%100 Doğal & Üstün Kalite",
+          "Hijyenik Olarak İşlenmiş",
+          "Yapay Renklendirici veya Koruyucu İçermez",
+          "İhracat Pazarları İçin İstikrarlı Kalite",
+          "Toptan ve Perakende Ambalaj Seçenekleri",
+          "Talep Üzerine Özel Spesifikasyonlar"
         ],
         "benefits": [
-          "Anlık su sulandırma oranları",
-          "Organik tatların yoğun konsantrasyonu",
-          "Doğal vitaminleri ve lifleri korur",
-          "Kusursuz görsel pigment tutma"
+          "Hızlı suda çözünme ve rehidrasyon oranları",
+          "Doğal lezzetlerin yoğun konsantrasyonu",
+          "Doğal vitamin ve liflerin muhafazası",
+          "Doğal bitkisel pigmentlerin mükemmel korunumu"
         ],
         "packaging": "Çift polietilen iç torbalı fiber variller (20 kg / 25 kg).",
-        "capability": "FCL başına 12-15 Metrik Ton. Özel baharat/sebze karışımı formülasyonları.",
-        "shippingInfo": "Sıcaklık kontrollü soğutuculu konteynerler aracılığıyla küresel limanlara okyanus geçişi.",
+        "capability": "FCL başına 12-15 ton. Özel baharat/sebze harmanlama desteği.",
+        "shippingInfo": "Küresel limanlara sıcaklık kontrollü reefer konteynerlerde deniz taşımacılığı.",
         "features": [
           {
-            "title": "Sprey Kurutulmuş Domates",
-            "desc": "Likopen açısından zengin, anında lezzetli umami derinliği veren, çözünebilir kırmızı domates posası tozu."
+            "title": "Püskürtmeyle Kurutulmuş Domates",
+            "desc": "Anında zengin umami derinliği sağlayan, likopen zengini çözünür kırmızı domates püresi tozu."
           },
           {
-            "title": "Betalain Pancar",
-            "desc": "Yoğun doğal kırmızı renkler ve nitrat zenginliği sağlayan ince öğütülmüş pancar tozu."
+            "title": "Betalain Kırmızı Pancar",
+            "desc": "Yoğun doğal mor renk ve zengin nitrat içeriği sunan ince öğütülmüş pancar tozu."
           },
           {
             "title": "Klorofil Ispanak",
-            "desc": "Parlak yeşil çözünür ıspanak tozu, diyetteki demir ve klorofilde kilitlenir."
+            "desc": "Değerli bitkisel demir ve klorofil içeren açık yeşil çözünür ıspanak tozu."
           },
           {
             "title": "Allisin Sarımsak",
-            "desc": "Seçilmiş karanfillerden öğütülen keskin sarımsak tozu, hızlı dağılma ve tat sunar."
+            "desc": "Hızlı dağılım ve dolgun lezzet sağlayan seçkin dişlerden üretilmiş keskin sarımsak tozu."
           }
         ]
       },
       "fruit_powders": {
         "badge": "Meyve Tozu Masası",
-        "title": "Orchard Meyve Tozları ve Çözünürleri",
-        "description": "Güneşte olgunlaşmış meyve bahçesi meyvelerinin gerçek tatlılığını, organik şekerlerini ve vitaminlerini yakalayan birinci sınıf püskürtülerek kurutulmuş ve düşük sıcaklıkta suyu alınmış meyve tozları. İçeceklerde, şekerlemelerde ve bebek mamalarında oldukça popülerdir.",
+        "title": "Meyve Tozları & Çözünür Özler",
+        "description": "Küresel Gıda Endüstrisi İçin Üstün Meyve Tozları\n\nDharaaveda Global Exim, gelişmiş kurutma teknolojisi ile özenle seçilmiş kaliteli meyvelerden üretilen birinci sınıf kurutulmuş meyve tozları sunmaktadır. Meyve tozlarımız taze meyvelerin doğal lezzetini, aromasını, rengini ve besin değerini koruyarak gıda, içecek, nutrasötik ve şekerleme üreticileri için ideal bir bileşendir.\n\nEn katı hijyen standartlarında ve uluslararası kalite normlarına göre üretilen ürünlerimize dünya genelindeki içecek üreticileri, takviye gıda markaları ve ithalatçılar güvenmektedir.",
         "highlights": [
-          "Doğrudan organik hamurdan püskürtülerek kurutulur",
-          "İlave şeker, sülfit veya renklendirici yok",
-          "Sıcak ve soğuk sıvılarda yüksek oranda çözünür",
-          "Besin açısından yoğun süper yiyecek seçimleri"
+          "%100 Doğal & Premium Kalite",
+          "Hijyenik Olarak İşlenmiş",
+          "Yapay Renklendirici, Aroma veya Koruyucu İçermez",
+          "Zengin Doğal Lezzet & Koku",
+          "İhracat Kalitesinde Ürünler",
+          "Toptan ve Perakende Ambalaj Seçenekleri",
+          "Talep Üzerine Özel Spesifikasyonlar"
         ],
         "benefits": [
-          "Saf meyve aroması ve tatlı tang",
-          "Yüksek C Vitamini ve biyoaktif tutma",
-          "Süt ürünleri ve fırıncılık için mükemmel karışım",
-          "Temiz etikete uygun bileşenler"
+          "Saf meyve aroması ve otantik meyve tadı",
+          "Yüksek C vitamini ve biyoaktif bileşen koruması",
+          "Süt ürünleri ve unlu mamuller için mükemmel karışabilirlik",
+          "Temiz etiket (Clean-label) uyumlu bileşenler"
         ],
-        "packaging": "Oluklu ana kutuların içindeki alüminyum folyo vakumlu torbalar.",
-        "capability": "FCL başına 8-10 Metrik Ton. Özel etiket paketleme desteği.",
-        "shippingInfo": "Ekspres hava kargo veya sıcaklık kontrollü deniz konteyneri taşımacılığı.",
+        "packaging": "Güçlendirilmiş ana kolilerde alüminyum folyolu vakumlu torbalar.",
+        "capability": "FCL başına 8-10 ton. Özel marka ambalajlama desteği.",
+        "shippingInfo": "Hızlı hava kargo veya sıcaklık izlemeli deniz konteyneri taşımacılığı.",
         "features": [
           {
             "title": "Cavendish Muzu",
-            "desc": "Dirençli nişastalar açısından zengin, glutensiz karışımlar için mükemmel olan yeşil ve olgun muz tozu."
+            "desc": "Dirençli nişasta bakımından zengin, glutensiz karışımlar için ideal yeşil ve olgun muz tozu."
           },
           {
             "title": "Kesar Mango",
-            "desc": "Elle hasat edilen Hint mangolarının tatlı aromasını yakalayan altın rengi meyve katıları."
+            "desc": "Elle hasat edilmiş Hint mangolarının tatlı aromasını taşıyan altın rengi meyve tozu."
           },
           {
             "title": "Askorbik Amla",
-            "desc": "Yüksek konsantrasyonlu doğal C Vitamini içeren, organik kaynaklı bektaşi üzümü tozu."
+            "desc": "Yüksek konsantrasyonlu doğal C vitamini içeren organik kaynaklı Bektaşi üzümü tozu."
           },
           {
             "title": "Antioksidan Nar",
-            "desc": "Zengin polifenoller ve görsel pembe tonlar sağlayan spreyle kurutulmuş nar suyu tozu."
+            "desc": "Zengin polifenoller ve parlak yakut tonu sunan püskürtmeyle kurutulmuş nar suyu tozu."
           }
         ]
       },
       "moringa": {
-        "badge": "Moringa Süper Yiyecek Masası",
-        "title": "Premium Organik Moringa Ürünleri",
-        "description": "Organik olarak yetiştirilen Moringa oleifera yaprakları, tozları, çayları ve pestisit içermeyen, yüksek verimli Hint mülklerinden elde edilen özler. Esansiyel amino asitleri korumak için gölgede kurutma protokolleri altında işlenir.",
+        "badge": "Moringa Süper Gıda Masası",
+        "title": "Birinci Sınıf Organik Moringa Ürünleri",
+        "description": "Hindistan'daki pestisitsiz, yüksek verimli plantasyonlardan elde edilen organik yetiştirilmiş Moringa oleifera yaprakları, tozları, çayları ve özleri. Temel amino asitleri korumak için gölgede kurutma protokolleri altında işlenmiştir.",
         "highlights": [
-          "USDA ve APEDA Organik sertifikalı ürünler",
-          "Sıkı gölgede kurutulmuş yaprak kürü",
-          "Fitokimyasal ve flavonoid standartlaştırılmış",
-          "%99,9 temiz yaprak malzemesi, sıfır kum"
+          "USDA ve APEDA Organik Sertifikalı Ekimler",
+          "Yapraklarda Titiz Gölgede Kurutma",
+          "Fitokimyasallar ve Flavonoidler Açısından Standardize Edilmiş",
+          "%99,9 Saf Yaprak Materyali, Kesinlikle Kumsun/Taşsız"
         ],
         "benefits": [
-          "9 aminoasitli tam bitki proteini",
-          "Aşırı demir, kalsiyum ve vitamin sayıları",
-          "Vakumlu contada son derece stabil raf ömrü",
-          "Takviyeler ve kozmetikler için idealdir"
+          "9 temel amino asidi içeren eksiksiz bitkisel protein",
+          "Olağanüstü yüksek demir, kalsiyum ve vitamin değerleri",
+          "Vakumlu ambalajda uzun süreli tazelik ve raf ömrü",
+          "Besin takviyeleri ve kozmetik formülasyonlar için ideal"
         ],
-        "packaging": "Takviyeli kutularda paketlenmiş, silika jelli vakum bariyerli torbalar.",
-        "capability": "Parti başına 5-8 Metrik Ton. Özelleştirilebilir yaprak kesimleri ve toptan paketler.",
-        "shippingInfo": "Mühürlü kuru konteynerler, küresel sağlıklı yaşam distribütörlerine öncelikli hava taşımacılığı gönderimi.",
+        "packaging": "Güçlendirilmiş karton koliler içinde silika jelli vakumlu bariyer torbalar.",
+        "capability": "Parti başına 5-8 ton. Özelleştirilebilir yaprak kesimleri ve dökme paketler.",
+        "shippingInfo": "Mühürlü kuru konteynerler, küresel sağlık distribütörlerine öncelikli hava kargo.",
         "features": [
           {
             "title": "Organik Yaprak Tozu",
-            "desc": "Derin zümrüt rengi ve çimen tadında ince öğütülmüş moringa yaprağı tozu."
+            "desc": "Zümrüt yeşili rengi ve taze otsu lezzetiyle ince öğütülmüş moringa yaprağı tozu."
           },
           {
-            "title": "Kürlenmiş Yaprakları Temizleyin",
-            "desc": "Bütün gölgede kurutulmuş yapraklar, ince dalları, gövdeleri ve tozu çıkarmak için mekanik olarak ayrılır."
+            "title": "Saf Kurutulmuş Yapraklar",
+            "desc": "Sap, dal ve tozlardan mekanik olarak arındırılmış, gölgede kurutulmuş bütün yapraklar."
           },
           {
-            "title": "Bitkisel Moringa Çayı",
-            "desc": "Çay poşetleri için optimize edilmiş, eşit şekilde kesilmiş yapraklar, taze bir sağlıklı bitkisel infüzyon sunar."
+            "title": "Moringa Bitki Çayı",
+            "desc": "Canlandırıcı bir bitkisel demleme sağlayan poşet çaylık homojen kesilmiş yapraklar."
           },
           {
-            "title": "Standartlaştırılmış Ekstrakt",
-            "desc": "Klinik formülasyonlar için toplam biyoflavonoidler için standartlaştırılmış konsantre moringa yaprağı ekstresi."
+            "title": "Standardize Ekstre",
+            "desc": "Formülasyonlar için standardize bioflavonoid içeriğine sahip konsantre moringa yaprağı özü."
           }
         ]
       },
       "seeds": {
         "badge": "Yağlı Tohumlar Masası",
-        "title": "Premium Sınıflandırılmış Yağlı ve Diyet Tohumlar",
-        "description": "Elit ihracat kalitesinde organik yağlar ve besleyici tohumlar, mutlak bitki sağlığı kontrolleri altında sistematik olarak temizlenir, ayrılır ve paketlenir. Yüksek yağ verimi ve temiz Sortex saflığı, bunları gıda ve endüstriyel işleme için ideal kılar.",
+        "title": "Seçkin Yemeklik Tohumlar & Çekirdekler",
+        "description": "Dharaaveda Global Exim, Hindistan genelindeki güvenilir yetiştiricilerden doğrudan temin edilen birinci sınıf ihracat kalitesinde tohumlar sunmaktadır. Her parti, yüksek saflık, tazelik ve uluslararası ihracat ve APEDA standartlarına tam uyum sağlamak için titizlikle temizlenir, elenir ve hijyenik olarak ambalajlanır.",
         "highlights": [
-          "%99,9 Sortex optik renk sınıflandırması",
-          "Titiz ilaçlama ve temizlik denetimleri",
-          "Sertifikalı pestisit ve kalıntı içermez",
-          "Çoklu doymamış yağ asitlerinin yüksek içeriği"
+          "İhracat Kalitesi",
+          "Yüksek Saflık",
+          "Hijyenik Olarak İşlenmiş",
+          "APEDA Uyumlu",
+          "Toplu Sevkiyata Hazır"
         ],
         "benefits": [
-          "Yüksek doğal yağ çıkarma oranları",
-          "Sıfır kirle son derece temiz tohumlar",
-          "Tek tip tohum boyutları ve renk profilleri",
-          "Atmosferdeki nemi engelleyecek şekilde paketlenmiştir"
+          "Yüksek doğal yağ verimi",
+          "Yabancı maddelerden tamamen arındırılmış son derece temiz tohumlar",
+          "Eşit tane boyutu ve homojen renk dağılımı",
+          "Neme karşı koruyucu ambalajlama"
         ],
-        "packaging": "Dokuma polipropilen çuvallar veya çok katlı kağıt torbalar (25 kg / 50 kg).",
-        "capability": "Konteyner başına 18-22 Metrik Ton (FCL). Özel nem özellikleri.",
-        "shippingInfo": "Doğrudan okyanus gemileri, ticari fırınlara ve distribütörlere toplu kargo yönlendirmesi.",
+        "packaging": "Polipropilen dokuma torbalar veya çok katlı kraft torbalar (25 kg / 50 kg).",
+        "capability": "Konteyner başına (FCL) 18-22 ton. Müşteri isteğine göre özel nem oranları.",
+        "shippingInfo": "Doğrudan hat kargo gemileri, endüstriyel fırınlara ve toptancılara dökme rotalar.",
         "features": [
           {
-            "title": "Kabuklu Susam",
-            "desc": "Yüksek yağ verimi ve tatlı fındıksı tatlar sunan, otomatik olarak temizlenen beyaz susam tohumları."
+            "title": "Keten Tohumu",
+            "desc": "Keten tohumu (Linum usitatissimum), Omega-3 (ALA), lif, protein ve mineraller bakımından zengin değerli bir yağlı tohumdur."
           },
           {
-            "title": "Altın Keten",
-            "desc": "Diyet lifi ve esansiyel Omega-3 yağ asitleri açısından zengin birinci sınıf keten tohumları."
+            "title": "Susam Tohumu",
+            "desc": "Susam tohumu (Sesamum indicum), yüksek yağ içeriği, sağlıklı yağlar, kalsiyum ve demir ile takdir edilen besleyici bir tohumdur."
           },
           {
-            "title": "Jel Oluşturan Chia",
-            "desc": "Mükemmel şişme endekslerine ve müsilaj kalitesine sahip organik siyah chia tohumları."
+            "title": "Chia Tohumu",
+            "desc": "Chia tohumu (Salvia hispanica), Omega-3 yağ asitleri, lif ve bitkisel proteinlerle dolu besin zengini bir süper gıdadır."
           },
           {
-            "title": "Yeşil Balkabağı",
-            "desc": "Temiz kabuklu kabak çekirdeği çekirdekleri, tekdüze koyu yeşil renk ve çıtırlık için sıralanmıştır."
+            "title": "Kabak Çekirdeği",
+            "desc": "Kabak çekirdeği (Pepitas), protein, sağlıklı yağlar, magnezyum, çinko, demir ve antioksidanlar içeren besleyici bir çekirdektir."
           }
         ]
       },
       "dehydrated_veg": {
-        "badge": "Dehydrated Vegetables Desk",
-        "title": "Premium Dehydrated Vegetables Catalogue",
-        "description": "Premium quality dehydrated vegetables sourced from trusted Indian suppliers, carefully processed to preserve natural flavour, colour and aroma. Suitable for food manufacturers, HoReCa, wholesalers and international distributors.",
+        "badge": "Kurutulmuş Sebze Masası",
+        "title": "Kurutulmuş Sebzeler Kataloğu",
+        "description": "Hindistan'ın güvenilir üreticilerinden temin edilen, doğal tat, renk ve aromasını korumak için özenle işlenmiş birinci sınıf kurutulmuş sebzeler. Gıda üreticileri, HoReCa, toptancılar ve uluslararası distribütörler için uygundur.",
         "highlights": [
-          "100% premium Indian origin sourcing",
-          "Preserves natural flavour, colour & aroma",
-          "Flakes, granules, powder, sliced & diced forms",
-          "Food-grade, export quality with buyer specs"
+          "%100 Hindistan Menşeli",
+          "Doğal Lezzet, Renk ve Aromayı Korur",
+          "Pul, granül, toz, dilim ve küp kesim seçenekleri",
+          "Alıcı spesifikasyonuna göre gıda sınıfı ihracat kalitesi"
         ],
         "benefits": [
-          "Long shelf life and convenient storage",
-          "Ideal for food processing & HoReCa",
-          "Moisture protection with inner liner packaging",
-          "Customized private label & bulk packaging"
+          "Uzun raf ömrü ve kolay depolama",
+          "Gıda işleme ve HoReCa sektörü için ideal",
+          "İç polietilen astarlı torbalarla neme karşı tam koruma",
+          "Özel marka (private label) ve dökme ambalajlama imkanı"
         ],
-        "packaging": "5 kg, 10 kg, 20 kg, 25 kg & 50 kg food-grade poly/paper bags, HDPE & corrugated boxes.",
-        "capability": "10-12 Metric Tons per FCL. Customized cuts, forms & private label packaging.",
-        "shippingInfo": "Standard dry containers or reefer routing to industrial seasoning kitchens.",
+        "packaging": "5 kg, 10 kg, 20 kg, 25 kg & 50 kg Poli/Kraft torbalar, HDPE ve oluklu mukavva koliler.",
+        "capability": "FCL başına 10-12 ton. Özel kesim formları ve özel ambalajlama.",
+        "shippingInfo": "Endüstriyel baharat ve gıda tesislerine standart kuru konteyner veya reefer sevkiyatı.",
         "features": [
           {
-            "title": "Dehydrated Onion & Garlic",
-            "desc": "Available in flakes, chopped, minced, granules & powder for food processing, soups & seasoning blends."
+            "title": "Kurutulmuş Soğan & Sarımsak",
+            "desc": "Çorbalar, soslar ve baharat karışımları için pul, kıyılmış, granül ve toz formlarda mevcuttur."
           },
           {
-            "title": "Dehydrated Ginger & Tomato",
-            "desc": "Clean sliced & powdered for spice mixes, beverages, gravies, bakery & ready-to-eat meals."
+            "title": "Kurutulmuş Zencefil & Domates",
+            "desc": "Baharat karışımları, içecekler, soslar, fırıncılık ve hazır yemekler için temiz kesilmiş ve toz haline getirilmiş ürünler."
           },
           {
-            "title": "Dehydrated Carrot & Beetroot",
-            "desc": "Naturally rich in color & nutrition for soups, smoothies, baby food, natural coloring & health drinks."
+            "title": "Kurutulmuş Havuç & Pancar",
+            "desc": "Çorbalar, smoothie'ler, bebek mamaları ve sağlıklı içecekler için doğal renk ve besin zengini sebzeler."
           },
           {
-            "title": "Dehydrated Spinach & Cabbage",
-            "desc": "Shelf-stable green veggies & cabbage cuts for instant noodles, pasta, chutneys & food service."
+            "title": "Kurutulmuş Ispanak & Lahana",
+            "desc": "Hazır erişteler, makarna sosları, çeşniler ve gastronomi için dayanıklı yeşil yapraklar ve lahana kesimleri."
           }
         ]
       },
       "dehydrated_fruits": {
         "badge": "Kurutulmuş Meyve Masası",
-        "title": "Güneşten Korunan Kurutulmuş Meyveler",
-        "description": "Elle hasat edilen organik meyve bahçelerinden hazırlanan birinci sınıf dilimler ve uzun kesilmiş kurutulmuş meyveler. Doğal fruktoz şekerlerini, çiğnenebilir dokuları ve hayati vitaminleri kimyasal koruyucu maddeler olmadan korur.",
+        "title": "Güneşte Kurutulmuş Meyveler",
+        "description": "Elle hasat edilmiş organik meyve bahçelerinden seçkin meyve dilimleri ve şeritleri. Kimyasal koruyucular olmadan doğal meyve şekerlerini, lezzetli dokuları ve hayati vitaminleri korur.",
         "highlights": [
-          "Sıfır ilave şeker kamışı veya tatlandırıcılar",
-          "Sülfit içermeyen, sıfır kimyasal renklendirici",
-          "Esnek dilimleme şekilleri ve özel nem",
-          "Pestisit içermeyen sertifikalı meyve bahçeleri"
+          "İlave şeker veya tatlandırıcı içermez",
+          "Sülfit içermez, kimyasal boyalardan tamamen uzaktır",
+          "Esnek kesim formları ve ayarlanabilir nem oranları",
+          "Pestisit analizli sertifikalı meyve bahçeleri"
         ],
         "benefits": [
-          "Doğal tatlılık ve çiğneme hissi",
-          "Kuru depolamada mükemmel raf stabilitesi",
-          "Atıştırmalıklar ve fırınlanmış ürünler için idealdir",
-          "Düşük kalıntı ve temiz etiket işleme"
+          "Doğal tatlılık ve keyifli çiğneme dokusu",
+          "Kuru depolamada mükemmel raf ömrü stabilitesi",
+          "Atıştırmalıklar ve fırıncılık ürünleri için ideal",
+          "Düşük kalıntı ve temiz etiket standartları"
         ],
-        "packaging": "İç oksijen emicilere ve karton ana paketlere sahip BOPP lamine torbalar.",
-        "capability": "FCL başına 6-8 Metrik Ton. Özel kesim boyutları mevcuttur.",
-        "shippingInfo": "Düşük nemli kuru konteynerler ve sıcaklığa dayanıklı hava taşımacılığı.",
+        "packaging": "Ana koliler içinde oksijen tutuculu BOPP lamine torbalar.",
+        "capability": "FCL başına 6-8 ton. İstenilen kesim boyutlarında temin edilebilir.",
+        "shippingInfo": "Düşük nem kontrollü kuru konteynerler ve sıcaklık korumalı hava kargo.",
         "features": [
           {
             "title": "Kayısı Dilimleri",
-            "desc": "Konsantre meyve aroması ve canlı rengiyle korunmuş, yumuşak, doğal tatlı kayısı dilimleri."
+            "desc": "Yoğun meyve aroması ve canlı rengiyle yumuşak, doğal tatlı kayısı dilimleri."
           },
           {
             "title": "İncir Parçaları",
-            "desc": "Çözünürlüğü yüksek lifli ve karamelize tatlılığa sahip çiğnenebilir güneşte kurutulmuş incir parçaları."
+            "desc": "Yüksek lif içeriği ve karamelimsi tatlılığıyla aromatik kuru incir parçaları."
           },
           {
             "title": "Mango Şeritleri",
-            "desc": "Uzun kesilmiş kurutulmuş mango şeritleri tropik aromayı ve parlak altın rengini kilitler."
+            "desc": "Tropikal kokusunu ve parlak altın rengini koruyan uzun kuru mango şeritleri."
           },
           {
             "title": "Papaya Cipsi",
-            "desc": "Birinci sınıf dokusu ve mikro besin zenginliği nedeniyle ödüllendirilen kurutulmuş papaya dilimleri."
+            "desc": "İnce dokusu ve mikro besin zenginliği ile takdir edilen kurutulmuş papaya dilimleri."
           }
         ]
       }
-    },
-    "secureTransit": "SECURE TRANSIT",
-    "readyStatus": "100% READY",
-    "qualityHighlights": "Export Quality Highlights",
-    "keyBenefits": "Key Benefits",
-    "shippingPacking": "Global Shipping & Packing",
-    "packageLabel": "Package:",
-    "capabilityLabel": "Capability:"
+    }
+  },
+  "myBookings": {
+    "badge": "Kutsal Kayıtlar",
+    "title": "Randevularım",
+    "description":
+      "Planlanmış yüksek titreşimli terapi seanslarınızı takip edin ve size özel rezidans makbuzlarınızı indirin veya paylaşın.",
+    "paid": "Ödendi",
+    "viewSlip": "Makbuzu Görüntüle",
+    "noResidencies": "Planlanmış Rezidans Yok",
+    "noSessions":
+      "Henüz herhangi bir terapi seansı ayırtmadınız. Enerji alanınızı dengeleyin ve biyofrekanslarınızı bugün uyumlayın.",
+    "scheduleSession": "Seans Planlayın",
+    "downloadReceipt": "PDF Makbuzu İndir",
+    "shareReceipt": "Makbuzu Paylaş",
+    "bookingReference": "Randevu Referans Belgesi",
+    "status": "Durum: Onaylanmış Ödenen Hesap",
+    "bookingId": "Randevu No",
+    "therapyType": "Terapi Türü",
+    "date": "Tarih",
+    "arrivalTime": "Varış Saati",
+    "duration": "Süre",
+    "customerEmail": "Müşteri E-Postası",
+    "transactionId": "İşlem No",
+    "amountPaid": "Ödenen Tutar",
+    "generating": "Oluşturuluyor...",
+    "downloadPdf": "Makbuzu İndir (PDF)",
+    "close": "Kapat",
+    "receiptDownloaded": "Makbuz başarıyla indirildi.",
+    "receiptDownloadFailed": "PDF makbuzu oluşturulamadı.",
+    "receiptShared": "Makbuz başarıyla paylaşıldı.",
+    "receiptShareFailed": "Makbuz paylaşılamadı.",
+    "receiptGenerateFailed": "Makbuz oluşturulamadı.",
+    "receiptShareFailedFallback": "Makbuz paylaşılamadı.",
+    "bachFlowerTherapy": "BACH ÇİÇEKLERİ TERAPİSİ"
   },
   "booking": {
-    "clinic": "UYUMLAMA KLİNİKLERİ",
-    "sanctuary": "Titreşimsel Sığınak",
-    "desc": "Tüm danışmanlıklar tam bir gizlilik içinde yürütülür. Terapistlerimiz, fiziksel serbest kalmayı ve iyileşmeyi kolaylaştırmak için aktif stres alanlarıyla eşleşen özel çareler formüle eder.",
-    "confidential": "Gizli Alım",
-    "confidentialDesc": "Biyoalan haritalamanız, termal teşhisleriniz ve vaka geçmişleriniz mühürlü kalır.",
-    "private": "Özel Rezidanslar",
-    "privateDesc": "Odalar, Hindistan'ın Kerala eyaletindeki derin Wayanad orman bahçelerimizin içinde izole edilmiştir.",
-    "aligning": "Aura Teşhisleri Hizalanıyor...",
-    "scheduler": "Harmonik Rezidans Planlayıcısı",
-    "title": "Terapinizi Planlayın",
-    "formDesc": "Özel karışım Bach çiçeği, Reiki hizalanması veya derin kuvars terapötik ses şifasını ayırtın.",
-    "successTitle": "Rezidans Rezervasyonu Başlatıldı",
-    "successDesc": "Teşekkürler, {name}. {service} için randevu talebiniz güvenli sığınak defterimize işlenmiştir.",
-    "slipTitle": "Talep Edilen Oturum Fişi",
-    "date": "Tarih",
-    "hour": "Saat",
-    "note": "Klinik koordinatörümüz, biyo-rezonans giriş dosyalarını kesinleştirmek için sizi arayacak veya e-posta gönderecektir.",
-    "anotherBtn": "Başka Bir Oturum Ayırtın",
-    "labelName": "Adınız Soyadınız *",
-    "labelEmail": "İletişim E-posta Adresi *",
+    "clinic": "DHARAAVEDA WELLNESS",
+    "sanctuary": "Titreşim Sığınağı",
+    "desc": "Rahatlama, duygusal denge ve bütünsel esenliği desteklemek için tasarlanmış kişiselleştirilmiş sağlık seanslarını keşfedin. Terapilerimizi inceleyin ve randevu talebinizi iletin.",
+
+    "confidential": "Gizliliğiniz",
+    "confidentialDesc": "Randevu bilgileriniz en yüksek özen ve gizlilikle ele alınır.",
+    "private": "Kişiye Özel Seanslar",
+    "privateDesc": "Mevcut sağlık terapilerini keşfedin ve hedeflerinize en uygun seansı seçin.",
+    "aligning": "Yükleniyor...",
+    "scheduler": "Sağlık Seansı Randevusu",
+    "title": "Terapi Randevusu Alın",
+    "formDesc": "Tercih ettiğiniz terapiyi, tarihi ve saati seçin, ardından randevunuzu tamamlamak için iletişim bilgilerinizi girin.",
+    "successTitle": "Randevu Talebi Alındı",
+    "successDesc": "Teşekkür ederiz, {name}. {service} için randevu talebiniz başarıyla kaydedilmiştir.",
+    "slipTitle": "Seans Randevu Özeti",
+    "date": "Seans Tarihi",
+    "hour": "Seans Süresi",
+    "note": "Ek detaylar gerekirse ekibimiz telefon veya e-posta yoluyla sizinle iletişime geçecektir.",
+    "anotherBtn": "Yeni Bir Seans Ayarlayın",
+    "labelName": "Tam Adınız *",
+    "labelEmail": "İletişim E-Posta Adresi *",
     "labelPhone": "Doğrudan Telefon *",
-    "labelService": "Terapötik Uyum Hizmeti *",
-    "labelDate": "Giriş Rezidans Tarihi *",
-    "labelTime": "Tercih Edilen Varış Zamanı *",
-    "labelNotes": "Enerjisel Belirtiler, Stres Tetikleyicileri veya Gıda Tercihleri",
-    "placeholderName": "ör. Heinrich Müller",
-    "placeholderEmail": "ör. sales@dharaaveda.com",
-    "placeholderPhone": "+91 9175462485",
-    "placeholderNotes": "Herhangi bir fiziksel ağrıdan, yaşam blokajlarından, duygusal sıkıntı modellerinden bahsedin veya kadın/erkek uygulayıcı tercihinizi belirtin...",
-    "errorFields": "Lütfen * ile işaretlenmiş tüm zorunlu alanları doldurun.",
-    "submitting": "Defter Rezervasyonu İletiliyor...",
-    "submit": "Uyum Defterini Onaylayın",
-    "loadingModalities": "Kutsal Yöntemler Yükleniyor...",
-    "pickSlot": "Zaman Dilimi Seçin...",
-    "slot1": "08:00 - Gün Doğumu Çiy Alımı",
-    "slot2": "11:00 - Güneş Zenit Senkronizasyonu",
-    "slot3": "14:30 - Öğleden Sonra Yıldız Işığı",
-    "slot4": "17:30 - Wayanad Gün Batımı Huzuru"
+    "labelService": "Terapötik Uyumlanma *",
+    "labelDate": "Rezidans Giriş Tarihi *",
+    "labelTime": "Tercih Edilen Varış Saati *",
+    "labelNotes": "Enerjetik belirtiler, stres tetikleyicileri veya beslenme tercihleri",
+    "placeholderName": "Tam adınızı giriniz",
+    "placeholderEmail": "E-posta adresinizi giriniz",
+    "placeholderPhone": "Telefon numaranızı giriniz",
+    "placeholderNotes": "Varsa özel durumlarınızı, tercihlerinizi veya sorularınızı belirtin (isteğe bağlı)",
+    "errorFields": "Lütfen * ile işaretlenmiş tüm zorunlu alanları doldurunuz.",
+    "submitting": "Randevu talebi gönderiliyor...",
+    "submit": "Randevuya Devam Et",
+    "loadingModalities": "Mevcut terapiler yükleniyor...",
+    "pickSlot": "Saat aralığı seçiniz...",
+    "slot1": "08:00 - Sabah Seansı",
+    "slot2": "11:00 - Kuşluk Vakti Seansı",
+    "slot3": "14:30 - Öğleden Sonra Seansı",
+    "slot4": "17:30 - Akşam Seansı",
+
+    "stepTherapy": "Terapi",
+    "stepDate": "Tarih",
+    "stepTime": "Saat",
+    "stepDetails": "Detaylar",
+    "stepPayment": "Ödeme",
+
+    "selectTherapy": "Sığınak Terapinizi Seçin",
+    "emotionalEnergy": "Duygusal & Enerjetik Yükseliş",
+    "connectTherapist": "Mevcut seçenekleri ve size özel seansları değerlendirmek için terapistlerimizle iletişime geçebilirsiniz.",
+    "session": "Seans",
+    "choose": "Seç",
+
+    "selectDate": "Seans Tarihini Seçin",
+    "back": "Geri",
+    "selectTimeSlot": "Müsait Zaman Dilimini Seçin",
+    "selectedDate": "Seçilen Tarih",
+    "change": "Değiştir",
+    "loadingSlots": "Rezidans saatleri kontrol ediliyor...",
+    "booked": "Dolu",
+    "selected": "Seçildi",
+    "available": "Müsait",
+
+    "enterDetails": "Bilgilerinizi Girin",
+    "fullName": "Tam Adınız *",
+    "emailAddress": "E-Posta Adresi *",
+    "mobileNumber": "Cep Telefonu Numarası *",
+    "namePlaceholder": "Örn. Ahmet Yılmaz",
+    "otpPlaceholder": "6 haneli doğrulama kodunu (OTP) girin",
+    "sendOtp": "OTP Gönder",
+    "sendingOtp": "OTP Gönderiliyor...",
+    "verifyOtp": "OTP Doğrula",
+    "verifyingOtp": "Doğrulanıyor...",
+    "resendOtp": "OTP Tekrar Gönder",
+    "emailVerified": "E-posta başarıyla doğrulandı",
+    "notesLabel": "Belirtiler, notlar veya özel talepler (İsteğe bağlı)",
+    "notesPlaceholder": "Belirtmek istediğiniz ayrıntıları veya özel gereksinimleri yazın...",
+    "continueSummary": "Özete Devam Et",
+
+    "healingSubtitle":
+      "Doğal terapilerin içsel dengeyi yeniden kazandırdığı sakin bir şifa alanı.",
+
+    "sunriseDewIntake": "Sabah Çiği Girişi",
+    "solarZenithSync": "Güneş Zirvesi Senkronizasyonu",
+    "afternoonStarlight": "Öğleden Sonra Yıldız Işığı",
+    "wayanadSunsetCalm": "Wayanad Gün Batımı Sakinliği",
+    "dateNoLongerAvailable":
+      "Bu tarih artık müsait değildir. Lütfen bugün veya ileri bir tarih seçiniz."
   },
   "contact": {
-    "accessLines": "DOĞRUDAN ERİŞİM HATLARI",
-    "council": "DharaAveda Konseyi ile İletişime Geçin",
-    "desc": "Dökme baharat operasyonları için nakliye gemileri ayarlarken veya özel klinik iyileşme kabulleri planlarken, temsilcilerimiz seçkin kurumsal bakım sağlar.",
+    "accessLines": "DOĞRUDAN İLETİŞİM HATLARI",
+    "council": "DharaAveda Heyeti ile İletişime Geçin",
+    "desc": "İster büyük tonajlı baharat kargo gemilerinin organizasyonu olsun, ister kişiye özel klinik terapi konaklamalarının planlanması, temsilcilerimiz birinci sınıf destek sağlar.",
     "exportDesk": "İHRACAT LOJİSTİK MASASI",
-    "cargoAffairs": "Emtia & Deniz Kargo İşleri",
-    "sanctuaryAdmissions": "SIĞINAK VİLLA KABULLERİ",
-    "healingReserves": "Holistik İyileşme Rezervleri",
-    "responseRate": "Emtia sözleşmesi aracılarının ortalama yanıt süresi 24 iş saatidir.",
+    "cargoAffairs": "Emtia & Deniz Taşımacılığı İşlemleri",
+    "sanctuaryAdmissions": "SIĞINAK VİLLALARI KABULÜ",
+    "healingReserves": "Bütünsel Şifa Rezervasyonları",
+    "responseRate": "Kargo komisyoncularımızın ortalama yanıt süresi 24 iş saatidir.",
     "transmissionSealed": "İletim Mühürlendi",
-    "transmissionDesc": "Mesajınız, {name}, işlenmiştir. İlgili bölümden bir konsey danışmanı kısa süre içinde sizinle iletişime geçecektir.",
-    "sendAnother": "Başka Bir Mesaj Gönderin",
-    "labelName": "Adınız Soyadınız *",
-    "labelEmail": "E-posta Adresi *",
-    "labelPhone": "Doğrudan İletişim Telefonu",
-    "labelMessage": "Sorgularınız / Gereksinimleriniz *",
-    "placeholderName": "ör. Heinrich Müller",
+    "transmissionDesc": "Mesajınız, {name}, başarıyla iletilmiştir. İlgili bölümün koordinatörü en kısa sürede sizinle iletişime geçecektir.",
+    "sendAnother": "Yeni Bir Mesaj Gönderin",
+    "labelName": "Tam Adınız *",
+    "labelEmail": "E-Posta Adresiniz *",
+    "labelPhone": "Doğrudan Telefon Numaranız",
+    "labelMessage": "Talepleriniz / Gereksinimleriniz *",
+    "placeholderName": "Örn. Ahmet Yılmaz",
     "placeholderEmail": "sales@dharaaveda.com",
     "placeholderPhone": "+91 9175462485",
-    "placeholderMessage": "Dökme baharat kargo gereksinimlerinizi, klinik terapi niyetlerinizi veya güvenli planlama sorgularınızı açıklayın...",
-    "submit": "Sevkiyatı İletin",
-    "transmitting": "Sevkiyat İletiliyor...",
-    "errorFields": "Lütfen tüm zorunlu alanları doldurun.",
-    "addressLine1": "B 501 Springwood, Near HP Petrol Pump, Mharunji, Pune – 411057, Maharashtra, India",
-    "addressLine2": "B 501 Springwood, Near HP Petrol Pump, Mharunji, Pune – 411057, Maharashtra, India"
+    "placeholderMessage": "Baharat sevkiyatı gereksinimlerinizi, terapötik tercihlerinizi veya randevu sorularınızı belirtiniz...",
+    "submit": "Mesajı Gönder",
+    "transmitting": "Mesaj iletiliyor...",
+    "errorFields": "Lütfen tüm zorunlu alanları doldurunuz.",
+    "addressLine1": "B 501 Springwood, Near HP Petrol Pump, Mharunji, Pune – 411057, Maharashtra, Hindistan",
+    "addressLine2": "B 501 Springwood, Near HP Petrol Pump, Mharunji, Pune – 411057, Maharashtra, Hindistan",
+    "otpSend": "OTP Gönder",
+    "otpSending": "Gönderiliyor",
+    "otpVerified": "Doğrulandı",
+    "otpHeading": "E-Posta Adresini Doğrulayın",
+    "otpSentMessage": "6 haneli doğrulama kodu şu adrese gönderildi:",
+    "otpPlaceholder": "6 haneli OTP giriniz",
+    "otpVerify": "OTP Doğrula",
+    "otpVerifying": "Doğrulanıyor",
+    "otpResend": "OTP Tekrar Gönder",
+    "otpRequired": "Talebinizi göndermeden önce lütfen e-posta adresinizi OTP ile doğrulayınız.",
+    "phonePlaceholder": "Telefon numaranızı giriniz"
+  },
+  "testimonialTopics": {
+    "backToWellness": "Sağlık Bölümüne Dön",
+    "sectionLabel": "Danışan Deneyimleri",
+    "pageTitle": "Ziyaretçilerimizin Deneyimlerini Keşfedin",
+    "pageDescription":
+      "İlgili konudaki danışan görüşlerini ve geri bildirimlerini okumak için bir başlık seçin.",
+    "scrollHint": "← Tüm konuları görmek için kaydırın veya sürükleyin →",
+
+    "topics": Object.fromEntries(
+      TESTIMONIAL_TOPICS
+        .filter((topic) => topic !== "All")
+        .map((topic) => [topic, TOPIC_TRANSLATIONS_TR[topic] || topic])
+    )
+  },
+  "testimonials": {
+    "back": "Geri",
+    "sectionLabel": "Danışan Deneyimleri",
+    "pageTitle": "Ziyaretçi ve Danışan Yorumları",
+    "pageDescription":
+      "Bütünsel terapilerimiz hakkında danışanlarımızın neler söylediğini keşfedin.",
+    "storiesLabel": "Misafir Hikayeleri",
+    "storiesTitle": "Gerçek Danışan Deneyimleri",
+    "filterLabel": "Konuya Göre Filtrele",
+    "loading": "Görüşler yükleniyor...",
+    "empty": "Henüz danışan yorumu bulunmamaktadır.",
+    "emptyTopic": "Bu konuya ait henüz bir yorum bulunamadı."
   },
   "product": {
     "extendedCatalogue": "GENİŞLETİLMİŞ KATALOG",
     "premiumItems": "Seçkin Ürünler",
-    "viewProducts": "Ürünleri Görüntüle",
+    "viewProducts": "Ürünleri İnceleyin",
     "titleCatalogue": "Katalog",
-    "availableCargo": "Müsait Kargo Partileri",
-    "minOrder": "Min Sipariş",
+    "modalCloseTitle": "Kataloğu Kapat",
+    "aboutProduct": "Ürün Hakkında",
+    "applications": "Kullanım Alanları",
+    "keyFeatures": "Temel Özellikler",
+    "shelfLifeStorage": "Raf Ömrü & Saklama",
+    "storage": "Depolama Koşulları",
+    "availableCurcuminGrades": "Mevcut Kurkumin Kalite Dereceleri",
+    "qualityTesting": "Kalite & Laboratuvar Testleri",
+    "benefitsHighCurcumin": "Yüksek Kurkuminli Zerdeçalın Faydaları",
+    "gradeApplications": "Kalite Derecesi & Uygulamalar",
+    "benefits": "Faydaları",
+    "metadataOrigin": "MENŞEİ",
+    "metadataPurity": "SAFLIK",
+    "metadataGrade": "KALİTE DERECESİ",
+    "metadataPackaging": "AMBALAJ",
+    "availableCargo": "Mevcut Kargo Partileri",
+    "minOrder": "Minimum Sipariş Miktarı",
     "pricingModel": "Fiyatlandırma Modeli",
-    "sendInquiry": "Talep / Teklif Gönder",
+    "sendInquiry": "Talep / Fiyat Teklifi İsteyin",
     "close": "Kapat",
     "apedaCompliant": "APEDA Uyumlu İhracat Kargo Standardı",
+    "inquiryBadge": "ULUSLARARASI TİCARİ TALEP",
     "inquiryRequestQuote": "Fiyat Teklifi İsteyin",
-    "inquiryDirectAccess": "Tarımsal İhracat Masamıza doğrudan erişim için",
-    "inquirySuccessTitle": "Fiyat Teklifi Talebi Günlüğe Kaydedildi",
-    "inquirySuccessDesc": "Ticaret masası biletiniz başlatıldı. Özel bir kargo uzmanı, kargo spesifikasyonlarınızı 24 standart iş saati içinde inceleyecektir.",
+    "inquiryDirectAccess": "Tarımsal ihracat masamıza doğrudan erişim:",
+    "inquirySuccessTitle": "Teklif Talebi Kaydedildi",
+    "inquirySuccessDesc": "Ticari talebiniz oluşturuldu. Bir kargo uzmanı spesifikasyonlarınızı 24 iş saati içinde inceleyecektir.",
     "inquiryCloseWindow": "Pencereyi Kapat",
-    "inquiryLabelName": "Ad Soyad *",
-    "inquiryLabelEmail": "Kurumsal E-posta *",
-    "inquiryLabelCompany": "Şirket / Organizasyon",
+    "inquiryLabelName": "Tam Adınız *",
+    "inquiryLabelEmail": "Kurumsal E-Posta *",
+    "inquiryLabelCompany": "Şirket / Kuruluş",
     "inquiryLabelQuantity": "Hedef Miktar (örn. Ton) *",
-    "inquiryPlaceholderName": "ör. Elena Rostova",
+    "inquiryPlaceholderName": "Örn. Ahmet Yılmaz",
     "inquiryPlaceholderEmail": "sales@dharaaveda.com",
-    "inquiryPlaceholderCompany": "ör. Hanseatic Spices GmbH",
-    "inquiryPlaceholderQuantity": "ör. 5 Metrik Ton",
-    "inquiryPlaceholderMessage": "Özel vakumlu mühür taleplerini, liman tercihlerini (örn. Rotterdam, Hamburg) ve fitosaniter sertifika ihtiyaçlarını belirtin...",
-    "inquiryLoggingSpecs": "Kargo Özellikleri Kaydediliyor...",
-    "inquirySubmit": "Talebi İletin",
-    "inquiryErrorFields": "Lütfen tüm zorunlu alanları doldurun."
+    "inquiryPlaceholderCompany": "Örn. Anadolu Gıda Ltd.",
+    "inquiryPlaceholderQuantity": "Örn. 5 Ton",
+    "inquiryMessageLabel": "Hedef Liman / Özel Ambalaj Talepleri",
+    "inquiryPlaceholderMessage": "Özel vakum gereksinimlerini, tercih edilen limanları (örn. Mersin, Rotterdam) ve gerekli sertifikaları belirtiniz...",
+    "inquiryLoggingSpecs": "Kargo verileri kaydediliyor...",
+    "inquirySubmit": "Talebi Gönder",
+    "inquiryErrorFields": "Lütfen tüm zorunlu alanları doldurunuz.",
+    "more": "Daha Fazla",
+    "less": "Daha Az",
+    "availableForms": "MEVCUT FORMLAR",
+    "spicesIntroduction": "Dharaaveda Global Exim'de, her sevkiyatta tutarlı kalite sunmak için titiz tedarik süreçlerini kontrollü işleme yöntemleriyle birleştiriyoruz. Ürünlerimiz, uluslararası gıda güvenliği ve ihracat standartlarını karşılamak üzere gerekli testler ve belgeler eşliğinde, en katı hijyen standartlarında işlenmektedir.\n\nTane baharatlardan ve aromatik bileşenlerden ince öğütülmüş mutfak tozlarına kadar; işleme, ambalajlama ve nakliye boyunca doğal lezzeti, aromayı, rengi ve besin değerini korumaya büyük önem veriyoruz.",
+    "sendingOtp": "Gönderiliyor...",
+    "verified": "Doğrulandı ✓",
+    "sendOtp": "OTP Gönder",
+    "orderType": "SİPARİŞ TÜRÜ",
+    "sampleOrder": "Numune Siparişi",
+    "actualOrder": "Asıl Sipariş",
+    "targetQuantity": "HEDEF MİKTAR (KG)",
+    "minimumQuantityPlaceholder": "En az 1 kg",
+    "phonePlaceholder": "Telefon numaranızı giriniz",
+    "emailVerificationOtp": "E-Posta Doğrulama Kodu (OTP)",
+    "otpPlaceholder": "6 haneli OTP giriniz",
+    "verifyingOtp": "Doğrulanıyor...",
+    "verifyOtp": "OTP Doğrula",
+    "emailVerified": "E-posta başarıyla doğrulandı"
   },
   "wellness": {
-    "floatingCTAText": "Oturumu Hizalayın",
-    "heroBadge": "Onarıcı Kuantum Sığınağı",
-    "heroTitle": "Yatıştırıcı Kuantum Uyum",
-    "heroDesc": "Gerçek uzun ömür, yapısal stresin çözüldüğü yerde başlar. DharaAveda Sığınağı, klasik Edward Bach kır çiçeği ilaçlarını, Usui Reiki çakra hizalamasını, Aura-Soma krom-esansiyel yağlarını ve sürükleyici 432Hz kuvars ses dalgalarını harmanlar. Aurik frekansınızı hizalayın, derin yaşam döngüsü travmalarını temizleyin ve mutlak biyolojik huzuru geri kazanın.",
-    "heroExploreBtn": "Sığınak Yöntemlerini Keşfedin",
-    "modalitiesBadge": "KADİM BİLGİ GERİ KAZANILDI",
-    "modalitiesTitle": "Terapötik Yöntemlerimiz",
-    "modalitiesDesc": "Her klinik rezidans oturumu, fiziksel ve duygusal rahatlama için özel frekanslar harmanlanarak kişiye özel olarak düzenlenir.",
-    "modalityNoServices": "Titreşimsel şifa takvimleri ayarlanıyor...",
-    "modalityTimelineTitle": "Kronolojik Oturum Yolu",
-    "modalityRequestBtn": "Rezidans Talep Edin",
-    "testimonialsBadge": "HARMONİK YEMİNLER",
-    "testimonialsTitle": "Uyumlanmış Rahatlamanın Sesleri",
-    "testimonialsNoData": "Görüşler, müşteri gizlilik dosyaları açıldığında yüklenecektir.",
-    "reviewsBadge": "OTANTİK YANKILAR",
-    "reviewsTitle": "Sosyal Medya Yönergeleri",
-    "reviewsDesc": "Enerjik uyumlamalarımızı deneyimleyen müşterilerden gelen dijital konuşmaların ve halka açık geri bildirimlerin doğrudan anlık görüntüleri.",
-    "reviewsEmpty": "Henüz yüklenmiş sosyal medya ekran görüntüsü incelemesi yok.",
-    "reviewsExpand": "Görseli Genişlet",
-    "badgeWhatsapp": "WhatsApp İncelemesi",
-    "badgeInstagram": "Instagram İncelemesi",
-    "aboutBadge": "KURUCU & USTA UYGULAYICI",
-    "aboutPhilosophyTitle": "Rezonans Felsefemiz",
-    "faqBadge": "KUTSAL BİLGİ SSS",
-    "faqTitle": "Uyumlanma Soruları",
-    "faqDesc": "Enerji ve adaptojenik terapötik rezidans programlarımızla ilgili tekrarlayan düşüncelere yanıtlar.",
+    "floatingCTAText": "Seans Ayarlayın",
+    "heroBadge": "",
+    "heroTitle": "İÇSEL DENGEYİ YENİDEN YAKALAYIN",
+    "heroSubtitle": "Zihin, Beden ve Ruh İçin Şefkatli Destek",
+    "heroDesc": "Bach Çiçek Özleri ve Rekkhanho terapisiyle duygusal esenliğe kişiselleştirilmiş bir yaklaşımı keşfedin.\n\nBach Çiçekleri Terapisi; stres, endişe, kaygı, tükenmişlik veya özgüven eksikliği gibi duygusal dengesizlikleri dönüştürmek için nazik bir yol sunar. Rekkhanho Terapisi ise derin rahatlama ve içsel uyumu teşvik eden sakinleştirici bir şifa deneyimi sağlar.\n\nDurun. Nefes alın. Kendinizle yeniden bağ kurun.",
+    "heroExploreBtn": "Terapilerimizi Keşfedin",
+
+    "modalitiesBadge": "KİŞİYE ÖZEL ESENLİK",
+    "modalitiesTitle": "Sağlık ve Terapi Hizmetlerimiz",
+    "modalitiesDesc": "Mevcut sağlık seçeneklerimizi keşfedin ve hedeflerinize en uygun seansı belirlemek için ekibimizle görüşün.",
+    "modalityNoServices": "Sağlık hizmetleri hazır olduğunda burada listelenecektir.",
+    "modalityTimelineTitle": "Seans Süreci Akışı",
+    "modalityRequestBtn": "Seans Talebinde Bulunun",
+    "modalityResidence": "TERAPİ REZİDANSI",
+    "bookingConsultation": "Danışmanlık Ayarlayın",
+    "scheduleHealingSession": "Şifa Seansı Planlayın",
+    "requestAppointment": "Randevu Talep Edin",
+    "viewAllTestimonials": "Tüm Danışan Yorumlarını Görüntüle",
+    "customizedSessionNote": "Mevcut hizmetler ve kişiye özel seanslar için lütfen terapistlerimizle iletişime geçin.",
+
+    "testimonialsBadge": "MÜŞTERİ GERİ BİLDİRİMLERİ",
+    "testimonialsTitle": "Ziyaretçilerimizin Deneyimleri",
+    "testimonialsNoData": "Danışan değerlendirmeleri geldikçe burada görüntülenecektir.",
+    "ratingTitle": "Müşteri Memnuniyet Puanı",
+    "ratingSub": "{count} doğrulanmış müşteri değerlendirmesine dayanmaktadır.",
+    "writeReview": "Yorum Yazın",
+
+    "reviewsBadge": "DANIŞAN YORUMLARI",
+    "reviewsTitle": "Geri Bildirimler & Yorumlar",
+    "reviewsDesc": "Sosyal ağlardan ve değerlendirme platformlarından danışanlarımızın gerçek geri bildirimlerini inceleyin.",
+    "reviewsEmpty": "Henüz herhangi bir değerlendirme yüklenmedi.",
+    "reviewsExpand": "Görseli Büyüt",
+    "badgeWhatsapp": "WhatsApp Değerlendirmesi",
+    "badgeInstagram": "Instagram Değerlendirmesi",
+
+    "aboutBadge": "KURUCU & WELLNESS TERAPİSTİ",
+    "aboutPhilosophyTitle": "Bütünsel Esenliğe Doğru Yolculuğumuz",
+    "aboutDefaultRole": "Kurucu & Wellness Terapisti",
+    "aboutDefaultText": "Vikranti, kadim şifa gelenekleri, Reiki ve Bach Çiçek Terapisi konusunda derin uzmanlığa sahip deneyimli bir terapisttir.",
+    "aboutDefaultPhilosophy": "Yaklaşımımız rahatlama, öz farkındalık ve kişisel yenilenme için güvenli ve huzurlu bir alan sunar.",
+
+    "faqBadge": "SIKÇA SORULAN SORULAR",
+    "faqTitle": "Wellness SSS",
+    "faqDesc": "Sağlık hizmetlerimiz, seans formatları ve randevu süreciyle ilgili sıkça sorulan soruların yanıtlarını bulun.",
     "faqItems": [
       {
-        "question": "Reiki, Bach Çiçeği ve Ses hizalaması arasında nasıl seçim yaparım?",
-        "answer": "İlk rezervasyon görüşmemizde acil duygusal veya fiziksel zorluklarınızı paylaşmanızı öneririz. Dr. Vikranti ve ekibi, rezonans frekansınıza göre özel yöntemler dokumak için enerjik biyoalanınızı tarayacaktır."
+        "question": "Rekkhanho ile Bach Çiçek Terapisi arasında nasıl seçim yapabilirim?",
+        "answer": "İlk görüşmenizde kişisel hedeflerinizi ve ihtiyaçlarınızı değerlendirin. Ekibimiz yöntemleri açıklayacak ve sizin için en uygun yaklaşımı seçmenize yardımcı olacaktır."
       },
       {
-        "question": "Bu terapi döngüleri şahsen mi yoksa çevrimiçi mi yapılıyor?",
-        "answer": "Usui Reiki ve Ses Uyumlaması, saf Wayanad Villa inzivamızda oldukça sürükleyici olsa da, Bach Çiçeği duygusal danışmanlıkları ve seçici enerji biyoalan desteği, eşit ruhsal güçle çevrimiçi olarak gerçekleştirilebilir."
+        "question": "Seanslar yüz yüze mi yoksa çevrim içi mi gerçekleştiriliyor?",
+        "answer": "Kullanılabilirlik seçilen terapi türüne bağlıdır. Seansınızın yüz yüze mi yoksa uzaktan mı gerçekleştirilebileceğini öğrenmek için lütfen ekibimizle iletişime geçin."
       },
       {
-        "question": "Bu terapiler modern geleneksel tedavilerle entegre edilebilir mi?",
-        "answer": "Kesinlikle. Yöntemlerimiz, hücresel stresi çözerek ve hızlandırılmış somatik kendi kendine iyileşme döngülerini kolaylaştırarak geleneksel klinik tıbbı tamamlayan sübtil enerji bedenleri (pranamaya kosha) ve duygusal alanlar üzerinde çalışır."
+        "question": "Sağlık seansları tıbbi tedavilerin yerine geçer mi?",
+        "answer": "Sağlık hizmetlerimiz kişisel esenliği destekleyici niteliktedir ve asla tıbbi teşhis veya tedavilerin yerine geçmez. Sağlık sorunlarınız için daima uzman hekiminize danışınız."
       }
     ],
-    "locationBadge": "WAYANAD DAĞ İKLİMİ",
-    "locationTitle": "Wayanad Villa İnzivası",
-    "locationDesc": "Ana klinik odalarımız, Wayanad, Kerala'nın sisli yaylalarında yer almaktadır. Klinik tesis, derin biyoalan iyileşmesini sağlamak için yüksek negatif iyon seviyelerine, doğal akan dağ suyu kaynağına ve elektromanyetik radyasyon gürültüsünün mutlak yokluğuna sahiptir.",
-    "locationBanner": "Wayanad, Kerala Sığınağı",
-    "writeReview": "İnceleme Yazın",
-    "ratingTitle": "Uyumlanmış Memnuniyet Derecesi",
-    "ratingSub": "Doğrulanmış ruhsal rezonans referanslarına dayanmaktadır.",
-    "visitorEcho": "Ziyaretçi Sığınak Yankısı",
-    "shareReview": "Sığınak Deneyiminizi Paylaşın",
-    "feedbackGuideline": "Kutsal geri bildiriminiz toplumsal yolumuzu yönlendirir ve usta simyacımız tarafından onaylanır.",
-    "labelResonanceRating": "Kuantum Rezonans Derecesi*",
-    "labelSilhouette": "Silüet Portresi Seçin (İsteğe bağlı)",
-    "placeholderReview": "Duygularınızı, duygusal dengenizi veya fiziksel rahatlamanızı açıklayın...",
-    "btnSubmitReview": "İncelemeyi Gönder",
+
+    "locationBadge": "KONUMUMUZ",
+    "locationTitle": "Şifa Merkezimiz",
+    "locationDesc": "Sığınağımız Wayanad, Kerala'da yer almaktadır. Konum detayları, ulaşım ve randevular için ekibimize ulaşabilirsiniz.",
+    "locationBanner": "Wayanad, Kerala, Hindistan",
+
+    "visitorEcho": "Ziyaretçi Yankısı",
+    "shareReview": "Deneyiminizi Paylaşın",
+    "feedbackGuideline": "Geri bildiriminiz hizmetlerimizi sürekli geliştirmemize yardımcı olur. Yorumlar yayınlanmadan önce kısa bir moderasyon kontrolünden geçer.",
+    "labelResonanceRating": "Puanınız *",
+    "labelSilhouette": "Profil Görseli Seçin (İsteğe bağlı)",
+    "placeholderReview": "Deneyiminizi bizimle paylaşın...",
+    "btnSubmitReview": "Yorumu Gönder",
     "btnDiscard": "Vazgeç",
-    "reviewSuccessTitle": "Yankı Alındı!",
-    "reviewSuccessDesc": "Uyumlanmış deneyiminizi paylaştığınız için teşekkür ederiz. İncelemeniz kayıtlara geçmiştir ve Sığınak Moderatörümüz tarafından incelenip onaylandıktan sonra yayına girecektir.",
-    "btnPerfect": "Mükemmel",
-    "reviewTransmitting": "İletiliyor...",
-    "reviewNameLabel": "Ad Soyad*",
+    "reviewSuccessTitle": "Yorumunuz Alındı",
+    "reviewSuccessDesc": "Geri bildiriminiz için teşekkür ederiz. Kısa bir incelemenin ardından sitede yayınlanacaktır.",
+    "btnPerfect": "Tamamla",
+    "reviewTransmitting": "Gönderiliyor...",
+    "reviewNameLabel": "Tam Adınız *",
     "reviewCityLabel": "Şehir / Ülke (İsteğe bağlı)",
-    "reviewAvatarLabel": "Veya özel fotoğraf URL'si girin...",
-    "reviewTitleDefault": "Sağlık Ziyaretçisi",
-    "reviewErrorName": "Ad Soyad zorunludur",
-    "reviewErrorContent": "İnceleme Mesajı zorunludur",
-    "reviewErrorRating": "Derece 1 ile 5 yıldız arasında olmalıdır",
-    "reviewsModality": "YÖNTEM REZİDANSI"
+    "reviewAvatarLabel": "Veya özel fotoğraf bağlantısı (URL) girin...",
+    "reviewTitleDefault": "Wellness Danışanı",
+    "reviewErrorName": "Tam ad gereklidir",
+    "reviewErrorContent": "Yorum metni gereklidir",
+    "reviewErrorRating": "Değerlendirme 1 ile 5 yıldız arasında olmalıdır",
+    "serviceBookBtn": "Danışmanlık Ayarlayın",
+    "serviceScheduleBtn": "Şifa Seansı Planlayın",
+    "serviceRequestBtn": "Randevu Talep Edin",
+
+    "closeScheduler": "Planlayıcıyı Kapat",
+    "bookingLoading": "Randevu sihirbazı yükleniyor...",
+
+    "footerCtaEyebrow": "İçsel Dengelenmenizi Başlatın",
+    "footerCtaTitle": "Gerçek Titreşimsel Ritminizi Yeniden Bulmaya Hazır mısınız?",
+    "footerCtaDesc": "İster Bach çiçekleri ile duygusal güçlenme ister derin Reiki uyumlaması olsun; usta terapistlerimiz sizi kendi rezonansınıza geri döndürür. Orman bahçelerimizdeki kontenjanlar sınırlıdır.",
+    "footerCtaButton": "Şifa Seansı Ayarlayın",
+
+    "reviewModalEyebrow": "Sığınak Rezonansı",
+    "reviewModalTitle": "Değerlendirmenizi Paylaşın",
+    "reviewModalDesc": "Deneyimleriniz topluluğumuzu zenginleştirir ve moderatörümüz tarafından incelenir.",
+
+    "reviewCityPlaceholder": "Örn. İstanbul, Türkiye",
+    "reviewMessagePlaceholder": "Yorumunuz *",
+    "reviewPhotoPlaceholder": "Veya fotoğraf URL'si yapıştırın...",
+    "reviewRatingSuffix": "Yıldız",
+
+    "ratingSubtitle": "Doğrulanmış {count} rezonans değerlendirmesine dayanmaktadır.",
+
+    "aboutFounderName": "Dr. Vikranti",
+    "aboutFounderRole": "Kurucu & Rezonans Simyacısı",
+    "aboutFounderDescription": "Vikranti, biyofield şifası ve adaptojenik botanik alanında köklü aile geleneğine sahip manevi bir terapisttir. Batı Ghats ustalarından aldığı kadim bilgiler, Usui Shiki Ryoho Reiki ve klasik Edward Bach Terapisi sertifikalarıyla DharaAveda'nın yenilenme programlarını yönetmektedir.",
+    "aboutPhilosophyQuote": "Şifa, eylemlerimizin arasındaki sessizlikte gerçekleşir. Size esenliği dayatmıyoruz; zihinsel yorgunluk, stres ve tortu perdelerini kaldırıyoruz ki öz yaşam enerjiniz yeniden özgürce aksın.",
+
+    "scrollLeftLabel": "Sola kaydır",
+    "scrollRightLabel": "Sağa kaydır",
+
+    "expandedReviewImageLabel": "Büyütülmüş Değerlendirme Görünümü",
+    "closeImagePreviewLabel": "Görsel önizlemesini kapat",
+    "reviewMessageLabel": "Değerlendirme Metni *"
+  },
+  "seo": {
+    "homeTitle": "Baharat, Kurutulmuş Sebze Tozları, Panchgavya & Gomay Ürünleri Tedarikçisi Hindistan | Dharaaveda",
+    "homeDesc": "Dharaaveda Global Exim, küresel B2B alıcılar için Hint ihracat baharatları, kurutulmuş meyve tozları, moringa, Panchgavya kompostu, Gomay heykelleri, Diyalar, Havan Samagri ve Dhoop tedarik eder.",
+    "exportTitle": "Kurutulmuş Meyve Tozları Tedarikçisi ve İhracatçısı Hindistan | Püskürtme ve Dondurarak Kurutulmuş | Dharaaveda",
+    "exportDesc": "Dharaaveda Global Exim, küresel endüstri için kurutulmuş meyve tozları, püskürtme ve dondurarak kurutulmuş gıda bileşenleri, moringa yaprağı tozu, baharatlar ve Panchgavya ürünleri ihraç eder.",
+    "exportKeywords": "Meyve tozu tedarikçisi Hindistan, Meyve tozu ihracatçısı, Püskürtmeyle kurutulmuş meyve tozu, Dondurularak kurutulmuş meyve tozu, Moringa tedarikçisi Hindistan, Moringa ihracatçısı, Panchgavya ürünleri, Gomay ürünleri, Havan Samagri, Baharat tedarikçisi Hindistan, Hint baharatları ihracatı",
+    "wellnessTitle": "Yenileyici Kuantum Sığınağı & Terapiler | DharaAveda",
+    "wellnessDesc": "Wayanad, Kerala'daki dağ sığınağımızda Usui Reiki, Bach Çiçekleri Danışmanlığı ve 432Hz ses terapisini deneyimleyin.",
+    "bookingTitle": "Rezidans Seansınızı Planlayın | DharaAveda",
+    "bookingDesc": "Reiki, Bach Çiçek Terapisi veya ses şifası için gizli kabul seansınızı ayırtın.",
+    "contactTitle": "İhracat ve Ticaret Masası ile İletişime Geçin | Dharaaveda Global Exim",
+    "contactDesc": "Toptan ihracat siparişleri, özel ambalajlama ve uluslararası dağıtım için Dharaaveda Global Exim ile iletişime geçin."
   },
   "products": {
     "categories": {
       "spices": {
-        "title": "Baharatlar ve Çeşniler",
-        "desc": "Mutlak mikrobiyolojik güvenlik standartlarına göre öğütülmüş Veda sınıfı aromatikler, sıcak baharatlar ve karmaşık mutfak tozları."
+        "title": "Baharatlar & Çeşniler",
+        "desc": "Tane Baharatlar • Baharat Tozları • Pul • Granül • Masala Karışımları • Özel Çeşniler • Toptan & İhracat Tedariki. Vedik standartlarda aromalar, acı baharatlar ve en katı mikrobiyolojik güvenlik standartlarında öğütülmüş seçkin mutfak tozları."
       },
       "veg_powders": {
-        "title": "Kurutulmuş Bitkisel Tozlar",
-        "desc": "Biyoaktif besin maddelerini, renkleri ve yoğun tatları hapsetmek için düşük sıcaklıklarda kurutulan ince tarım sebze tozları."
+        "title": "Kurutulmuş Sebze Tozları",
+        "desc": "Doğanın İyiliği, Ustalıkla Korunmuş\n\nDharaaveda Global Exim, modern kurutma teknolojisiyle taze sebzelerden özenle üretilmiş birinci sınıf kurutulmuş sebze tozları sunar. Ürünlerimiz renk, aroma, lezzet ve besin değerlerini korur; gıda ve endüstriyel uygulamalar için idealdir."
       },
       "fruit_powders": {
         "title": "Kurutulmuş Meyve Tozları",
-        "desc": "Taze meyve bahçelerinin saf tatlılığını, vitaminlerini ve keskin tadını yakalayan birinci sınıf püskürtmeyle kurutulmuş ve düşük sıcaklıkta suyu alınmış meyve tozları."
+        "desc": "Hindistan'dan Meyve Tozları Tedarikçisi ve İhracatçısı | İnce, Püskürtme ve Dondurarak Kurutulmuş Tozlar\n\nDharaaveda Global Exim, küresel gıda, içecek ve nutrasötik endüstrisi için kurutulmuş meyve tozları, ince meyve bileşenleri ve smoothie karışımları tedarik eder."
       },
       "moringa": {
         "title": "Moringa Ürünleri",
-        "desc": "Saf botanik Moringa oleifera yaprakları, tozları, çayları ve pestisit içermeyen yüksek verimli ekimden elde edilen özler."
+        "desc": "Hindistan'dan Moringa Ürünleri Tedarikçisi ve İhracatçısı\n\nDharaaveda Global Exim, dünya çapındaki B2B alıcılar için ihracat kalitesinde Moringa yaprağı tozu, pulları, çayı, tohumları ve tohum yağı sunar."
       },
       "seeds": {
-        "title": "Tohum Kategorisi",
-        "desc": "Elit ihracat kalitesinde organik yağlar ve besleyici tohumlar, mutlak bitki sağlığı kontrolleri altında temizlenir, ayrılır ve paketlenir."
+        "title": "Tohumlar & Çekirdekler",
+        "desc": "Dharaaveda Global Exim, Hindistan'daki sertifikalı ortak çiftliklerden doğrudan ihracat kalitesinde seçkin tohumlar tedarik eder. Her parti, saflığı ve APEDA uyumunu garanti etmek için elenir, temizlenir ve hijyenik olarak paketlenir."
       },
       "dehydrated_veg": {
-        "title": "Dehydrated Vegetables",
-        "desc": "Premium quality dehydrated vegetables sourced from trusted Indian suppliers, carefully processed to preserve natural flavour, colour and aroma. Suitable for food manufacturers, HoReCa, wholesalers and international distributors."
+        "title": "Kurutulmuş Sebzeler",
+        "desc": "Hindistan'ın güvenilir kaynaklarından temin edilen, tat, koku ve rengini korumak için özenle işlenmiş kaliteli kurutulmuş sebzeler. Gıda üreticileri, HoReCa ve uluslararası distribütörler için mükemmeldir."
       },
       "dehydrated_fruits": {
         "title": "Kurutulmuş Meyveler",
-        "desc": "Doğal şekerleri, dokuyu ve vitaminleri koruyan, güneşten korunan, kurutulmuş, birinci sınıf uzun kesilmiş ve dilimlenmiş meyveler."
+        "desc": "Dharaaveda Global Exim, gıda ve içecekler için uzun raf ömrüne sahip, karakteristik aroma ve lezzetini koruyan seçkin kuru meyveler sunar."
       },
-      "flakes": {
-        "title": "Pul Kategorisi",
-        "desc": "Hazır yiyeceklerde ve kuru karışımlarda hızlı hidrasyon için eşit şekilde kurutulan endüstriyel sınıf ve gurme sebze pulları."
+      "panchgavya": {
+        "title": "Panchgavya & Gomay Ürünleri",
+        "desc": "Hindistan'dan Panchgavya ve Gomay Ürünleri Üreticisi ve İhracatçısı\n\nDharaaveda Global Exim; organik gübre, kompost, Gomay Ganeşa heykelleri, Diyalar, Havan odunları, Havan Samagri, Dhoop ve tütsü çubukları gibi geleneksel Panchgavya ve Gomay ürünlerinin küresel pazara öncü üreticisi ve ihracatçısıdır."
       }
     },
     "items": {
+      /* ==================== 1. BAHARATLAR & ÇEŞNİLER ==================== */
       "s-turmeric": {
         "name": "Zerdeçal Tozu",
-        "desc": "Tercih edilen öğütülmüş canlı altın sarısı zerdeçal tozu B2B farmasötik ve gurme kullanımına uygun yüksek aktif kurkumin seviyeleri sunan rizomları aşındırır.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "desc": "Dharaaveda Global Exim, gıda, nutrasötik ve sağlık uygulamaları için özenle seçilmiş hammaddelerden ve ayarlanabilir kurkumin seviyelerinden üretilen en yüksek kalitede organik Hint zerdeçal tozu sunmaktadır.",
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Erode & Salem Estates, Hindistan",
-          "packaging": "Çok Katlı Kraft Kağıt Torbalar (25 kg)",
-          "purity": "Kurkumin > %5 Sertifikalı, Saf",
-          "grade": "A++ High-Curcumin Gold",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan (Seçkin zerdeçal yetiştirme bölgelerinden)",
+          "availableForms": ["İnce Toz", "Bütün Zerdeçal Parmakları", "Cilalı Zerdeçal Parmakları", "Zerdeçal Granülü", "Özel Öğütme Dereceleri"],
+          "packaging": "25 kg & 50 kg gıdaya uygun torbalar • İç astarlı PP torbalar • Kraft torbalar • Özel marka & dökme kargo",
+          "purity": "Analiz Sertifikalı (COA) %100 organik & laboratuvar onaylı",
+          "grade": "Standart (Kurkumin %3,5+) • Premium Yüksek Kurkumin (Kurkumin %7+)",
+          "minOrder": "100 Kilogram"
+        },
+        "details": {
+          "about": "Zerdeçal tozumuz, canlı rengini, karakteristik aromasını ve aktif bileşenlerini korumak için hijyenik koşullarda özenle seçilmiş zerdeçal köklerinden hassas bir şekilde işlenir.",
+          "availableCurcuminGrades": "• Standart Kalite: Kurkumin %3,5+\n• Premium Yüksek Kurkumin Kalitesi: Kurkumin %7+\n(Kesin spesifikasyon parti bazlı laboratuvar analizleri/COA ile belgelenir)",
+          "qualityTesting": "İhracat gereksinimleri için ürün şu testlere tabi tutulabilir:\n• Kurkumin içeriği\n• Pestisit kalıntıları\n• Ağır metaller\n• Aflatoksinler\n• Mikrobiyolojik parametreler\n• Nem oranı\nPartiye özel Analiz Sertifikası (COA) ve uyumluluk belgeleri müşteri talebine göre sağlanır.",
+          "benefitsHighCurcumin": "Zerdeçal doğal olarak kurkuminoidler içerir; kurkumin en önemli biyoaktif bileşendir. Daha yüksek kurkumin değerleri, bu hayati besinlerin son derece konsantre bir kaynağını sunar.",
+          "gradeApplications": "• Standart Zerdeçal Tozu (Kurkumin %3,5+): Gıda, baharat karışımları, soslar, atıştırmalıklar\n• Premium Yüksek Kurkuminli Zerdeçal Tozu (Kurkumin %7+): Fonksiyonel gıdalar ve farmasötik formülasyonlar"
         }
       },
       "s-redchilli": {
-        "name": "Kırmızı Biber Tozu",
-        "desc": "Guntur Sannam kırmızı biber tozu, uluslararası mutfaklar için derin bir renk ve özelleştirilebilir ısı dereceleri sunar.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "name": "Kırmızı Acı Biber Tozu",
+        "desc": "Uluslararası alıcılar için canlı doğal renge ve esnek acılık derecelerine sahip Guntur Sannam Kırmızı Biber Tozu.",
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
           "origin": "Guntur Bölgesi, Hindistan",
-          "packaging": "Çok Katlı Kraft Kağıt Torbalar (25 kg)",
-          "purity": "Aflatoksin ve Sudan Boya Negatif",
-          "grade": "Keşmir Parlak Kırmızı Seçimi",
+          "availableForms": ["İnce Toz", "Orta Öğütme", "İri Çekilmiş", "Özel Öğütme Dereceleri"],
+          "packaging": "25 kg çok katlı kraft torbalar • Özel büyük ve küçük ambalajlar",
+          "purity": "Aflatoksin ve Sudan Boyası içermez",
+          "grade": "Keşmir Parlak Kırmızı Seçkisi",
           "minOrder": "500 Kilogram"
         }
       },
       "s-coriander": {
         "name": "Kişniş Tozu",
-        "desc": "Aromatik fraksiyonları korumak için düşük sıcaklıkta öğütme altında işlenen geleneksel bütün ve öğütülmüş kişniş tozu.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "desc": "Tam aroması, otantik tadı ve tutarlı üstün kalitesiyle seçilmiş kişniş tohumlarından üretilmiştir. Gıda üreticileri ve işleyicileri için idealdir.",
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Kerala Baharat Kemeri, Hindistan",
-          "packaging": "Çok Katlı Kraft Kağıt Torbalar (25 kg)",
-          "purity": "%100 Saf, Ağır Metal İçermez",
-          "grade": "Üstün İhracat Kalitesi",
+          "origin": "Rajasthan & Madhya Pradesh, Hindistan",
+          "availableForms": ["İnce Toz", "İri Çekilmiş Toz", "Bütün Kişniş Tohumları"],
+          "packaging": "25 kg çok katlı kraft torbalar • Özel ambalajlama seçenekleri",
+          "purity": "Premium İhracat Kalitesi • Hijyenik Olarak İşlenmiş",
+          "grade": "İhracat Kalitesi • Makinede Temizlenmiş",
           "minOrder": "500 Kilogram"
         }
       },
       "s-cumin": {
         "name": "Kimyon Tozu",
-        "desc": "Aromatik fraksiyonları korumak için düşük sıcaklıkta öğütme altında işlenen geleneksel bütün ve öğütülmüş kimyon tozu.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "desc": "Topraksı-sıcak aroması ve doğal tazeliğiyle seçkin kimyon tohumlarından ince öğütülmüştür. Baharat karışımlarında ve hazır yemeklerde çok yönlü kullanım.",
+        "details": {
+          "applications": "• Gıda işleme\n• Baharat karışımları\n• Çeşniler\n• Hazır yemekler\n• Soslar\n• Atıştırmalıklar"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Kerala Baharat Kemeri, Hindistan",
-          "packaging": "Çok Katlı Kraft Kağıt Torbalar (25 kg)",
-          "purity": "%100 Saf, Ağır Metal İçermez",
-          "grade": "Üstün İhracat Kalitesi",
-          "minOrder": "500 Kilogram"
+          "origin": "Gujarat & Rajasthan, Hindistan",
+          "availableForms": ["İnce Toz", "Orta Öğütme", "Özel Öğütme Dereceleri"],
+          "packaging": "25 kg çok katlı kraft torbalar • Özel ambalajlama seçenekleri",
+          "purity": "Premium İhracat Kalitesi • Hijyenik Olarak İşlenmiş",
+          "grade": "İhracat Kalitesi",
+          "minOrder": "100 Kilogram"
         }
       },
       "s-blackpepper": {
-        "name": "Karabiber",
-        "desc": "Tarihi Malabar yamaçlarından toplanan 1. sınıf bütün karabiber meyveleri, yoğun pipet sıcaklığı ve karmaşık odunsu bir aroma sunar.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "name": "Siyah Tane Karabiber",
+        "desc": "Yoğun aroması, belirgin acılığı ve yüksek piperin içeriğiyle seçkin karabiber taneleri. Gastronomi, endüstri ve ihracat için mükemmeldir.",
+        "details": {
+          "applications": "• Gıda işleme\n• Baharat karışımları\n• Çeşniler\n• Marinatlar\n• Farmasötikler\n• Nutrasötikler"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Wayanad Yayla Ormanları, Hindistan",
-          "packaging": "Çok Katlı Kraft Kağıt Torbalar (25 kg)",
-          "purity": "Nem <%11,5 Sertifikalı",
-          "grade": "Tellicherry Ekstra Kalın (TGSEB)",
-          "minOrder": "500 Kilogram"
+          "origin": "Kerala & Karnataka, Hindistan",
+          "availableForms": ["Bütün Tane Biber", "Kırık Biber", "Öğütülmüş Biber", "İri Çekilmiş"],
+          "packaging": "25 kg çok katlı kraft torbalar • Özel ambalajlar",
+          "purity": "NABL laboratuvarında test edilmiş • Alıcı talebine göre nem oranı",
+          "grade": "İhracat Kalitesi",
+          "minOrder": "100 Kilogram"
         }
       },
       "s-cardamom": {
         "name": "Kakule",
-        "desc": "Güzel doğal zümrüt kabukları ve yüksek esansiyel tohum yağı seviyelerini sergileyen dolgun, birinci sınıf yeşil kakule kapsülleri.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "desc": "Hindistan'ın ünlü yetiştirme bölgelerinden büyüleyici aroması ve canlı rengiyle birinci sınıf yeşil kakule. Fırıncılık, şekerleme ve sıcak içecekler için uygundur.",
+        "details": {
+          "applications": "• Gıda işleme\n• Baharat karışımları\n• Unlu mamuller\n• Şekerlemeler\n• İçecekler\n• Farmasötikler\n• Ayurveda"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Cardamom Hills, Kerala, Hindistan",
-          "packaging": "Çok Katlı Kraft Kağıt Torbalar (25 kg)",
-          "purity": "Yapay parlatıcı içermez",
-          "grade": "Bold Premium Extra Emerald (8mm+)",
+          "origin": "Idukki, Kerala, Hindistan",
+          "availableForms": ["Bütün Yeşil Kakule", "Kakule Tohumları", "Kakule Tozu"],
+          "packaging": "25 kg çok katlı kraft torbalar • Özel ambalaj seçenekleri",
+          "purity": "Premium İhracat Kalitesi • Hijyenik Olarak İşlenmiş",
+          "grade": "Dolgun Yeşil Kakule (Bold Green)",
           "minOrder": "200 Kilogram"
         }
       },
       "s-cloves": {
         "name": "Karanfil",
-        "desc": "Aromatik öjenol bileşiklerini korumak için bütün kahverengi karanfiller optimum nem seviyelerine kadar kurutuldu.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "desc": "Yüksek doğal yağ içeriği, yoğun baharat kokusu ve zengin lezzetiyle özenle seçilmiş aromatik karanfiller.",
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Nilgiris Kuşağı, Hindistan",
-          "packaging": "Çok Katlı Kraft Kağıt Torbalar (25 kg)",
-          "purity": "%100 Saf, Ağır Metal İçermez",
-          "grade": "Elle seçilmiş birinci sınıf bütün karanfiller",
+          "origin": "Kerala & Tamil Nadu, Hindistan",
+          "availableForms": ["Karanfil Tozu", "Karanfil Parçaları", "Bütün Karanfil"],
+          "packaging": "25 kg çok katlı kraft torbalar • Özel ambalaj seçenekleri",
+          "purity": "Premium İhracat Kalitesi • Hijyenik Olarak İşlenmiş",
+          "grade": "Elle Seçilmiş Bütün Karanfil",
           "minOrder": "200 Kilogram"
         }
       },
       "s-cinnamon": {
         "name": "Tarçın",
-        "desc": "Sürdürülebilir bir şekilde hasat edilen Seylan tipi tatlı tarçın tüyleri, çok düşük kumarin ve hassas odunsu bir tatlılık taşır.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "desc": "Sıcak-tatlı aroması ve zarif lezzetiyle seçkin tarçın; fırıncılık, gastronomi ve çay üretimi için hijyenik olarak hazırlanmıştır.",
+        "details": {
+          "applications": "• Gıda işleme\n• Unlu mamuller\n• Şekerlemeler\n• İçecekler\n• Baharat karışımları\n• Farmasötikler\n• Ayurveda"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Batı Ghats, Hindistan",
-          "packaging": "Çok Katlı Kraft Kağıt Torbalar (25 kg)",
-          "purity": "%100 Saf, Ağır Metal İçermez",
-          "grade": "İnce Sınıf Alba tüyleri",
+          "origin": "Kerala & Tamil Nadu, Hindistan",
+          "availableForms": ["Bütün Çubuklar", "Kırık Çubuklar", "Tarçın Tozu", "Tarçın Kırpıntıları"],
+          "packaging": "25 kg çok katlı kraft torbalar • Özel ambalajlar",
+          "purity": "Premium İhracat Kalitesi • Hijyenik Olarak İşlenmiş",
+          "grade": "İnce Alba Çubukları",
           "minOrder": "500 Kilogram"
         }
       },
       "s-nutmeg": {
-        "name": "Küçük hindistan cevizi",
-        "desc": "Aromatik fraksiyonları korumak için düşük sıcaklıkta öğütme altında işlenen geleneksel bütün ve öğütülmüş hindistan cevizi.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "name": "Muskat (Küçük Hindistan Cevizi)",
+        "desc": "Cevizsi-sıcak kokusu ve doğal tazeliğiyle seçkin muskat cevizleri; kaliteli hamur işleri, içecekler ve gurme yemekler için idealdir.",
+        "details": {
+          "applications": "• Gıda işleme\n• Unlu mamuller\n• Şekerlemeler\n• İçecekler\n• Baharat karışımları\n• Farmasötikler\n• Ayurveda"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Kerala Baharat Kemeri, Hindistan",
-          "packaging": "Çok Katlı Kraft Kağıt Torbalar (25 kg)",
-          "purity": "%100 Saf, Ağır Metal İçermez",
-          "grade": "Üstün İhracat Kalitesi",
-          "minOrder": "500 Kilogram"
+          "origin": "Kerala, Hindistan",
+          "availableForms": ["Bütün Muskat", "Muskat Tozu", "Kırık Muskat"],
+          "packaging": "25 kg çok katlı kraft torbalar • Özel ambalajlar",
+          "purity": "Premium İhracat Kalitesi • Hijyenik Olarak İşlenmiş",
+          "grade": "İhracat Kalitesi Bütün Muskat",
+          "minOrder": "100 Kilogram"
         }
       },
       "s-staranise": {
         "name": "Yıldız Anason",
-        "desc": "Aromatik fraksiyonları korumak için düşük sıcaklıkta öğütme altında işlenen geleneksel bütün ve öğütülmüş yıldız anason.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "desc": "Eşsiz yıldız formu ve anasonlu-tatlı kokusuyla aromatik yıldız anason; özenle elenmiş ve işlenmiştir.",
+        "details": {
+          "applications": "• Mutfak & Aşçılık\n• Baharat karışımları\n• Bitkisel ürünler\n• İçecekler\n• Farmasötikler"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Kerala Baharat Kemeri, Hindistan",
-          "packaging": "Çok Katlı Kraft Kağıt Torbalar (25 kg)",
-          "purity": "%100 Saf, Ağır Metal İçermez",
-          "grade": "Üstün İhracat Kalitesi",
-          "minOrder": "500 Kilogram"
+          "origin": "Arunachal Pradesh & Kuzeydoğu Hindistan",
+          "availableForms": ["Bütün", "Kırık", "Toz"],
+          "packaging": "25 kg çok katlı kraft torbalar • Özel ambalajlar",
+          "purity": "Premium İhracat Kalitesi • Hijyenik Olarak İşlenmiş",
+          "grade": "İhracat Kalitesi Bütün Yıldız Anason",
+          "minOrder": "100 Kilogram"
         }
       },
       "s-fennel": {
-        "name": "Rezene Tohumları",
-        "desc": "Aromatik fraksiyonları korumak için düşük sıcaklıkta öğütme altında işlenen geleneksel bütün ve öğütülmüş rezene tohumları.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "name": "Rezene Tohumu",
+        "desc": "Canlı yeşil rengi ve taze lezzetiyle tatlı-aromatik rezene tohumları; mutfakta ve geleneksel bitkisel tıpta büyük takdir görmektedir.",
+        "details": {
+          "applications": "• Gıda işleme\n• Baharat karışımları\n• Unlu mamuller\n• Şekerlemeler\n• İçecekler\n• Bitkisel ürünler\n• Ayurveda"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Kerala Baharat Kemeri, Hindistan",
-          "packaging": "Çok Katlı Kraft Kağıt Torbalar (25 kg)",
-          "purity": "%100 Saf, Ağır Metal İçermez",
-          "grade": "Üstün İhracat Kalitesi",
-          "minOrder": "500 Kilogram"
+          "origin": "Rajasthan & Gujarat, Hindistan",
+          "availableForms": ["Bütün Rezene Tohumları", "Rezene Tozu", "Kırık Rezene"],
+          "packaging": "25 kg çok katlı kraft torbalar • Özel ambalajlar",
+          "purity": "Premium İhracat Kalitesi • Hijyenik Olarak İşlenmiş",
+          "grade": "İhracat Kalitesi Yeşil Rezene Tohumları",
+          "minOrder": "100 Kilogram"
         }
       },
       "s-mustard": {
-        "name": "Hardal Tohumları",
-        "desc": "Aromatik fraksiyonları korumak için düşük sıcaklıkta öğütme altında işlenen geleneksel bütün ve öğütülmüş hardal tohumları.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "name": "Hardal Tohumu",
+        "desc": "Hindistan'ın geleneksel üretim alanlarından yüksek yağ içeriğine ve karakteristik keskinliğe sahip baharatlı hardal tohumları.",
+        "details": {
+          "applications": "• Gıda işleme\n• Baharat karışımları\n• Turşular\n• Çeşniler\n• Yağ üretimi\n• Marinatlar"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Kerala Baharat Kemeri, Hindistan",
-          "packaging": "Çok Katlı Kraft Kağıt Torbalar (25 kg)",
-          "purity": "%100 Saf, Ağır Metal İçermez",
-          "grade": "Üstün İhracat Kalitesi",
-          "minOrder": "500 Kilogram"
+          "origin": "Rajasthan & Uttar Pradesh, Hindistan",
+          "availableForms": ["Bütün Hardal Tohumu", "Hardal Tozu", "Kırık Hardal"],
+          "packaging": "25 kg çok katlı kraft torbalar • Özel ambalajlar",
+          "purity": "Premium İhracat Kalitesi • Hijyenik Olarak İşlenmiş",
+          "grade": "İhracat Kalitesi Bütün Hardal Tohumları",
+          "minOrder": "100 Kilogram"
         }
       },
       "s-bayleaves": {
-        "name": "Defne Yaprağı",
-        "desc": "Aromatik fraksiyonları korumak için düşük sıcaklıkta öğütme altında işlenen geleneksel bütün ve öğütülmüş defne yaprakları.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "name": "Defne Yaprağı (Tejpatta)",
+        "desc": "Çorbalar, köriler, pilavlar ve et suları için zarif bitkisel aromalara sahip aromatik Hint defne yaprakları (Tejpatta).",
+        "details": {
+          "applications": "• Gıda işleme\n• Baharat karışımları\n• Çorbalar\n• Köriler\n• Pirinç yemekleri\n• Çeşniler\n• Bitkisel ürünler"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Kerala Baharat Kemeri, Hindistan",
-          "packaging": "Çok Katlı Kraft Kağıt Torbalar (25 kg)",
-          "purity": "%100 Saf, Ağır Metal İçermez",
-          "grade": "Üstün İhracat Kalitesi",
-          "minOrder": "500 Kilogram"
+          "origin": "Uttarakhand & Himachal Pradesh, Hindistan",
+          "availableForms": ["Bütün Yapraklar", "Kırılmış Yapraklar", "Defne Yaprağı Tozu"],
+          "packaging": "25 kg çok katlı kraft torbalar • Özel toptan ambalaj",
+          "purity": "Premium İhracat Kalitesi • Hijyenik Olarak İşlenmiş",
+          "grade": "İhracat Kalitesi",
+          "minOrder": "100 Kilogram"
         }
       },
       "s-garammasala": {
         "name": "Garam Masala",
-        "desc": "Aromatik fraksiyonları korumak için düşük sıcaklıkta öğütme altında işlenen geleneksel bütün ve öğütülmüş garam masala.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "desc": "Dengeli sıcak aroması ve geleneksel lezzet derinliğiyle seçkin bütün baharatlardan ustalıkla harmanlanmış baharat karışımı.",
+        "details": {
+          "applications": "• Yemek pişirme\n• Köriler\n• Soslar\n• Marinatlar\n• Atıştırmalıklar\n• Hazır yemekler\n• Gıda işleme"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Kerala Baharat Kemeri, Hindistan",
-          "packaging": "Çok Katlı Kraft Kağıt Torbalar (25 kg)",
-          "purity": "%100 Saf, Ağır Metal İçermez",
-          "grade": "Üstün İhracat Kalitesi",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan",
+          "availableForms": ["İnce Toz", "İri Karışım", "Özel Karışımlar"],
+          "packaging": "25 kg çok katlı kraft torbalar • Özel ambalajlar",
+          "purity": "Premium İhracat Kalitesi • Hijyenik Olarak İşlenmiş",
+          "grade": "Premium Baharat Karışımı",
+          "minOrder": "100 Kilogram"
         }
       },
       "s-mixedspice": {
-        "name": "Karışık Baharat Karışımları",
-        "desc": "Aromatik fraksiyonları korumak için düşük sıcaklıkta öğütme altında işlenen geleneksel bütün ve öğütülmüş karışık baharat karışımları.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "name": "Özel Baharat Karışımları",
+        "desc": "Dünya genelindeki restoran zincirleri, gıda markaları ve toptancılar için seçkin hammaddelerden özel olarak formüle edilmiş baharat karışımları.",
+        "details": {
+          "applications": "• Gıda işleme\n• Hazır karışımlar\n• Çeşniler\n• Marinatlar\n• Atıştırmalıklar\n• Soslar\n• Gastronomi & Catering"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Kerala Baharat Kemeri, Hindistan",
-          "packaging": "Çok Katlı Kraft Kağıt Torbalar (25 kg)",
-          "purity": "%100 Saf, Ağır Metal İçermez",
-          "grade": "Üstün İhracat Kalitesi",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan",
+          "availableForms": ["İnce Toz", "İri Karışım", "Özel Formülasyonlar"],
+          "packaging": "25 kg çok katlı kraft torbalar • Dökme ve özel marka ambalajları",
+          "purity": "Premium İhracat Kalitesi • Hijyenik Olarak İşlenmiş",
+          "grade": "Premium Baharat Karışımı",
+          "minOrder": "100 Kilogram"
         }
       },
+      "s-kalamasala": {
+        "name": "Kala Masala",
+        "desc": "Dharaaveda Kala Masala, koyu rengi, zengin aroması ve katkısız hafif acılığıyla kavrulmuş bütün baharatlardan elde edilen geleneksel bir Maharaştra baharat karışımıdır.",
+        "details": {
+          "applications": "• Maharaştra körileri ve sosları\n• Sebze yemekleri\n• Misal, Usal & Zunka\n• Sokak lezzetleri\n• Pilav & Pulao\n• Mercimek yemekleri\n• Otel ve restoran mutfakları\n• Hazır yemekler & gıda endüstrisi"
+        },
+        "pricing": "Ticaret Masasına Danışın",
+        "spec": {
+          "origin": "Hindistan – Maharashtra",
+          "availableForms": ["İnce Toz", "Orta Öğütme", "Özel Öğütme Dereceleri"],
+          "packaging": "Perakende & Toptan Ambalajlar: 20 g • 50 g • 100 g • 250 g • 500 g • 1 kg • 5 kg • 10 kg • 25 kg",
+          "purity": "Saf Otantik Baharat Karışımı • Dolgu maddesi içermez",
+          "grade": "Premium Gıda Kalitesi • İhracat Kalitesi • Endüstriyel Kalite",
+          "minOrder": "200 Kilogram"
+        }
+      },
+
+      /* ==================== 2. KURUTULMUŞ SEBZE TOZLARI ==================== */
       "vp-beetroot": {
         "name": "Pancar Tozu",
-        "desc": "Sağlık karışımları için yüksek doğal betalainler, nitratlar ve diyet lifleri içeren zengin kırmızı pancar tozu.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "desc": "Smoothie'ler, fırıncılık, gıdalar ve doğal renk vericiler için zengin doğal rengi ve ince lezzetiyle kaliteli kırmızı pancardan elde edilmiştir.",
+        "details": {
+          "applications": "• Sağlıklı gıdalar\n• İçecekler\n• Smoothie'ler\n• Unlu mamuller\n• Gıda işleme\n• Nutrasötikler\n• Doğal gıda renklendiricileri"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Vedik Ovalar, Hindistan",
-          "packaging": "Lamine neme dayanıklı variller (20kg)",
-          "purity": "%100 Saf Kurutulmuş Sebze, Katkı Maddesi Yok",
-          "grade": "Premium Püskürterek Kurutulmuş / Düşük Sıcaklıkta Öğütülmüş",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan",
+          "availableForms": ["İnce Toz", "Özel Öğütme Dereceleri"],
+          "packaging": "25 kg çok katlı kraft torbalar • Özel ambalajlar",
+          "purity": "Premium İhracat Kalitesi • Hijyenik Olarak İşlenmiş",
+          "grade": "Premium Gıda Kalitesi",
+          "minOrder": "100 Kilogram"
         }
       },
-      "vp-tomato": {
+      "vp-tomatopowder": {
         "name": "Domates Tozu",
-        "desc": "Hazır çorbalar, soslar ve baharat losyonları için ideal, olgun organik domateslerden hazırlanan ince püskürtülerek kurutulmuş kırmızı domates tozu.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "desc": "Güneşte olgunlaşmış domateslerden üretilmiş, tazeliği, aromayı ve likopen içeriğini korumak için nazikçe kurutulmuş ve ince öğütülmüştür.",
+        "details": {
+          "applications": "• Çorbalar\n• Soslar\n• Ketçap\n• Çeşniler\n• Atıştırmalıklar\n• Hazır gıdalar\n• Hazır menüler\n• Unlu mamuller\n• Nutrasötikler"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Karnataka Çiftlikleri, Hindistan",
-          "packaging": "Lamine neme dayanıklı variller (20kg)",
-          "purity": "%100 Saf Kurutulmuş Sebze, Katkı Maddesi Yok",
-          "grade": "Premium Püskürterek Kurutulmuş / Düşük Sıcaklıkta Öğütülmüş",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan",
+          "availableForms": ["İnce Toz", "Özel Öğütme Dereceleri"],
+          "packaging": "1 kg • 5 kg • 10 kg • 20 kg • 25 kg • Özel ambalajlar",
+          "purity": "%100 Saf Domates Tozu – Yapay katkı maddesi içermez",
+          "grade": "Gıda Kalitesi / İhracat Kalitesi",
+          "minOrder": "100 Kilogram"
         }
       },
       "vp-potato": {
         "name": "Patates Tozu",
-        "desc": "Hızlı çözünürlük ve lezzet dağılımı için mikro gözenek standartlarına göre öğütülmüş yüksek saflıkta kurutulmuş patates tozu.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "desc": "Çorbalar, püreler, hamurlar ve atıştırmalıklar için doğal lezzeti ve güvenilir bağlayıcı gücüyle pürüzsüz, iyi çözünür patates tozu.",
+        "details": {
+          "applications": "• Gıda işleme\n• Çorbalar\n• Soslar\n• Atıştırmalıklar\n• Unlu mamuller\n• Hazır karışımlar\n• Pratik yemekler"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Maharashtra, Hindistan",
-          "packaging": "Lamine neme dayanıklı variller (20kg)",
-          "purity": "%100 Saf Kurutulmuş Sebze, Katkı Maddesi Yok",
-          "grade": "Premium Püskürterek Kurutulmuş / Düşük Sıcaklıkta Öğütülmüş",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan",
+          "availableForms": ["İnce Toz", "Özel Öğütme Dereceleri"],
+          "packaging": "25 kg çok katlı kraft torbalar • Özel ambalajlar",
+          "purity": "Premium İhracat Kalitesi • Hijyenik Olarak İşlenmiş",
+          "grade": "Premium Gıda Kalitesi",
+          "minOrder": "100 Kilogram"
         }
       },
       "vp-garlic": {
         "name": "Sarımsak Tozu",
-        "desc": "Güçlü allisin aroması ve dağılabilirlik sağlayan, aromatik ampullerden öğütülmüş konsantre sarımsak tozu.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "desc": "Çeşniler ve soslar için yoğun aroması ve hızlı çözünürlüğüyle ince toz haline getirilmiş seçkin sarımsak dişleri.",
+        "details": {
+          "applications": "• Gıda işleme\n• Çeşniler\n• Baharat karışımları\n• Soslar\n• Atıştırmalıklar\n• Hazır yemekler\n• Unlu mamuller"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Madya Pradeş, Hindistan",
-          "packaging": "Lamine neme dayanıklı variller (20kg)",
-          "purity": "%100 Saf Kurutulmuş Sebze, Katkı Maddesi Yok",
-          "grade": "Premium Püskürterek Kurutulmuş / Düşük Sıcaklıkta Öğütülmüş",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan",
+          "availableForms": ["İnce Toz", "İri Toz", "Özel Öğütme Dereceleri"],
+          "packaging": "25 kg çok katlı kraft torbalar • Özel ambalajlar",
+          "purity": "Premium İhracat Kalitesi • Hijyenik Olarak İşlenmiş",
+          "grade": "Premium Gıda Kalitesi",
+          "minOrder": "100 Kilogram"
         }
       },
       "vp-ginger": {
         "name": "Zencefil Tozu",
-        "desc": "Şekerleme ve bitki çayı harmanlamasında yaygın olarak kullanılan, güçlü gingerol sıcaklığını paketleyen ince zencefil kökü tozu.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "desc": "Çaylar, unlu mamuller, çeşniler ve bütünsel sağlık ürünleri için ısıtıcı acılığıyla taze rizomlardan elde edilen aromatik zencefil tozu.",
+        "details": {
+          "applications": "• Gıda işleme\n• İçecekler\n• Unlu mamuller\n• Baharat karışımları\n• Çeşniler\n• Nutrasötikler\n• Ayurveda"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Kuzeydoğu Tepeleri, Hindistan",
-          "packaging": "Lamine neme dayanıklı variller (20kg)",
-          "purity": "%100 Saf Kurutulmuş Sebze, Katkı Maddesi Yok",
-          "grade": "Premium Püskürterek Kurutulmuş / Düşük Sıcaklıkta Öğütülmüş",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan",
+          "availableForms": ["İnce Toz", "İri Toz", "Özel Öğütme Dereceleri"],
+          "packaging": "25 kg çok katlı kraft torbalar • Özel ambalajlar",
+          "purity": "Premium İhracat Kalitesi • Hijyenik Olarak İşlenmiş",
+          "grade": "Premium Gıda Kalitesi",
+          "minOrder": "100 Kilogram"
         }
       },
       "vp-onion": {
         "name": "Soğan Tozu",
-        "desc": "Kurutulmuş beyaz/kırmızı soğan tozu, yiyecek karışımlarına çabuk lezzetli soğan tatlılığı ve lezzeti katar.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "desc": "Soslar, çorbalar ve atıştırmalık baharatları için özenle ayıklanmış soğanlardan elde edilen tam kıvamında, tatlımsı-baharatlı soğan tozu.",
+        "details": {
+          "applications": "• Gıda işleme\n• Çeşniler\n• Baharat karışımları\n• Çorbalar\n• Soslar\n• Atıştırmalıklar\n• Hazır yemekler"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Nashik Bölgesi, Hindistan",
-          "packaging": "Lamine neme dayanıklı variller (20kg)",
-          "purity": "%100 Saf Kurutulmuş Sebze, Katkı Maddesi Yok",
-          "grade": "Premium Püskürterek Kurutulmuş / Düşük Sıcaklıkta Öğütülmüş",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan",
+          "availableForms": ["İnce Toz", "İri Toz", "Özel Öğütme Dereceleri"],
+          "packaging": "25 kg çok katlı kraft torbalar • Özel ambalajlar",
+          "purity": "Premium İhracat Kalitesi • Hijyenik Olarak İşlenmiş",
+          "grade": "Premium Gıda Kalitesi",
+          "minOrder": "100 Kilogram"
         }
       },
       "vp-spinach": {
         "name": "Ispanak Tozu",
-        "desc": "Yüksek dereceli ıspanak yapraklarından kurutulmuş ince yeşil toz, diyet demirini ve doğal klorofil rengini kilitler.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "desc": "Makarnalar, hamurlar ve sağlıklı içecekler için klorofil, demir ve lif içeriğini koruyacak şekilde nazikçe kurutulmuş taze ıspanak yaprakları.",
+        "details": {
+          "applications": "• Nutrasötikler & Besin Takviyeleri\n• Smoothie'ler & Fonksiyonel İçecekler\n• Çorbalar & Soslar\n• Unlu Mamuller & Hamur İşleri\n• Erişteler & Hazır Yemekler\n• Çeşniler & Karışımlar"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Himalaya Etekleri, Hindistan",
-          "packaging": "Lamine neme dayanıklı variller (20kg)",
-          "purity": "%100 Saf Kurutulmuş Sebze, Katkı Maddesi Yok",
-          "grade": "Premium Püskürterek Kurutulmuş / Düşük Sıcaklıkta Öğütülmüş",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan",
+          "availableForms": ["İnce Toz", "Özel Öğütme Dereceleri"],
+          "packaging": "25 kg çok katlı kraft torbalar • Özel ambalajlar",
+          "purity": "Premium İhracat Kalitesi • Hijyenik Olarak İşlenmiş",
+          "grade": "Premium Gıda Kalitesi",
+          "minOrder": "100 Kilogram"
         }
       },
       "vp-carrot": {
         "name": "Havuç Tozu",
-        "desc": "Hızlı çözünürlük ve lezzet dağılımı için mikro gözenek standartlarına göre öğütülmüş yüksek saflıkta kurutulmuş havuç tozu.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "desc": "Çorbalar, bebek mamaları, smoothie'ler ve unlu mamul karışımları için beta-karoten bakımından zengin, ince öğütülmüş taze havuç tozu.",
+        "details": {
+          "applications": "• Besin Takviyeleri & Nutrasötikler\n• Çorbalar & Soslar\n• Fırıncılık & Şekerleme\n• Hazır Karışımlar\n• Bebek Maması Formülasyonları\n• Smoothie'ler & Canlandırıcı İçecekler\n• Makarna, Erişte & Atıştırmalıklar"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Maharashtra, Hindistan",
-          "packaging": "Lamine neme dayanıklı variller (20kg)",
-          "purity": "%100 Saf Kurutulmuş Sebze, Katkı Maddesi Yok",
-          "grade": "Premium Püskürterek Kurutulmuş / Düşük Sıcaklıkta Öğütülmüş",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan",
+          "availableForms": ["İnce Toz", "Özel Öğütme Dereceleri"],
+          "packaging": "25 kg çok katlı kraft torbalar • Özel ambalajlar",
+          "purity": "Premium İhracat Kalitesi • Hijyenik Olarak İşlenmiş",
+          "grade": "Premium Gıda Kalitesi",
+          "minOrder": "100 Kilogram"
         }
       },
       "vp-cabbage": {
         "name": "Lahana Tozu",
-        "desc": "Hızlı çözünürlük ve lezzet dağılımı için mikro gözenek standartlarına göre öğütülmüş yüksek saflıkta kurutulmuş lahana tozu.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "desc": "Hazır çorbalar, erişte karışımları, çeşniler ve endüstriyel hazır gıdalar için taze beyaz lahanadan üretilmiş ince lahana tozu.",
+        "details": {
+          "applications": "• Çorbalar & Soslar\n• Çeşni & Baharat Karışımları\n• Hazır Karışımlar\n• Pratik Yemekler\n• Unlu Mamuller & Tuzlu Atıştırmalıklar\n• Erişteler & Pratik Gıdalar"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Maharashtra, Hindistan",
-          "packaging": "Lamine neme dayanıklı variller (20kg)",
-          "purity": "%100 Saf Kurutulmuş Sebze, Katkı Maddesi Yok",
-          "grade": "Premium Püskürterek Kurutulmuş / Düşük Sıcaklıkta Öğütülmüş",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan",
+          "availableForms": ["İnce Toz", "Talep Üzerine Özel Öğütme Dereceleri"],
+          "packaging": "25 kg çok katlı kraft torbalar • Özel ambalajlar",
+          "purity": "Premium İhracat Kalitesi • Hijyenik Olarak İşlenmiş",
+          "grade": "Premium Gıda Kalitesi",
+          "minOrder": "100 Kilogram"
         }
       },
       "vp-moringa": {
-        "name": "Baget (Moringa) Tozu",
-        "desc": "Besleyici moringa kabuğu ve yaprak tozu, aşırı vitamin ve antioksidan miktarını korumak için temiz odalarda işlenir.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "name": "Moringa Sebze Tozu (Drumstick)",
+        "desc": "Fonksiyonel gıdalar ve çorbalar için besin profilini koruyacak şekilde işlenmiş taze moringa meyve/sebze kabuklarından elde edilmiştir.",
+        "details": {
+          "applications": "• Çorbalar & Soslar\n• Çeşni & Baharat Karışımları\n• Hazır Karışımlar\n• Hazır Yemekler\n• Unlu Mamuller & Tuzlu Atıştırmalıklar\n• Fonksiyonel Gıda Formülasyonları"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Latur Vadisi, Hindistan",
-          "packaging": "Lamine neme dayanıklı variller (20kg)",
-          "purity": "%100 Saf Kurutulmuş Sebze, Katkı Maddesi Yok",
-          "grade": "Premium Püskürterek Kurutulmuş / Düşük Sıcaklıkta Öğütülmüş",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan",
+          "availableForms": ["İnce Toz", "Talep Üzerine Özel Öğütme Dereceleri"],
+          "packaging": "25 kg çok katlı kraft torbalar • Özel ambalajlar",
+          "purity": "Premium İhracat Kalitesi • Hijyenik Olarak İşlenmiş",
+          "grade": "Premium Gıda Kalitesi",
+          "minOrder": "100 Kilogram"
         }
       },
       "vp-greenchilli": {
         "name": "Yeşil Biber Tozu",
-        "desc": "Hızlı çözünürlük ve lezzet dağılımı için mikro gözenek standartlarına göre öğütülmüş yüksek saflıkta kurutulmuş yeşil biber tozu.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "desc": "Marinatlar, atıştırmalıklar ve soslar için canlı yeşil rengi ve taze acılığıyla ince toz halinde kurutulmuş taze yeşil biberler.",
+        "details": {
+          "applications": "• Çorbalar & Soslar\n• Çeşni & Baharat Karışımları\n• Hazır Karışımlar\n• Hazır Yemekler\n• Tuzlu Atıştırmalıklar\n• Dondurulmuş & Hazır Gıdalar"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Maharashtra, Hindistan",
-          "packaging": "Lamine neme dayanıklı variller (20kg)",
-          "purity": "%100 Saf Kurutulmuş Sebze, Katkı Maddesi Yok",
-          "grade": "Premium Püskürterek Kurutulmuş / Düşük Sıcaklıkta Öğütülmüş",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan",
+          "availableForms": ["İnce Toz", "Talep Üzerine Özel Öğütme Dereceleri"],
+          "packaging": "25 kg çok katlı kraft torbalar • Özel ambalajlar",
+          "purity": "Premium İhracat Kalitesi • Hijyenik Olarak İşlenmiş",
+          "grade": "Premium Gıda Kalitesi",
+          "minOrder": "100 Kilogram"
         }
       },
       "vp-corianderleaf": {
         "name": "Kişniş Yaprağı Tozu",
-        "desc": "Hızlı çözünürlük ve lezzet dağılımı için mikro gözenek standartlarına göre öğütülmüş yüksek saflıkta kurutulmuş kişniş yaprağı tozu.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "desc": "Soslar ve mezeler için taze otsu kokusu ve doğal yeşil rengiyle ince toz haline getirilmiş, nazikçe kurutulmuş kişniş yaprakları.",
+        "details": {
+          "applications": "• Çorbalar & Soslar\n• Çeşni & Baharat Karışımları\n• Hazır Karışımlar\n• Hazır Yemekler\n• Atıştırmalıklar & Çerezler\n• Marinatlar & Salata Sosları"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Maharashtra, Hindistan",
-          "packaging": "Lamine neme dayanıklı variller (20kg)",
-          "purity": "%100 Saf Kurutulmuş Sebze, Katkı Maddesi Yok",
-          "grade": "Premium Püskürterek Kurutulmuş / Düşük Sıcaklıkta Öğütülmüş",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan",
+          "availableForms": ["İnce Toz", "Talep Üzerine Özel Öğütme Dereceleri"],
+          "packaging": "25 kg çok katlı kraft torbalar • Özel ambalajlar",
+          "purity": "Premium İhracat Kalitesi • Hijyenik Olarak İşlenmiş",
+          "grade": "Premium Gıda Kalitesi",
+          "minOrder": "100 Kilogram"
         }
       },
-      "vp-mint": {
+      "vp-mintpowder": {
         "name": "Nane Tozu",
-        "desc": "Hızlı çözünürlük ve lezzet dağılımı için mikro gözenek standartlarına göre öğütülmüş yüksek saflıkta kurutulmuş nane tozu.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "desc": "İçecekler, çaylar, Hint turşuları (chutney) ve çeşniler için canlandırıcı aroması ve ferahlatıcı tadıyla kurutulmuş nane yapraklarından üretilmiştir.",
+        "details": {
+          "applications": "• Çeşniler\n• Baharat Karışımları\n• İçecekler\n• Bitki Çayları\n• Chutney & Soslar\n• Atıştırmalıklar\n• Sağlık Formülasyonları"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Maharashtra, Hindistan",
-          "packaging": "Lamine neme dayanıklı variller (20kg)",
-          "purity": "%100 Saf Kurutulmuş Sebze, Katkı Maddesi Yok",
-          "grade": "Premium Püskürterek Kurutulmuş / Düşük Sıcaklıkta Öğütülmüş",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan",
+          "availableForms": ["İnce Toz", "Orta Öğütme", "Özel Öğütme Dereceleri"],
+          "packaging": "100 g • 250 g • 500 g • 1 kg • 10 kg • 20 kg • 25 kg • Özel Ambalajlar",
+          "purity": "%100 Saf Nane Tozu – Yapay katkı maddesi içermez",
+          "grade": "Gıda Kalitesi / İhracat Kalitesi",
+          "minOrder": "100 Kilogram"
         }
       },
+      /* ==================== 3. KURUTULMUŞ MEYVE TOZLARI ==================== */
       "fp-banana": {
         "name": "Muz Tozu",
-        "desc": "Sağlıklı glutensiz un formülasyonlarında kullanılan, dirençli nişastalar açısından zengin, kurutulmuş yeşil muz tozu.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "desc": "Unlu mamuller, bebek mamaları ve smoothie'ler için doğal tatlılığı, aromayı ve besin maddelerini koruyacak şekilde güneşte olgunlaşmış muzlardan nazikçe kurutulmuştur.",
+        "details": {
+          "applications": "• Besin Takviyeleri & Nutrasötikler\n• Bebek Maması & Çocuk Beslenmesi\n• Smoothie'ler & Fonksiyonel İçecekler\n• Fırıncılık & Şekerleme\n• Süt Ürünleri & Dondurma\n• Hazır Karışımlar\n• Kahvaltılık Gevrekler\n• Gıda İşleme"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Wayanad Yaylaları, Hindistan",
-          "packaging": "Ana kartonlarda alüminyum vakum folyosu ekler",
-          "purity": "%100 Organik Meyve Pulpundan Püskürterek Kurutulmuş",
-          "grade": "Yiyecek ve İçecek A Sınıfı",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan",
+          "availableForms": ["İnce Toz", "Talep Üzerine Özel Öğütme Dereceleri"],
+          "packaging": "25 kg çok katlı kraft torbalar • Özel ambalajlar",
+          "purity": "Premium İhracat Kalitesi • Hijyenik Olarak İşlenmiş",
+          "grade": "Premium Gıda Kalitesi",
+          "minOrder": "100 Kilogram"
         }
       },
       "fp-mango": {
         "name": "Mango Tozu",
-        "desc": "Otantik tropikal tadı, altın rengini ve doğal şekerleri koruyan, püskürtülerek kurutulmuş Kesar ve Alphonso mango posası tozu.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "desc": "Tropikal aroması, canlı altın rengi ve zengin doğal meyve şekerleriyle birinci sınıf Hint mangolarından üretilmiştir.",
+        "details": {
+          "applications": "• İçecekler & Smoothie Karışımları\n• Fırıncılık & Şekerleme\n• Süt Ürünleri & Dondurma\n• Besin Takviyeleri\n• Hazır Tatlılar\n• Kahvaltılık Gevrekler\n• Gıda İşleme"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Ratnagiri Meyve Bahçeleri, Hindistan",
-          "packaging": "Ana kartonlarda alüminyum vakum folyosu ekler",
-          "purity": "%100 Organik Meyve Pulpundan Püskürterek Kurutulmuş",
-          "grade": "Yiyecek ve İçecek A Sınıfı",
-          "minOrder": "500 Kilogram"
+          "origin": "Ratnagiri & Güney Hindistan Meyve Bahçeleri",
+          "availableForms": ["İnce Toz", "Talep Üzerine Özel Öğütme Dereceleri"],
+          "packaging": "Ana koliler içinde alüminyum vakumlu torbalar",
+          "purity": "%100 meyve püresinden püskürtmeyle kurutulmuş",
+          "grade": "Gıda ve İçecek Kalite Sınıfı A",
+          "minOrder": "100 Kilogram"
+        }
+      },
+      "fp-pineapple": {
+        "name": "Ananas Tozu",
+        "desc": "İçecekler ve dolgular için C vitamini ve bromelain açısından zengin, ferahlatıcı tropik lezzetiyle olgun ananaslardan püskürtmeyle kurutulmuştur.",
+        "details": {
+          "applications": "• İçecekler & Smoothie Karışımları\n• Besin Takviyeleri\n• Fırıncılık & Şekerleme\n• Süt Ürünleri & Dondurma\n• Hazır Karışımlar\n• Meyveli Tatlılar\n• Kahvaltılık Gevrekler"
+        },
+        "pricing": "Ticaret Masasına Danışın",
+        "spec": {
+          "origin": "Kerala & Kuzeydoğu Hindistan",
+          "availableForms": ["Püskürtmeyle kurutulmuş ince toz", "Talep üzerine dondurularak kurutulmuş toz", "Özel öğütme dereceleri"],
+          "packaging": "Gıdaya uygun iç astarlı 25 kg çok katlı kraft torbalar • İhracat için alüminyum vakumlu torbalar",
+          "purity": "%100 saf meyve tozu • Yapay renklendirici içermez • İlave şeker içermez",
+          "grade": "Premium Gıda ve İçecek Kalitesi",
+          "minOrder": "100 Kilogram"
+        }
+      },
+      "fp-papaya": {
+        "name": "Papaya Tozu",
+        "desc": "Sağlıklı içecekler ve gıdalar için doğal enzimler (papain) ve vitaminler açısından zengin, tam olgun papayalardan nazikçe toz haline getirilmiştir.",
+        "details": {
+          "applications": "• Gıda ve İçecek Formülasyonları\n• Smoothie'ler, Shake'ler & Canlandırıcı İçecekler\n• Fırıncılık & Şekerleme\n• Tatlılar & Hazır Karışımlar\n• Soslar & Salata Sosları\n• Nutrasötikler & Fonksiyonel Gıdalar"
+        },
+        "pricing": "Ticaret Masasına Danışın",
+        "spec": {
+          "origin": "Hindistan",
+          "availableForms": ["İnce Toz", "Özel Parçacık Boyutları", "Toptan & Özel Marka Ambalajları"],
+          "packaging": "100 g / 250 g / 500 g / 1 kg Perakende Torbalar • 5 kg / 10 kg / 25 kg Toptan Ambalajlar",
+          "purity": "%100 Saf Papaya Tozu • Koruyucu madde içermez",
+          "grade": "Gıda Kalitesi / İhracat Kalitesi",
+          "minOrder": "100 Kilogram"
         }
       },
       "fp-guava": {
         "name": "Guava Tozu",
-        "desc": "Gurme karıştırıcılar ve fırınlama için doğal aromayı ve görsel tonları yakalayan guava tozunun püskürtülerek kurutulmuş birinci sınıf meyve suyu tozu.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "desc": "Egzotik-hafif aroması, olağanüstü yüksek C vitamini ve lif içeriğiyle taze guavalardan püskürtmeyle kurutulmuştur.",
+        "details": {
+          "applications": "• İçecekler & Smoothie Karışımları\n• Besin Takviyeleri & Nutrasötikler\n• Fırıncılık & Şekerleme\n• Süt Ürünleri & Dondurma\n• Hazır Karışımlar\n• Meyveli Tatlılar\n• Gevrekler & Gıda İşleme"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Maharashtra, Hindistan",
-          "packaging": "Ana kartonlarda alüminyum vakum folyosu ekler",
-          "purity": "%100 Organik Meyve Pulpundan Püskürterek Kurutulmuş",
-          "grade": "Yiyecek ve İçecek A Sınıfı",
+          "origin": "Hindistan (Maharashtra & Andhra Pradesh)",
+          "availableForms": ["Püskürtmeyle kurutulmuş ince toz", "Talep üzerine dondurularak kurutulmuş", "Özel öğütme dereceleri"],
+          "packaging": "Polietilen astarlı 25 kg çok katlı kraft torbalar • Alüminyum folyolu vakumlu torbalar",
+          "purity": "%100 saf guava meyvesi tozu • İlave şeker içermez",
+          "grade": "Premium Gıda ve İçecek Kalitesi",
           "minOrder": "500 Kilogram"
         }
       },
       "fp-pomegranate": {
         "name": "Nar Tozu",
-        "desc": "Antioksidan bakımından zengin nar suyu tozu, yüksek brix'i ve güzel pembe-kırmızı rengi korumak için püskürtülerek kurutulur.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "desc": "Parlak yakut kırmızısı rengi, zengin polifenolleri, antioksidanları ve C vitamini ile nar suyundan elde edilmiştir.",
+        "details": {
+          "applications": "• İçecekler & Smoothie Karışımları\n• Besin Takviyeleri\n• Fırıncılık & Şekerleme\n• Süt Ürünleri & Dondurma\n• Hazır Karışımlar\n• Meyveli Tatlılar\n• Gıda İşleme"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Deccan Platosu, Hindistan",
-          "packaging": "Ana kartonlarda alüminyum vakum folyosu ekler",
-          "purity": "%100 Organik Meyve Pulpundan Püskürterek Kurutulmuş",
-          "grade": "Yiyecek ve İçecek A Sınıfı",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan (Maharashtra & Gujarat)",
+          "availableForms": ["Püskürtmeyle kurutulmuş ince toz", "Talep üzerine dondurularak kurutulmuş", "Özel öğütme dereceleri"],
+          "packaging": "Polietilen astarlı 25 kg çok katlı kraft torbalar • Alüminyum folyolu vakumlu torbalar",
+          "purity": "%100 saf nar meyvesi tozu • Yapay katkı maddesi içermez",
+          "grade": "Premium Gıda ve İçecek Kalitesi",
+          "minOrder": "100 Kilogram"
         }
       },
-      "fp-pineapple": {
-        "name": "Ananas Tozu",
-        "desc": "Gurme mikserler ve fırınlama için doğal aromayı ve görsel tonları yakalayan ananas tozunun spreyle kurutulmuş birinci sınıf meyve suyu tozu.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+      "fp-amla": {
+        "name": "Amla Tozu (Hint Bektaşi Üzümü)",
+        "desc": "Doğanın en zengin doğal C vitamini kaynaklarından biri olan ve Ayurveda'da köklü bir yere sahip taze Amla meyvelerinden elde edilmiş yüksek kaliteli toz.",
+        "details": {
+          "applications": "• Canlandırıcı & Sağlık İçecekleri\n• Smoothie'ler & Fonksiyonel İçecekler\n• Ayurvedik & Bitkisel Formülasyonlar\n• Nutrasötikler\n• Besin Takviyeleri\n• Bitki Çayları\n• Kozmetik & Saç Bakım Ürünleri"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Maharashtra, Hindistan",
-          "packaging": "Ana kartonlarda alüminyum vakum folyosu ekler",
-          "purity": "%100 Organik Meyve Pulpundan Püskürterek Kurutulmuş",
-          "grade": "Yiyecek ve İçecek A Sınıfı",
-          "minOrder": "500 Kilogram"
-        }
-      },
-      "fp-papaya": {
-        "name": "Papaya Tozu",
-        "desc": "Gurme karıştırıcılar ve pişirme için doğal aromayı ve görsel tonları yakalayan papaya tozunun püskürtülerek kurutulmuş birinci sınıf meyve suyu tozu.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
-        "spec": {
-          "origin": "Maharashtra, Hindistan",
-          "packaging": "Ana kartonlarda alüminyum vakum folyosu ekler",
-          "purity": "%100 Organik Meyve Pulpundan Püskürterek Kurutulmuş",
-          "grade": "Yiyecek ve İçecek A Sınıfı",
-          "minOrder": "500 Kilogram"
-        }
-      },
-      "fp-apple": {
-        "name": "Elma Tozu",
-        "desc": "Gurme karıştırıcılar ve fırınlama için doğal aromayı ve görsel tonları yakalayan, elma tozunun püskürtülerek kurutulmuş birinci sınıf meyve suyu tozu.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
-        "spec": {
-          "origin": "Maharashtra, Hindistan",
-          "packaging": "Ana kartonlarda alüminyum vakum folyosu ekler",
-          "purity": "%100 Organik Meyve Pulpundan Püskürterek Kurutulmuş",
-          "grade": "Yiyecek ve İçecek A Sınıfı",
-          "minOrder": "500 Kilogram"
-        }
-      },
-      "fp-orange": {
-        "name": "Portakal Tozu",
-        "desc": "Gurme mikserler ve fırınlama için doğal aromayı ve görsel tonları yakalayan portakal tozundan spreyle kurutulmuş birinci sınıf meyve suyu tozu.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
-        "spec": {
-          "origin": "Maharashtra, Hindistan",
-          "packaging": "Ana kartonlarda alüminyum vakum folyosu ekler",
-          "purity": "%100 Organik Meyve Pulpundan Püskürterek Kurutulmuş",
-          "grade": "Yiyecek ve İçecek A Sınıfı",
-          "minOrder": "500 Kilogram"
-        }
-      },
-      "fp-lemon": {
-        "name": "Limon Tozu",
-        "desc": "Gurme karıştırıcılar ve fırınlama için doğal aromayı ve görsel tonları yakalayan, püskürtülerek kurutulmuş birinci sınıf meyve suyu tozu ve limon tozu.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
-        "spec": {
-          "origin": "Maharashtra, Hindistan",
-          "packaging": "Ana kartonlarda alüminyum vakum folyosu ekler",
-          "purity": "%100 Organik Meyve Pulpundan Püskürterek Kurutulmuş",
-          "grade": "Yiyecek ve İçecek A Sınıfı",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan",
+          "availableForms": ["İnce Amla Tozu", "Özel Öğütme Dereceleri", "Toptan & Özel Marka"],
+          "packaging": "100 g - 1 kg Torbalar • 5 kg - 25 kg Toptan Ambalajlar • Gıdaya uygun iç astarlı kraft torbalar",
+          "purity": "%100 Amla Tozu – Renklendirici ve koruyucu içermez",
+          "grade": "Gıda Kalitesi / İhracat Kalitesi",
+          "minOrder": "100 Kilogram"
         }
       },
       "fp-strawberry": {
         "name": "Çilek Tozu",
-        "desc": "Gurme karıştırıcılar ve fırınlama için doğal aromayı ve görsel tonları yakalayan, çilek tozunun püskürtülerek kurutulmuş birinci sınıf meyve suyu tozu.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "desc": "Shake'ler, dondurmalar, çikolatalar ve tatlılar için zengin meyve aroması ve çekici kırmızı rengiyle nazikçe kurutulmuş çilek tozu.",
+        "details": {
+          "applications": "• Smoothie'ler, Shake'ler & İçecekler\n• Hazır İçecek Karışımları\n• Fırıncılık & Şekerleme\n• Pastalar, Bisküviler & Tatlılar\n• Dondurma & Yoğurt\n• Çikolata & Dolgular\n• Müsli & Kahvaltılık Gevrekler\n• Nutrasötikler"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Maharashtra, Hindistan",
-          "packaging": "Ana kartonlarda alüminyum vakum folyosu ekler",
-          "purity": "%100 Organik Meyve Pulpundan Püskürterek Kurutulmuş",
-          "grade": "Yiyecek ve İçecek A Sınıfı",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan (Mahabaleshwar Bahçeleri)",
+          "availableForms": ["İnce Çilek Tozu", "Özel Öğütme Dereceleri", "Toptan & Özel Marka"],
+          "packaging": "100 g - 1 kg Torbalar • 5 kg - 25 kg Toptan Ambalajlar • İç astarlı kraft torbalar",
+          "purity": "%100 Çilek Tozu – Yapay aroma ve boya içermez",
+          "grade": "Gıda Kalitesi / İhracat Kalitesi",
+          "minOrder": "100 Kilogram"
         }
       },
-      "fp-amla": {
-        "name": "Amla Tozu",
-        "desc": "Olağanüstü C vitamini seviyeleri sunan, besin takviyeleri için son derece uygun, kurutulmuş Hint bektaşi üzümü (Amla) tozu.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+      "fp-apple": {
+        "name": "Elma Tozu",
+        "desc": "Fırıncılık, kahvaltılık gevrekler ve soslar için zarif meyvemsi aroması ve doğal pektin yapısıyla taze çıtır elmalardan üretilmiştir.",
+        "details": {
+          "applications": "• Smoothie'ler, Shake'ler & Sağlık İçecekleri\n• Fırıncılık & Şekerleme\n• Tatlılar, Dondurma & Yoğurt\n• Hazır İçecek Tozları\n• Gevrekler, Granola & Müsli\n• Fonksiyonel Gıdalar\n• Meyveli Dolgular & Soslar"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Gujarat Meyve Bahçeleri, Hindistan",
-          "packaging": "Ana kartonlarda alüminyum vakum folyosu ekler",
-          "purity": "%100 Saf Amla, yüksek C Vitamini",
-          "grade": "Nutrasötik Standart",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan (Himachal Pradesh & Keşmir)",
+          "availableForms": ["İnce Elma Tozu", "Özel Parçacık Boyutları", "Toptan & Özel Marka"],
+          "packaging": "100 g - 1 kg Torbalar • 5 kg - 25 kg Toptan Ambalajlar • İç astarlı kraft torbalar",
+          "purity": "%100 saf elma meyve tozu",
+          "grade": "Gıda Kalitesi / İhracat Kalitesi",
+          "minOrder": "100 Kilogram"
         }
       },
-      "m-powder": {
-        "name": "Moringa Tozu",
-        "desc": "Organik olarak yetiştirilen Moringa oleifera ağaçlarından elde edilen, zengin protein, demir ve multivitamin indekslerine sahip, ince öğütülmüş ham yaprak tozu.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+      "fp-orange": {
+        "name": "Portakal Tozu",
+        "desc": "Ferahlatıcı içecekler, marinatlar ve şekerlemeler için canlı narenciye lezzetiyle güneş altında olgunlaşmış portakallardan elde edilmiş ince meyve tozu.",
+        "details": {
+          "applications": "• Smoothie'ler, Shake'ler & Canlandırıcı İçecekler\n• Fırıncılık & Şekerleme\n• Hazır İçecek Karışımları\n• Kekler, Kurabiyeler & Tatlılar\n• Dondurma, Yoğurt & Süt Ürünleri\n• Soslar & Salata Sosları\n• Baharat & Aroma Karışımları"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Latur Organik Çiftlikleri, Hindistan",
-          "packaging": "Vakumlu UV bariyerli torbalar (20 kg)",
-          "purity": "USDA ve APEDA Organik Sertifikalı",
-          "grade": "AAA+ Raw Leaf / Concentrated Standard",
+          "origin": "Hindistan (Nagpur Bahçeleri)",
+          "availableForms": ["İnce Portakal Tozu", "Özel Öğütme Dereceleri", "Toptan & Özel Marka"],
+          "packaging": "100 g - 1 kg Torbalar • 5 kg - 25 kg Toptan Ambalajlar • İç astarlı kraft torbalar",
+          "purity": "%100 Portakal Tozu – Boya ve koruyucu içermez",
+          "grade": "Gıda Kalitesi / İhracat Kalitesi",
+          "minOrder": "100 Kilogram"
+        }
+      },
+      "fp-lemon": {
+        "name": "Limon Tozu",
+        "desc": "İçecekler, limonatalar, fırıncılık ve marinatlar için doğal asitliği ve taze limon yağı ile taze limonlardan elde edilmiştir.",
+        "details": {
+          "applications": "• Hazır İçecekler, Meyve Suları & Karışımlar\n• Limonatalar & Sağlık İçecekleri\n• Tatlılar, Dondurma & Yoğurt\n• Soslar, Salata Sosları & Marinatlar\n• Çeşni & Baharat Karışımları\n• Atıştırmalıklar & Çerezler\n• Fırıncılık & Şekerleme"
+        },
+        "pricing": "Ticaret Masasına Danışın",
+        "spec": {
+          "origin": "Hindistan",
+          "availableForms": ["İnce Limon Tozu", "Özel Parçacık Boyutları", "Toptan & Özel Marka"],
+          "packaging": "100 g - 1 kg Torbalar • 5 kg - 25 kg Toptan Ambalajlar • İç astarlı kraft torbalar",
+          "purity": "%100 saf limon tozu – kimyasal katkı içermez",
+          "grade": "Gıda Kalitesi / İhracat Kalitesi",
+          "minOrder": "100 Kilogram"
+        }
+      },
+      "fp-dragonfruit": {
+        "name": "Ejder Meyvesi Tozu (Pitaya)",
+        "desc": "Göz alıcı smoothie kaseleri, tatlılar ve içecekler için antioksidan ve lif açısından zengin, parlak mor-pembe ejder meyvesi tozu.",
+        "details": {
+          "applications": "• Smoothie'ler\n• İçecekler\n• Sağlık İçecekleri\n• Unlu Mamuller\n• Tatlılar\n• Dondurma\n• Şekerleme\n• Doğal Renklendirme"
+        },
+        "pricing": "Ticaret Masasına Danışın",
+        "spec": {
+          "origin": "Hindistan",
+          "availableForms": ["İnce Toz", "Dondurularak Kurutulmuş Toz"],
+          "packaging": "1 kg • 5 kg • 10 kg • 25 kg gıdaya uygun ambalaj • İhracat paketleri",
+          "purity": "%100 saf ejder meyvesi tozu – Yapay katkı içermez",
+          "grade": "Gıda Kalitesi / İhracat Kalitesi",
+          "minOrder": "100 Kilogram"
+        }
+      },
+      "fp-jackfruit": {
+        "name": "Ekmek Ağacı Meyvesi Tozu (Jackfruit)",
+        "desc": "Bitki bazlı tatlılar ve pudingler için egzotik meyve aroması ve değerli diyet lifleriyle tam olgun jak meyvelerinden elde edilmiştir.",
+        "details": {
+          "applications": "• Fırıncılık & Şekerleme\n• Smoothie'ler, Shake'ler & İçecekler\n• Tatlılar, Dondurma & Pudingler\n• Besleyici & Sağlıklı Karışımlar\n• Hazır Karışımlar"
+        },
+        "pricing": "Ticaret Masasına Danışın",
+        "spec": {
+          "origin": "Hindistan – seçkin yetiştirme alanlarından temin edilmiştir",
+          "availableForms": ["İnce Toz", "Dondurularak Kurutulmuş Toz"],
+          "packaging": "500 g • 1 kg • 5 kg • 25 kg • Neme dayanıklı ihracat ambalajı",
+          "purity": "%100 saf jak meyvesi tozu • Yapay renk ve aroma içermez",
+          "grade": "Gıda Kalitesi • İhracat Kalitesi • B2B ve endüstriyel kullanım",
+          "minOrder": "100 Kilogram"
+        }
+      },
+      "fp-chikoo": {
+        "name": "Çiku Tozu (Sapodilla)",
+        "desc": "Milkshake'ler, dondurmalar ve tatlılar için eşsiz karamelimsi meyve tadıyla olgun çiku meyvesinden elde edilmiş doğal tatlı toz.",
+        "details": {
+          "applications": "• Smoothie'ler\n• Milkshake'ler\n• İçecekler\n• Tatlılar\n• Dondurma\n• Fırıncılık\n• Şekerleme\n• Besin Karışımları\n• Doğal Tatlandırıcı & Aroma"
+        },
+        "pricing": "Ticaret Masasına Danışın",
+        "spec": {
+          "origin": "Hindistan",
+          "availableForms": ["İnce Toz", "Dondurularak Kurutulmuş Toz"],
+          "packaging": "500 g • 1 kg • 5 kg • 10 kg • 25 kg • Toptan Ambalajlar",
+          "purity": "%100 saf çiku tozu • Yapay aroma içermez",
+          "grade": "Gıda Kalitesi • Premium Kalite • İhracat Kalitesi",
+          "minOrder": "100 Kilogram"
+        }
+      },
+      "fp-coconut": {
+        "name": "Hindistan Cevizi Tozu",
+        "desc": "Fırıncılık, köriler, tatlılar ve şekerlemeler için kremsi tadı ve zarif kokusuyla taze Hindistan cevizi etinden üretilmiştir.",
+        "details": {
+          "applications": "• Unlu Mamuller\n• Şekerleme\n• Pralin & Çikolata\n• Tatlılar\n• Atıştırmalıklar\n• Köriler & Soslar\n• Hindistan Cevizli İçecekler\n• Hazır Karışımlar"
+        },
+        "pricing": "Ticaret Masasına Danışın",
+        "spec": {
+          "origin": "Hindistan",
+          "availableForms": ["İnce Toz", "Alıcı talebine göre özel öğütme dereceleri"],
+          "packaging": "İç astarlı 25 kg gıdaya uygun PP torbalar • Özel marka & toptan ambalaj",
+          "purity": "%100 Hindistan Cevizi • Koruyucu içermez • Hijyenik olarak işlenmiş",
+          "grade": "Gıda Kalitesi • İhracat Kalitesi",
+          "minOrder": "100 Kilogram"
+        }
+      },
+      "fp-fig": {
+        "name": "İncir Tozu",
+        "desc": "Barlar, unlu mamuller ve shake'ler için zengin lif içeriği ve hafif karamel tatlılığıyla kuru incirlerden nazikçe öğütülmüştür.",
+        "details": {
+          "applications": "• Smoothie'ler\n• Milkshake'ler\n• Unlu Mamuller\n• Şekerleme\n• Tatlılar\n• Sağlık İçecekleri\n• Besin Karışımları\n• Bebek Maması Tarifleri"
+        },
+        "pricing": "Ticaret Masasına Danışın",
+        "spec": {
+          "origin": "Hindistan",
+          "availableForms": ["İnce Toz", "Dondurularak Kurutulmuş Toz"],
+          "packaging": "İç astarlı 25 kg PP/HDPE torbalar • Özel ambalajlar",
+          "purity": "%100 saf incir tozu • Şeker ilavesiz • Koruyucu içermez",
+          "grade": "Gıda Kalitesi • İhracat Kalitesi • Endüstri & Ticaret için",
+          "minOrder": "100 Kilogram"
+        }
+      },
+      "fp-watermelon": {
+        "name": "Karpuz Tozu",
+        "desc": "İçecekler ve cilt bakım ürünleri için ferahlatıcı meyvemsi tadı ve nemlendirici özellikleriyle olgun karpuzlardan elde edilmiş %100 doğal karpuz tozu.",
+        "details": {
+          "applications": "• Smoothie'ler\n• İçecekler\n• Hazır İçecek Karışımları\n• Tatlılar\n• Fırıncılık\n• Nutrasötikler\n• Kozmetik & Cilt Bakım Formülasyonları"
+        },
+        "pricing": "Ticaret Masasına Danışın",
+        "spec": {
+          "origin": "Hindistan",
+          "availableForms": ["İnce Toz", "Dondurularak Kurutulmuş Toz"],
+          "packaging": "500 g - 25 kg gıdaya uygun ambalajlar • Özel seçenekler",
+          "purity": "%100 karpuz tozu, renklendirici ve koruyucu içermez (Saflık ≥%99)",
+          "grade": "Gıda Kalitesi • İhracat Kalitesi",
+          "minOrder": "100 Kilogram"
+        }
+      },
+
+      /* ==================== 4. MORİNGA ÜRÜNLERİ ==================== */
+      "m-leaf-powder": {
+        "name": "Moringa Yaprağı Tozu",
+        "desc": "Özenle hasat edilmiş moringa yapraklarından elde edilen ince işlenmiş yaprak tozu. Besin takviyeleri ve smoothie'ler için protein, demir ve vitaminler açısından zengindir.",
+        "details": {
+          "applications": "• Smoothie'ler & Canlandırıcı İçecekler\n• Besin İçecekleri\n• Sağlık & Takviye Ürünleri\n• Fonksiyonel Gıdalar\n• Çorbalar & Soslar\n• Bitkisel Formülasyonlar"
+        },
+        "pricing": "Ticaret Masasına Danışın",
+        "spec": {
+          "origin": "Hindistan",
+          "availableForms": ["İnce Toz", "Özel Öğütme Dereceleri", "Toptan Miktarlar"],
+          "packaging": "100 g, 250 g, 500 g, 1 kg, 5 kg, 10 kg, 20 kg & 25 kg",
+          "purity": "%100 Saf Moringa Yaprağı Tozu",
+          "grade": "Gıda Kalitesi / İhracat Kalitesi",
           "minOrder": "200 Kilogram"
         }
       },
-      "m-leaves": {
-        "name": "Moringa Yaprakları",
-        "desc": "Gölgede kurutulmuş, bütün moringa yaprakları sistematik olarak saplardan ve organik kalıntılardan temizlenir, hayati klorofil bozulmadan kalır.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+      "m-leaf-flakes": {
+        "name": "Moringa Yaprak Pulları",
+        "desc": "Canlı yeşil rengini ve taze kokusunu koruyacak şekilde pul halinde nazikçe kurutulmuş moringa yaprakları.",
+        "details": {
+          "applications": "• Bitki Çayları\n• Çorbalar\n• Çeşniler\n• Gıda Hazırlıkları\n• Besin Karışımları"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Latur Organik Çiftlikleri, Hindistan",
-          "packaging": "Çift poli-astarlı dokuma çuval (15 kg)",
-          "purity": "USDA ve APEDA Organik Sertifikalı",
-          "grade": "AAA+ Raw Leaf / Concentrated Standard",
+          "origin": "Hindistan",
+          "availableForms": ["Kurutulmuş Pullar", "Özel Kesim Boyutları"],
+          "packaging": "100 g - 25 kg",
+          "purity": "%100 Saf Moringa",
+          "grade": "Gıda Kalitesi / İhracat Kalitesi",
           "minOrder": "200 Kilogram"
         }
       },
       "m-tea": {
         "name": "Moringa Çayı",
-        "desc": "Yüksek antioksidan, kafeinsiz günlük sağlıklı yaşam infüzyonu oluşturmak için aromatik bitkilerle harmanlanmış birinci sınıf kesilmiş moringa yaprakları.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "desc": "Şifalı ve canlandırıcı bir bitki çayı demlemek için ideal boyutta kesilmiş seçkin kurutulmuş moringa yaprakları.",
+        "details": {
+          "applications": "• Bitki Çayı Karışımları\n• Sağlık İçecekleri\n• Süzen Poşet Çaylar\n• Dökme Çay\n• Fonksiyonel İçecekler"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Latur Organik Çiftlikleri, Hindistan",
-          "packaging": "Kompozit kutularda özelleştirilmiş filtre çay poşetleri",
-          "purity": "USDA ve APEDA Organik Sertifikalı",
-          "grade": "AAA+ Raw Leaf / Concentrated Standard",
+          "origin": "Hindistan",
+          "availableForms": ["Dökme Yapraklar", "İnce Kesim", "Poşet Çay Kalitesi"],
+          "packaging": "Perakende poşetler, çay poşetleri ve toptan paketler",
+          "purity": "%100 Saf Moringa",
+          "grade": "Gıda Kalitesi / İhracat Kalitesi",
           "minOrder": "200 Kilogram"
         }
       },
-      "m-extract": {
-        "name": "Moringa Özü",
-        "desc": "Klinik kullanım için toplam flavonoidler ve saponin oranlarına göre standartlaştırılmış yüksek etkili biyoaktif moringa yaprağı ekstresi.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+      "m-seed-powder": {
+        "name": "Moringa Tohumu Tozu",
+        "desc": "Seçkin nutrasötik, kozmetik ve endüstriyel uygulamalar için temizlenmiş moringa tohumlarından ince öğütülmüş toz.",
+        "details": {
+          "applications": "• Nutrasötik Formülasyonlar\n• Fonksiyonel Gıdalar\n• Araştırma & Özel Bileşenler\n• Bitkisel Formülasyonlar"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Latur Organik Çiftlikleri, Hindistan",
-          "packaging": "Gıdaya uygun HDPE bidonlar",
-          "purity": "USDA ve APEDA Organik Sertifikalı",
-          "grade": "AAA+ Raw Leaf / Concentrated Standard",
+          "origin": "Hindistan",
+          "availableForms": ["İnce Toz", "Müşteri Spesifikasyonları"],
+          "packaging": "1 kg, 5 kg, 10 kg & 25 kg",
+          "purity": "%100 Saf Moringa",
+          "grade": "Kullanım amacına göre Gıda / Endüstriyel Kalite",
           "minOrder": "200 Kilogram"
         }
       },
+      "m-seeds": {
+        "name": "Moringa Tohumları",
+        "desc": "Tarımsal ekim, yağ üretimi ve ileri işleme için Hindistan'dan seçilmiş, temizlenmiş moringa tohumları.",
+        "pricing": "Ticaret Masasına Danışın",
+        "spec": {
+          "origin": "Hindistan",
+          "availableForms": ["Bütün Tohumlar", "Temizlenmiş & Elenmiş Tohumlar"],
+          "packaging": "1 kg, 5 kg, 10 kg, 25 kg & Toptan Paketler",
+          "purity": "%100 Saf Moringa",
+          "grade": "İhracat Kalitesi",
+          "minOrder": "200 Kilogram"
+        }
+      },
+      "m-seed-oil": {
+        "name": "Moringa Tohum Yağı (Behen Yağı)",
+        "desc": "Kozmetik, cilt bakımı ve yaşlanma karşıtı formüllerde son derece değerli kabul edilen, moringa tohumlarından soğuk sıkım yöntemiyle elde edilmiş saf yağ.",
+        "details": {
+          "applications": "• Kozmetik\n• Cilt Bakım Formülasyonları\n• Saç Bakım Ürünleri\n• Vücut Bakımı\n• Doğal Yağ Karışımları"
+        },
+        "pricing": "Ticaret Masasına Danışın",
+        "spec": {
+          "origin": "Hindistan",
+          "availableForms": ["Filtre Edilmiş Yağ", "Spesifikasyona göre rafine dereceler"],
+          "packaging": "100 ml, 250 ml, 500 ml, 1 L, 5 L & Variller",
+          "purity": "%100 Saf Moringa Yağı",
+          "grade": "Kozmetik / Endüstriyel Kalite",
+          "minOrder": "200 Kilogram"
+        }
+      },
+      "m-leaf-extract": {
+        "name": "Moringa Yaprak Ekstresi",
+        "desc": "İlaç ve besin takviyesi ürünleri için standardize biyoflavonoid içeriğine sahip son derece konsantre moringa yaprağı özü.",
+        "details": {
+          "applications": "• Nutrasötikler\n• Besin Takviyeleri\n• Fonksiyonel Gıdalar\n• Bitkisel Formülasyonlar\n• İçecekler"
+        },
+        "pricing": "Ticaret Masasına Danışın",
+        "spec": {
+          "origin": "Hindistan",
+          "availableForms": ["Toz Ekstre", "Standardize Ekstreler"],
+          "packaging": "1 kg, 5 kg, 10 kg & 25 kg",
+          "purity": "%100 Saf Moringa",
+          "grade": "Gıda / Nutrasötik Kalitesi",
+          "minOrder": "200 Kilogram"
+        }
+      },
+      "m-capsules": {
+        "name": "Moringa Kapsülleri / Tabletleri",
+        "desc": "Özel markalar ve distribütörler için katı regülasyon standartlarına göre üretilmiş, tüketime hazır moringa takviyeleri.",
+        "details": {
+          "applications": "• Besin Takviyeleri\n• Sağlık Ürünleri\n• Özel Markalı (Private Label) Ürünler"
+        },
+        "pricing": "Ticaret Masasına Danışın",
+        "spec": {
+          "origin": "Hindistan",
+          "availableForms": ["Kapsüller", "Tabletler"],
+          "packaging": "Şişeler, Kavanozlar, Blisterler, Koliler",
+          "purity": "%100 Saf Moringa",
+          "grade": "Besin Takviyesi Kalitesi",
+          "minOrder": "100 Kilogram"
+        }
+      },
+
+      /* ==================== 5. TOHUMLAR & ÇEKİRDEKLER ==================== */
       "sd-flax": {
-        "name": "Keten tohumu",
-        "desc": "Omega-3 yağ asitleriyle yüklü koyu kahverengi organik keten tohumları, saflığı garanti etmek için gelişmiş optik sınıflandırıcılarla işlenir.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "name": "Keten Tohumu",
+        "desc": "Omega-3 yağ asitleri (ALA), lif, protein ve mineraller açısından zengin keten tohumu (Linum usitatissimum). Fırıncılık, müsli ve soğuk sıkım yağlar için idealdir.",
+        "details": {
+          "applications": "• Fırıncılık & Pastacılık\n• Kahvaltılık Gevrekler & Granola\n• Sağlıklı Gıdalar & Takviyeler\n• Smoothie'ler & Fonksiyonel İçecekler\n• Soğuk Sıkım Yağ Üretimi\n• Hayvan & Kanatlı Yemi\n• Gıda İşleme"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Gujarat Kurak Alanları, Hindistan",
-          "packaging": "Çok Katlı Kraft Kağıt Torbalar (25 kg)",
-          "purity": "%99,9 Makine Temizliği / Sortex Temizliği",
-          "grade": "İhracat Sınıfı AAA Kalın Tohumlar",
+          "origin": "Hindistan",
+          "availableForms": ["Bütün Keten Tohumu", "Kahverengi Keten Tohumu", "Altın Keten Tohumu", "Keten Tohumu Unu", "Soğuk Sıkım Keten Yağı"],
+          "packaging": "25 kg PP Torbalar • 50 kg PP Torbalar • HDPE Torbalar • Kraft Torbalar • Big Bag (500–1000 kg) • İhracat Ambalajları",
+          "purity": "• %99 – %99,99 • Nem: Maks. %8",
+          "grade": "Makinede Temizlenmiş • Sortex Temizlenmiş • İhracat Kalitesi",
           "minOrder": "500 Kilogram"
         }
       },
       "sd-pumpkin": {
         "name": "Kabak Çekirdeği",
-        "desc": "İhracata hazır birinci sınıf kabak çekirdeği, diyet tohumları, tahıllar ve endüstriyel yağ çıkarımı için özenle temizlenmiş ve sınıflandırılmıştır.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "desc": "Çinko, magnezyum, sağlıklı yağlar ve bitkisel protein açısından zengin, yüksek besin değerine sahip yemeklik kabak çekirdeği (Pepitas).",
+        "details": {
+          "applications": "• Sağlıklı Atıştırmalıklar\n• Fırıncılık & Pastacılık\n• Kahvaltılık Gevrekler & Müsli\n• Enerji Barları & Kuruyemiş Karışımları\n• Besin Takviyeleri\n• Salata Sosları & Topping\n• Yağ Üretimi\n• Gıda İşleme",
+          "keyFeatures": "• Protein ve doymamış yağlar açısından zengin\n• Mükemmel çinko ve magnezyum kaynağı\n• Yüksek saflık ve homojen boyut\n• Hijyenik olarak hazırlanmış\n• Uluslararası ihracat standartları\n• Esnek ambalajlı büyük partiler"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Gujarat Kurak Alanları, Hindistan",
-          "packaging": "Çok Katlı Kraft Kağıt Torbalar (25 kg)",
-          "purity": "%99,9 Makine Temizliği / Sortex Temizliği",
-          "grade": "İhracat Sınıfı AAA Kalın Tohumlar",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan",
+          "availableForms": ["Kabuklu Kabak Çekirdeği", "Soyulmuş Çekirdek", "Çiğ Kabak Çekirdeği", "Kavrulmuş Kabak Çekirdeği"],
+          "packaging": "10 kg Gıdaya Uygun Torbalar • 25 kg PP Torbalar • Big Bag (500–1000 kg) • Özel Marka",
+          "purity": "• %99 – %99,99 • Nem: Maks. %8",
+          "grade": "Makinede Temizlenmiş • Sortex Temizlenmiş • İhracat Kalitesi",
+          "minOrder": "100 Kilogram"
         }
       },
       "sd-sesame": {
-        "name": "Susam tohumları",
-        "desc": "Otomatik Sortex dereceli çıtır, beyaz kabuklu susam tohumları, küresel fırıncılık ithalatı için yüksek yağ içeriği ve fındık tadı sunar.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "name": "Susam Tohumu",
+        "desc": "Tahin, fırıncılık, helva ve yağ üretimi için kalsiyum, demir ve antioksidanlar açısından zengin, yüksek yağ oranına sahip seçkin susam tohumları.",
+        "details": {
+          "applications": "• Fırıncılık & Şekerleme\n• Tahin & Susam Ezmesi\n• Yemeklik Yağ Üretimi\n• Atıştırmalıklar & Enerji Barları\n• Kahvaltılık Gevrekler & Granola\n• Çeşniler & Üst Süslemeler\n• Sağlıklı Gıdalar & Nutrasötikler"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Gujarat Kurak Alanları, Hindistan",
-          "packaging": "Çok Katlı Kraft Kağıt Torbalar (25 kg)",
-          "purity": "%99,9 Makine Temizliği / Sortex Temizliği",
-          "grade": "Premium Kabuklu Otomatik Temizlenen Sortex",
+          "origin": "Hindistan",
+          "availableForms": ["Doğal Beyaz Susam", "Soyulmuş Beyaz Susam", "Siyah Susam", "Kahverengi Susam", "Kavrulmuş Susam", "Susam Yağı"],
+          "packaging": "10 kg Torbalar • 25 kg PP Torbalar • 50 kg PP Torbalar • Kraft Torbalar • Big Bag (500–1000 kg)",
+          "purity": "• %99 – %99,99 • Nem: Maks. %8 • Yabancı Madde: Maks. %1",
+          "grade": "Makinede Temizlenmiş • Sortex Temizlenmiş • İhracat Kalitesi",
           "minOrder": "500 Kilogram"
         }
       },
       "sd-sunflower": {
-        "name": "Ayçiçeği tohumları",
-        "desc": "Diyet tohumları, tahıllar ve endüstriyel yağ çıkarımı için özenle temizlenmiş ve sınıflandırılmış, ihracata hazır birinci sınıf ayçiçeği tohumları.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "name": "Ayçekirdeği",
+        "desc": "Fırıncılık ve atıştırmalıklar için E vitamini, doymamış yağlar ve protein açısından zengin, hafif cevizsi tada sahip seçkin yemeklik ayçekirdeği.",
+        "details": {
+          "applications": "• Sağlıklı Atıştırmalıklar\n• Fırıncılık & Pastacılık\n• Kahvaltılık Gevrekler & Müsli\n• Kuruyemiş Karışımları & Barlar\n• Salatalar & Topping\n• Yemeklik Yağ Üretimi\n• Kuş & Evcil Hayvan Yemi",
+          "keyFeatures": "• E vitamini ve sağlıklı yağlar açısından zengin\n• Yüksek protein ve lif içeriği\n• Eşit tane boyutu ve istikrarlı kalite\n• Hijyenik olarak işlenmiş\n• İhracat kalitesi\n• Toptan sevkiyata hazır"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Gujarat Kurak Alanları, Hindistan",
-          "packaging": "Çok Katlı Kraft Kağıt Torbalar (25 kg)",
-          "purity": "%99,9 Makine Temizliği / Sortex Temizliği",
-          "grade": "İhracat Sınıfı AAA Kalın Tohumlar",
+          "origin": "Hindistan",
+          "availableForms": ["Kabuklu Ayçekirdeği", "İç Ayçekirdeği (Soyulmuş)", "Çiğ", "Kavrulmuş", "Tuzlu", "Ayçiçek Yağı"],
+          "packaging": "10 kg Torbalar • 25 kg PP Torbalar • 50 kg Torbalar • Kraft Torbalar • Big Bag",
+          "purity": "• %99 – %99,99 • Nem: Maks. %8 • Yabancı Madde: Maks. %1",
+          "grade": "Makinede Temizlenmiş • Sortex Temizlenmiş • İhracat Kalitesi",
           "minOrder": "500 Kilogram"
         }
       },
       "sd-chia": {
-        "name": "Chia Tohumları",
-        "desc": "Müsilaj lifleri açısından zengin, tüm yabancı bitki maddelerini uzaklaştıracak şekilde sınıflandırılmış, yüksek oranda şişen organik siyah ve beyaz chia tohumları.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "name": "Chia Tohumu",
+        "desc": "Pudingler, içecekler ve müsli için bitkisel Omega-3 yağ asitleri, çözünür lifler ve proteinler açısından zengin üstün besin kaynağı Chia tohumu (Salvia hispanica).",
+        "details": {
+          "applications": "• Sağlıklı Gıdalar & Süper Besinler\n• Smoothie'ler & Fonksiyonel İçecekler\n• Fırıncılık & Pastacılık\n• Kahvaltılık Gevrekler & Granola\n• Enerji Barları & Atıştırmalıklar\n• Pudingler & Tatlılar\n• Besin Takviyeleri",
+          "keyFeatures": "• Omega-3 yağ asitleri açısından zengin\n• Mükemmel lif ve bitkisel protein kaynağı\n• Yüksek kalsiyum ve magnezyum içeriği\n• Doğal olarak glutensiz\n• Hijyenik olarak işlenmiş\n• Uluslararası ihracata uygun"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Madya Pradeş, Hindistan",
-          "packaging": "Çok Katlı Kraft Kağıt Torbalar (25 kg)",
-          "purity": "%99,9 Makine Temizliği / Sortex Temizliği",
-          "grade": "İhracat Sınıfı AAA Kalın Tohumlar",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan",
+          "availableForms": ["Siyah Chia Tohumu", "Beyaz Chia Tohumu", "Organik Chia Tohumu", "Chia Tohumu Tozu", "Chia Yağı"],
+          "packaging": "10 kg Torbalar • 25 kg PP Torbalar • HDPE Torbalar • Kraft Torbalar • Big Bag",
+          "purity": "• %99 – %99,99 • Nem: Maks. %8 • Yabancı Madde: Maks. %1",
+          "grade": "Makinede Temizlenmiş • Sortex Temizlenmiş • İhracat Kalitesi",
+          "minOrder": "100 Kilogram"
         }
       },
       "sd-watermelon": {
-        "name": "Karpuz Çekirdeği",
-        "desc": "İhracata hazır birinci sınıf karpuz tohumları, diyet tohumları, tahıllar ve endüstriyel yağ çıkarımı için özenle temizlenmiş ve sınıflandırılmıştır.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "name": "Karpuz Çekirdeği (Magaz)",
+        "desc": "Geleneksel Hint tatlıları ve atıştırmalıklar için magnezyum ve protein açısından zengin, soyulmuş veya kabuklu, geleneksel olarak değerli yemeklik karpuz çekirdeği (Magaz).",
+        "details": {
+          "applications": "• Sağlıklı Çerezlik Çekirdekler\n• Fırıncılık & Pastacılık\n• Kuruyemiş Karışımları & Barlar\n• Kahvaltılık Gevrekler\n• Salata Sosları & Topping\n• Geleneksel Tatlılar & Şekerlemeler\n• Besin Takviyeleri"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Gujarat Kurak Alanları, Hindistan",
-          "packaging": "Çok Katlı Kraft Kağıt Torbalar (25 kg)",
-          "purity": "%99,9 Makine Temizliği / Sortex Temizliği",
-          "grade": "İhracat Sınıfı AAA Kalın Tohumlar",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan",
+          "availableForms": ["Kabuklu Bütün Çekirdek", "Soyulmuş Karpuz Çekirdeği (Magaz)", "Çiğ", "Kavrulmuş", "Tuzlu", "Karpuz Çekirdeği Yağı"],
+          "packaging": "10 kg Torbalar • 25 kg PP Torbalar • 50 kg Torbalar • Kraft Torbalar • Big Bag",
+          "purity": "• %99 – %99,99 • Nem: Maks. %8 • Yabancı Madde: Maks. %1",
+          "grade": "Makinede Temizlenmiş • Sortex Temizlenmiş • İhracat Kalitesi",
+          "minOrder": "100 Kilogram"
         }
       },
       "sd-basil": {
-        "name": "Fesleğen Tohumları",
-        "desc": "İhracata hazır birinci sınıf fesleğen tohumları, diyet tohumları, tahıllar ve endüstriyel yağ çıkarımı için özenle temizlenmiş ve sınıflandırılmıştır.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "name": "Fesleğen Tohumu (Sabja)",
+        "desc": "Falooda, içecekler ve pudingler için güçlü şişme kabiliyeti ve serinletici özellikleri olan, lif ve demir açısından zengin Fesleğen Tohumu (Sabja Tohumları).",
+        "details": {
+          "applications": "• Serinletici & Fonksiyonel İçecekler\n• Falooda & Geleneksel Tatlılar\n• Smoothie'ler & Detoks İçecekleri\n• Dondurma & Yoğurt Sosları\n• Fırıncılık & Pastacılık\n• Besin Takviyeleri\n• Kilo Kontrolü Ürünleri"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Gujarat Kurak Alanları, Hindistan",
-          "packaging": "Çok Katlı Kraft Kağıt Torbalar (25 kg)",
-          "purity": "%99,9 Makine Temizliği / Sortex Temizliği",
-          "grade": "İhracat Sınıfı AAA Kalın Tohumlar",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan",
+          "availableForms": ["Bütün Fesleğen Tohumu (Sabja)", "Siyah Tatlı Fesleğen Tohumları", "Makinede Temizlenmiş", "Sortex Temizlenmiş", "Organik Kalite", "Fesleğen Tohumu Tozu"],
+          "packaging": "10 kg Torbalar • 25 kg PP Torbalar • 50 kg Torbalar • Kraft Torbalar • Big Bag",
+          "purity": "• %99 – %99,99 • Nem: Maks. %8 • Yabancı Madde: Maks. %1",
+          "grade": "Makinede Temizlenmiş • Sortex Temizlenmiş • İhracat Kalitesi",
+          "minOrder": "100 Kilogram"
         }
       },
+      /* ==================== 6. KURUTULMUŞ SEBZELER ==================== */
       "dv-onion": {
-        "name": "Dehydrated Onion",
-        "desc": "Premium-quality dehydrated onion processed from fresh, carefully selected onions. Dehydration helps retain the natural onion flavour and aroma while providing longer shelf life and easy storage.\n\nApplications:\n• Used extensively in food processing, instant foods, soups, sauces, gravies, seasoning blends, snacks, ready-to-eat meals, spice mixes, hotels, restaurants and industrial food manufacturing.\n\nAvailable Forms:\n• Dehydrated Onion Flakes\n• Dehydrated Onion Chopped\n• Dehydrated Onion Minced\n• Dehydrated Onion Granules\n• Dehydrated Onion Powder",
-        "pricing": "Contact Trade Desk",
+        "name": "Kurutulmuş Soğan",
+        "desc": "Taze ve özenle seçilmiş soğanlardan elde edilir. Dehidrasyon işlemi doğal aromayı korur ve soğutma gerektirmeden uzun bir raf ömrü sağlar.",
+        "details": {
+          "applications": "• Hazır çorbalarda, hazır yemeklerde, soslarda, baharat karışımlarında, atıştırmalıklarda, endüstriyel mutfaklarda ve gıda imalatında yaygın kullanım."
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "India – sourced from selected onion-growing regions",
-          "packaging": "5 kg, 10 kg, 20 kg and 25 kg food-grade packaging or customized bulk packaging with inner liner for moisture protection",
-          "purity": "100% Pure Onion • Retains natural flavour & aroma",
-          "grade": "Food-grade, Export Quality • Customized cuts & specifications available",
-          "minOrder": "500 Kilograms"
+          "origin": "Hindistan – ünlü soğan üretim bölgelerinden",
+          "availableForms": ["Soğan Pulları", "Kıyılmış Soğan", "İnce Kıyılmış Soğan (Minced)", "Soğan Granülü", "Soğan Tozu"],
+          "packaging": "Neme dayanıklı iç astarlı 5 kg, 10 kg, 20 kg ve 25 kg gıdaya uygun torbalar veya koliler",
+          "purity": "%100 saf soğan • Doğal aroma ve tadı muhafaza eder",
+          "grade": "Gıdaya Uygun İhracat Kalitesi • Özel Kesim Boyutları",
+          "minOrder": "100 Kilogram"
         }
       },
       "dv-garlic": {
-        "name": "Dehydrated Garlic",
-        "desc": "Dehydrated Garlic is produced from fresh, carefully selected garlic cloves that are cleaned, sliced, dried, and processed under hygienic conditions. It retains the characteristic aroma, flavor, and nutritional benefits of fresh garlic while offering a longer shelf life and convenient storage.\n\nApplications:\n• Food Processing Industry\n• Seasoning & Spice Blends\n• Ready-to-Eat & Ready-to-Cook Foods\n• Soups & Sauces\n• Snacks & Namkeen\n• Instant Noodles & Pasta\n• Meat & Poultry Products\n• Pickles & Marinades\n• Restaurant & Catering Services\n\nAvailable Forms:\n• Garlic Flakes\n• Garlic Minced\n• Garlic Granules\n• Garlic Powder\n• Garlic Chopped\n• Garlic Kibbled",
-        "pricing": "Contact Trade Desk",
+        "name": "Kurutulmuş Sarımsak",
+        "desc": "Temizlenmiş, dilimlenmiş ve nazikçe kurutulmuş sarımsak dişlerinden üretilmiştir. Uzun saklama ömrü boyunca belirgin lezzetini ve tazeliğini korur.",
+        "details": {
+          "applications": "• Gıda işleme\n• Çeşni & Baharat Karışımları\n• Hazır Yemekler & Yarı Mamuller\n• Çorbalar & Soslar\n• Atıştırmalıklar & Çerezler\n• Hazır Erişte & Makarnalar\n• Et & Tavuk Hazırlıkları\n• Marinatlar & Turşular\n• Gastronomi & Catering"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "India (Sourced from Gujarat, Madhya Pradesh, and Rajasthan)",
-          "packaging": "10 kg Food Grade Poly Bags • 20 kg Corrugated Boxes • 25 kg HDPE Bags • 25 kg Paper Bags with Inner Liner • Private Label & Bulk Packaging Available",
-          "purity": "100% Pure Garlic • Hygienically Processed",
-          "grade": "Premium Export Grade • A Grade • Standard Grade • Customized Specifications Available",
-          "minOrder": "500 Kilograms"
+          "origin": "Hindistan (Gujarat, Madhya Pradesh & Rajasthan)",
+          "availableForms": ["Sarımsak Pulları", "Kıyılmış Sarımsak (Minced)", "Sarımsak Granülü", "Sarımsak Tozu", "Kırık Sarımsak (Kibbled)"],
+          "packaging": "10 kg Polietilen Torba • 20 kg Oluklu Mukavva Koliler • İç astarlı 25 kg HDPE/Kraft Torbalar • Özel Marka",
+          "purity": "%100 Saf Sarımsak • Hijyenik Olarak İşlenmiş",
+          "grade": "Premium İhracat Kalitesi • Sınıf A • Standart Spesifikasyonlar",
+          "minOrder": "100 Kilogram"
         }
       },
       "dv-ginger": {
-        "name": "Dehydrated Ginger",
-        "desc": "Premium-quality dehydrated ginger prepared from carefully selected fresh ginger. It is hygienically processed and dried to preserve its natural aroma, flavour, colour, and functional properties. Suitable for food manufacturers, spice blenders, seasoning companies, and export markets.\n\nApplications:\n• Spice blends and masala manufacturing\n• Ginger tea and instant beverages\n• Soups, sauces & gravies\n• Bakery & confectionery products\n• Ready-to-eat and ready-to-cook foods\n• Seasonings and snack applications\n• Herbal and wellness formulations\n• Food processing & industrial applications\n\nAvailable Forms:\n• Ginger Powder\n• Ginger Flakes\n• Ginger Granules\n• Ginger Slices\n• Ginger Chopped/Cut",
-        "pricing": "Contact Trade Desk",
+        "name": "Kurutulmuş Zencefil",
+        "desc": "Baharat karışımları, fırıncılık, çaylar ve hazır yemekler için ısıtıcı acılığı ve tam aromasıyla nazikçe kurutulmuş zencefil.",
+        "details": {
+          "applications": "• Baharat Karışımları & Masalalar\n• Zencefil Çayı & Sıcak İçecekler\n• Çorbalar, Soslar & Köriler\n• Fırıncılık & Şekerleme\n• Hazır Yemekler & Pratik Menüler\n• Atıştırmalıklar & Çeşniler\n• Bitkisel & Sağlık Formülleri\n• Endüstriyel Gıda İşleme"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "India — sourced from selected ginger-growing regions and processed under hygienic conditions",
-          "packaging": "1 kg, 5 kg, 10 kg, 20 kg, 25 kg • Customized private-label packaging available",
-          "purity": "Uniform colour, aroma & flavour • Low-moisture dehydrated product",
-          "grade": "Premium Export Grade • Food Grade • Lab testing and export documentation available on request",
-          "minOrder": "500 Kilograms"
+          "origin": "Hindistan – titizlikle tedarik edilmiş ve hijyenik olarak işlenmiştir",
+          "availableForms": ["Zencefil Tozu", "Zencefil Pulları", "Zencefil Granülü", "Zencefil Dilimleri", "Kıyılmış Zencefil"],
+          "packaging": "1 kg, 5 kg, 10 kg, 20 kg, 25 kg • Özel Markalı Ambalajlar",
+          "purity": "Homojen Renk & Yoğun Lezzet • Düşük Nem Oranı",
+          "grade": "Premium İhracat Kalitesi • Gıda Kalitesi • Talep Üzerine Laboratuvar Belgeleri",
+          "minOrder": "100 Kilogram"
         }
       },
       "dv-tomato": {
-        "name": "Dehydrated Tomato",
-        "desc": "Premium-quality tomatoes carefully selected, washed, sliced, and dehydrated under controlled conditions to retain their natural colour, flavour, aroma, and nutritional value.\n\nApplications:\n• Used in soups, sauces, gravies, instant foods, pizza toppings, pasta, seasoning blends, ready-to-eat meals, snacks, spice mixes, and food-processing applications.\n\nAvailable Forms:\n• Tomato Flakes\n• Tomato Slices\n• Tomato Granules\n• Tomato Powder\n• Tomato Chunks\n\nShelf Life & Storage:\n• Shelf Life: Typically 12–18 months when stored in a cool, dry place in sealed packaging.\n• Storage: Store in a cool, dry place away from direct sunlight and moisture.",
-        "pricing": "Contact Trade Desk",
+        "name": "Kurutulmuş Domates",
+        "desc": "Canlı rengini, umami lezzetini ve besin değerini koruyacak şekilde yıkanmış, dilimlenmiş ve nazikçe kurutulmuş güneşte olgunlaşmış domatesler.",
+        "details": {
+          "applications": "• Çorbalar, soslar, pizza malzemeleri, makarna yemekleri, çeşniler, hazır gıdalar, atıştırmalıklar ve endüstriyel gıda hazırlıkları.",
+          "shelfLifeStorage": "• Raf Ömrü: Orijinal mühürlü ambalajında serin ve kuru ortamda 12-18 ay.\n• Saklama: Doğrudan güneş ışığından uzak, serin ve kuru bir yerde muhafaza ediniz."
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "India",
-          "packaging": "10 kg / 20 kg / 25 kg bulk food-grade bags or cartons with inner liner • Customized packaging available",
-          "purity": "100% Pure Tomato • Retains natural colour, flavour, aroma & nutrition",
-          "grade": "Food Grade / Export Grade (Customized specifications available as per buyer requirement)",
-          "minOrder": "500 Kilograms"
+          "origin": "Hindistan",
+          "availableForms": ["Domates Pulları", "Domates Dilimleri", "Domates Granülü", "Domates Tozu", "Domates Parçaları (Chunks)"],
+          "packaging": "İç astarlı 10 kg / 20 kg / 25 kg dökme torbalar veya koliler • Özel ambalajlar",
+          "purity": "%100 Saf Domates • Doğal rengini ve zengin lezzetini korur",
+          "grade": "Gıda Kalitesi / İhracat Kalitesi",
+          "minOrder": "100 Kilogram"
         }
       },
       "dv-carrot": {
-        "name": "Dehydrated Carrot",
-        "desc": "Dehydrated Carrot is prepared from fresh, carefully selected carrots that are washed, sorted, cut, and gently dehydrated to reduce moisture while preserving their natural color, flavor, and nutritional properties. It offers convenient storage, longer shelf life, and consistent quality for food processing and culinary applications.\n\nApplications:\n• Soups, sauces & gravies\n• Ready-to-eat and instant foods\n• Seasoning & spice blends\n• Noodles, pasta & instant meals\n• Snacks and savory products\n• Bakery & savory bakery products\n• Baby food and nutritional mixes\n• Food-service and industrial food processing\n\nAvailable Forms:\n• Carrot Flakes\n• Carrot Granules\n• Carrot Powder\n• Carrot Slices\n• Carrot Dices",
-        "pricing": "Contact Trade Desk",
+        "name": "Kurutulmuş Havuç",
+        "desc": "Çorbalar, hazır erişteler ve bebek mamaları için canlı doğal rengi, tatlımsı aroması ve zengin beta-karoten içeriğiyle nazikçe kurutulmuş havuçlar.",
+        "details": {
+          "applications": "• Çorbalar, Soslar & Güveçler\n• Hazır Yemekler & Pratik Öğünler\n• Çeşni & Sebze Karışımları\n• Erişte & Makarna\n• Tuzlu Atıştırmalıklar\n• Unlu Mamuller\n• Bebek Maması & Besin Karışımları\n• Gastronomi & Endüstriyel İşleme"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "India",
-          "packaging": "100 g, 250 g, 500 g, 1 kg, 5 kg, 10 kg, 20–25 kg bulk packaging • Customized export packaging available",
-          "purity": "Gently Dehydrated • Preserves Natural Color & Flavor",
-          "grade": "Premium Food Grade • Standard Food Grade • Industrial Food Grade • Customized specifications available",
-          "minOrder": "500 Kilograms"
+          "origin": "Hindistan",
+          "availableForms": ["Havuç Pulları", "Havuç Granülü", "Havuç Tozu", "Havuç Dilimleri", "Küp Kesim Havuç (Dices)"],
+          "packaging": "100 g - 25 kg Toptan Ambalajlar • Müşteriye özel ihracat ambalajı",
+          "purity": "Nazikçe Kurutulmuş • Doğal renk ve lezzeti muhafaza eder",
+          "grade": "Premium Gıda Kalitesi • Endüstriyel Kalite",
+          "minOrder": "100 Kilogram"
         }
       },
       "dv-beetroot": {
-        "name": "Dehydrated Beetroot",
-        "desc": "Dehydrated Beetroot is prepared from fresh, carefully selected beetroot that is cleaned, sliced, and dehydrated under controlled conditions to reduce moisture while preserving its natural colour, flavour, aroma, and nutritional properties. It offers a convenient, shelf-stable alternative to fresh beetroot.\n\nApplications:\n• Food & beverage manufacturing\n• Soups, sauces & gravies\n• Bakery & confectionery products\n• Smoothies, juices & health drinks\n• Seasoning and spice blends\n• Natural food colouring\n• Instant food preparations\n• Snack and ready-to-eat products\n• Nutraceutical and functional food applications\n\nAvailable Forms:\n• Beetroot Flakes\n• Beetroot Powder\n• Beetroot Granules\n• Beetroot Slices\n• Beetroot Dice",
-        "pricing": "Contact Trade Desk",
+        "name": "Kurutulmuş Kırmızı Pancar",
+        "desc": "Besin zengini bir sebze bileşeni veya doğal kırmızı gıda renklendiricisi olarak temizlenmiş ve nazikçe kurutulmuş pancar parçaları ve pulları.",
+        "details": {
+          "applications": "• Gıda ve İçecek Üretimi\n• Çorbalar, Soslar & Püreler\n• Fırıncılık & Şekerleme\n• Smoothie'ler & Canlandırıcı İçecekler\n• Çeşni & Renk Karışımları\n• Doğal Gıda Renklendirme\n• Hazır Karışımlar\n• Atıştırmalıklar & Fonksiyonel Gıdalar"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "India — sourced from selected beetroot-growing regions and processed under controlled hygienic conditions",
-          "packaging": "100 g, 250 g, 500 g, 1 kg, 5 kg, 10 kg, 20 kg, 25 kg • Bulk export packaging: Food-grade inner liner with PP/HDPE outer",
-          "purity": "Controlled Hygienic Processing • Retains Natural Colour & Aroma",
-          "grade": "Food Grade • Export Grade • Premium Grade available on request • Custom specifications available",
-          "minOrder": "500 Kilograms"
+          "origin": "Hindistan – kontrollü hijyenik koşullarda işlenmiştir",
+          "availableForms": ["Pancar Pulları", "Pancar Tozu", "Granül", "Dilimler", "Küp Kesim"],
+          "packaging": "100 g - 25 kg • Büyük ihracat ambalajı: Gıdaya uygun iç astar ve PP/HDPE dış torba",
+          "purity": "Kontrollü hijyenik işleme • Renk ve aromayı korur",
+          "grade": "Gıda Kalitesi • İhracat Kalitesi • Talep üzerine premium dereceler",
+          "minOrder": "100 Kilogram"
         }
       },
       "dv-spinach": {
-        "name": "Dehydrated Spinach",
-        "desc": "Dehydrated Spinach is fresh spinach that is carefully washed, sorted, processed, and dehydrated to remove moisture while preserving its characteristic green colour, flavour, aroma, and nutritional value. It offers a convenient, shelf-stable alternative to fresh spinach and is suitable for food manufacturing and commercial applications.\n\nAvailable Forms & Applications:\n• Spinach Flakes\n• Spinach Granules\n• Spinach Powder\n• Spinach Chopped\n• Spinach Crushed\n\nStorage:\n• Store in a cool, dry place away from direct sunlight and moisture.",
-        "pricing": "Contact Trade Desk",
+        "name": "Kurutulmuş Ispanak",
+        "desc": "Güçlü yeşil rengini, tadını ve besin değerlerini koruyacak şekilde yıkanmış ve nazikçe kurutulmuş taze ıspanak yaprakları.",
+        "details": {
+          "applications": "• Ispanak Pulları\n• Ispanak Granülü\n• Ispanak Tozu\n• İri Kıyılmış Ispanak\n• Kırık Ispanak",
+          "storage": "• Nemden ve doğrudan güneş ışığından uzakta, serin ve kuru bir ortamda saklayınız."
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "India — sourced from selected spinach-growing regions and processed under controlled hygienic conditions",
-          "packaging": "100 g, 250 g, 500 g, 1 kg, 5 kg, 10 kg, 20 kg, 25 kg • Custom bulk packaging as per buyer requirement",
-          "purity": "Characteristic Green Colour & Natural Flavor Preserved",
-          "grade": "Food Grade • Export Grade • Industrial/Commercial Grade • Customized specifications available",
-          "minOrder": "500 Kilograms"
+          "origin": "Hindistan",
+          "availableForms": ["Ispanak Pulları", "Ispanak Granülü", "Ispanak Tozu", "Kıyılmış Ispanak", "Kırık Ispanak"],
+          "packaging": "100 g - 25 kg • Alıcı gereksinimlerine göre büyük ambalajlar",
+          "purity": "Karakteristik yeşil rengini ve doğal kokusunu korur",
+          "grade": "Gıda Kalitesi • İhracat Kalitesi • Endüstriyel Kalite",
+          "minOrder": "100 Kilogram"
         }
       },
       "dv-cabbage": {
-        "name": "Dehydrated Cabbage",
-        "desc": "Dehydrated Cabbage is made from fresh, quality cabbage that is carefully cleaned, cut, and dehydrated to remove moisture while preserving its natural flavour, colour, and nutritional properties. It offers longer shelf life, easy storage, and convenient usage without refrigeration.\n\nApplications:\n• Instant soups & soup mixes\n• Noodles, pasta & ready-to-eat meals\n• Pickles and chutneys\n• Spice & seasoning blends\n• Snack seasonings\n• Sauces, gravies & curry mixes\n• Instant food products\n• Bakery & savoury products\n• Food-service and industrial food processing\n\nAvailable Forms:\n• Flakes\n• Granules\n• Powder\n• Slices\n• Dices\n\nStorage:\n• Store in a cool, dry place away from direct sunlight and moisture.",
-        "pricing": "Contact Trade Desk",
+        "name": "Kurutulmuş Lahana",
+        "desc": "Hazır çorbalar, erişte yemekleri, sebze karışımları ve restoranlar için temiz kesilmiş ve kurutulmuş beyaz lahana.",
+        "details": {
+          "applications": "• Hazır Çorbalar & Poşet Çorbalar\n• Erişte, Makarna & Pratik Öğünler\n• Chutney & Turşular\n• Çeşni & Sebze Karışımları\n• Atıştırmalık Çeşnileri\n• Soslar & Köri Tarifleri\n• Fırıncılık & Tuzlu Dolgular\n• Toplu Yemek Üretimi & Gıda Endüstrisi"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "India – sourced from selected cabbage-growing regions and processed under controlled hygienic conditions",
-          "packaging": "5 kg, 10 kg, 20 kg, 25 kg, 50 kg • Customized packaging available on request",
-          "purity": "Cleaned, Cut & Dehydrated • Preserves Natural Flavour & Colour",
-          "grade": "Food Grade • Export Grade • Premium Grade • Industrial / Bulk Grade • Customized specifications available",
-          "minOrder": "500 Kilograms"
+          "origin": "Hindistan",
+          "availableForms": ["Pullar", "Granül", "Toz", "Şerit/Dilim", "Küp Kesim"],
+          "packaging": "5 kg, 10 kg, 20 kg, 25 kg, 50 kg • Özel Ambalajlar",
+          "purity": "Temizlenmiş, kesilmiş ve kurutulmuş • Doğal tadını korur",
+          "grade": "Gıda Kalitesi • İhracat Kalitesi • Toptan Satış Kalitesi",
+          "minOrder": "100 Kilogram"
         }
       },
+
+      /* ==================== 7. KURUTULMUŞ MEYVELER ==================== */
       "df-banana": {
-        "name": "Muz Dilimleri",
-        "desc": "Organik atıştırmalık karışımları için mükemmel olan, kimyasal koruyucular olmadan doğal olarak kurutulan Sweet Cavendish muz turtaları.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "name": "Kuru Muz Dilimleri",
+        "desc": "Müsliler, barlar ve sağlıklı atıştırmalıklar için doğal tatlılığıyla tam olgunlaşmış muzlardan elde edilmiş çıtır veya yumuşak kurutulmuş muz dilimleri.",
+        "details": {
+          "applications": "• Kahvaltılık Gevrekler\n• Granola & Müsli\n• Kuruyemiş Karışımları & Barlar\n• Unlu Mamuller\n• Şekerleme\n• Çerezlik Atıştırmalıklar\n• Smoothie'ler\n• Tatlılar\n• Bebek Maması\n• Gıda Endüstrisi"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Wayanad Yaylaları, Hindistan",
-          "packaging": "Ana kartonlarda vakumla kapatılmış poli torbalar (10kg)",
-          "purity": "İlave Şeker, Sülfit veya Renklendirici Yok",
-          "grade": "Premium Uzun Kesim Dilimler",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan",
+          "availableForms": ["Dilimler", "Cips", "Küp Kesim", "Parçalar", "Pullar", "Toz"],
+          "packaging": "100 g - 25 kg • Özel Büyük Ambalajlar",
+          "purity": "Şeker ilavesiz, sülfitsiz, renklendirici içermez",
+          "grade": "Gıda Kalitesi • İhracat Kalitesi • Endüstriyel Kalite",
+          "minOrder": "100 Kilogram"
         }
       },
       "df-mango": {
-        "name": "Mango Dilimleri",
-        "desc": "Elle dilimlenmiş Alphonso ve Kesar mango şeritleri, tatlı tropik kokuyu ve yumuşak, çiğnenebilir gurme dokusunu korumak için havayla kurutulur.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "name": "Kuru Mango Şeritleri",
+        "desc": "Güneşte olgunlaşmış mangoların aromatik şeritler halinde kesilip nazikçe kurutulmasıyla elde edilen, tam tropik lezzette ve yumuşak dokuda mangolar.",
+        "details": {
+          "applications": "• Atıştırmalıklar\n• Kuruyemiş Karışımları\n• Kahvaltılık Gevrekler\n• Fırıncılık\n• Şekerleme\n• Tatlılar\n• Smoothie'ler\n• Meyveli Karışımlar\n• Gıda İşleme"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Ratnagiri Meyve Bahçeleri, Hindistan",
-          "packaging": "Ana kartonlarda vakumla kapatılmış poli torbalar (10kg)",
-          "purity": "İlave Şeker, Sülfit veya Renklendirici Yok",
-          "grade": "Premium Uzun Kesim Dilimler",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan",
+          "availableForms": ["Pullar", "Parçalar", "Toz", "Şeritler/Dilimler", "Küp Kesim", "Chunks"],
+          "packaging": "100 g - 25 kg • Büyük Ambalajlar",
+          "purity": "Şeker ilavesiz, sülfitsiz, renklendirici içermez",
+          "grade": "Gıda Kalitesi • İhracat Kalitesi • Endüstriyel Kalite",
+          "minOrder": "100 Kilogram"
         }
       },
       "df-pineapple": {
-        "name": "Ananas Dilimleri",
-        "desc": "Gurme gıda torbaları ve tahıl katkı maddeleri için yapılandırılmış, güneşte olgunlaştırılmış organik ananas dilimlerinin birinci sınıf kurutulmuş dilimleri.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "name": "Kuru Ananas Dilimleri",
+        "desc": "Unlu mamuller, müsliler ve çerezler için olgun tropik ananaslardan üretilmiş tatlı-mayhoş, aromatik ve sulu ananas parçaları.",
+        "details": {
+          "applications": "• Fırıncılık\n• Şekerleme\n• Gevrekler & Müsli\n• Granola & Kuruyemiş Karışımları\n• Tatlılar & Atıştırmalıklar\n• İçecekler & Meyve Karışımları\n• Yoğurt Ürünleri\n• Gıda İşleme"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Maharashtra, Hindistan",
-          "packaging": "Ana kartonlarda vakumla kapatılmış poli torbalar (10kg)",
-          "purity": "İlave Şeker, Sülfit veya Renklendirici Yok",
-          "grade": "Premium Uzun Kesim Dilimler",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan",
+          "availableForms": ["Pullar", "Chunks", "Toz", "Dilimler", "Küp Kesim", "Parçalar"],
+          "packaging": "100 g - 25 kg • Büyük Ambalajlar",
+          "purity": "Şeker ilavesiz, sülfitsiz, renklendirici içermez",
+          "grade": "Gıda Kalitesi • İhracat Kalitesi • Endüstriyel Kalite",
+          "minOrder": "100 Kilogram"
         }
       },
       "df-apple": {
-        "name": "Elma Dilimleri",
-        "desc": "Gurme gıda torbaları ve tahıl katkı maddeleri için yapılandırılmış, güneşte olgunlaştırılmış birinci sınıf kurutulmuş organik elma dilimleri.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "name": "Kuru Elma Dilimleri",
+        "desc": "Çay karışımları, müsli ve atıştırmalıklar için taze gevrek elmalardan üretilmiş, karakteristik meyve aromalı kuru elma halkaları ve parçaları.",
+        "details": {
+          "applications": "• Gevrekler & Granola\n• Unlu Mamuller\n• Şekerleme\n• Çerez Karışımları\n• Çay Karışımları\n• Tatlılar\n• Meyve Karışımları & Soslar\n• Gıda İşleme"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Maharashtra, Hindistan",
-          "packaging": "Ana kartonlarda vakumla kapatılmış poli torbalar (10kg)",
-          "purity": "İlave Şeker, Sülfit veya Renklendirici Yok",
-          "grade": "Premium Uzun Kesim Dilimler",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan",
+          "availableForms": ["Pullar", "Chunks", "Toz", "Dilimler", "Küp Kesim", "Parçalar"],
+          "packaging": "100 g - 25 kg • Büyük Ambalajlar",
+          "purity": "Şeker ilavesiz, sülfitsiz, renklendirici içermez",
+          "grade": "Gıda Kalitesi • İhracat Kalitesi • Endüstriyel Kalite",
+          "minOrder": "100 Kilogram"
         }
       },
       "df-papaya": {
-        "name": "Papaya Dilimleri",
-        "desc": "Gurme gıda torbaları ve tahıl katkı maddeleri için yapılandırılmış, güneşte olgunlaştırılmış birinci sınıf kurutulmuş organik papaya dilimleri.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "name": "Kuru Papaya Dilimleri",
+        "desc": "Barlar, unlu mamuller ve atıştırmalıklar için lif ve doğal meyve şekeri açısından zengin, nazikçe kurutulmuş seçkin papaya parçaları.",
+        "details": {
+          "applications": "• Unlu Mamuller\n• Şekerleme\n• Meyve Karışımları\n• Gevrekler & Granola\n• Kuruyemiş Karışımları\n• Tatlılar & Atıştırmalıklar\n• İçecekler & Gıda Üretimi"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Maharashtra, Hindistan",
-          "packaging": "Ana kartonlarda vakumla kapatılmış poli torbalar (10kg)",
-          "purity": "İlave Şeker, Sülfit veya Renklendirici Yok",
-          "grade": "Premium Uzun Kesim Dilimler",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan",
+          "availableForms": ["Pullar", "Chunks", "Toz", "Dilimler", "Küp Kesim", "Parçalar"],
+          "packaging": "100 g - 25 kg • Büyük Ambalajlar",
+          "purity": "Şeker ilavesiz, sülfitsiz, renklendirici içermez",
+          "grade": "Gıda Kalitesi • İhracat Kalitesi • Endüstriyel Kalite",
+          "minOrder": "100 Kilogram"
         }
       },
       "df-strawberry": {
-        "name": "Çilek Dilimleri",
-        "desc": "Gurme gıda torbaları ve tahıl katkı maddeleri için yapılandırılmış, güneşte olgunlaştırılmış birinci sınıf kurutulmuş organik çilek dilimleri.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "name": "Kuru Çilek Dilimleri",
+        "desc": "Çikolatalar, tahıllar ve çaylar için canlı kırmızı rengi ve yoğun meyve lezzetiyle dondurularak veya havayla kurutulmuş çilek dilimleri.",
+        "details": {
+          "applications": "• Gevrekler & Granola\n• Unlu Mamuller\n• Pralin & Çikolata\n• Tatlılar & Dondurma\n• Yoğurt & Smoothie'ler\n• Çerez Karışımları\n• İçecek Uygulamaları"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Maharashtra, Hindistan",
-          "packaging": "Ana kartonlarda vakumla kapatılmış poli torbalar (10kg)",
-          "purity": "İlave Şeker, Sülfit veya Renklendirici Yok",
-          "grade": "Premium Uzun Kesim Dilimler",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan",
+          "availableForms": ["Pullar", "Yarımlar", "Toz", "Dilimler", "Küp Kesim", "Parçalar", "Kırık"],
+          "packaging": "100 g - 25 kg • Büyük Ambalajlar",
+          "purity": "Şeker ilavesiz, sülfitsiz, renklendirici içermez",
+          "grade": "Gıda Kalitesi • İhracat Kalitesi • Endüstriyel Kalite",
+          "minOrder": "100 Kilogram"
         }
       },
       "df-guava": {
-        "name": "Guava Dilimleri",
-        "desc": "Gurme gıda torbaları ve tahıl katkı maddeleri için yapılandırılmış, güneşte olgunlaştırılmış birinci sınıf kurutulmuş organik guava dilimleri.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+        "name": "Kuru Guava Dilimleri",
+        "desc": "Müsli, enerji barları ve hamur işleri için hoş meyve aroması ve doğal besin yoğunluğuyla kurutulmuş tropik guava parçaları.",
+        "details": {
+          "applications": "• Atıştırmalıklar & Çerezler\n• Meyve Karışımları\n• Gevrekler & Granola\n• Fırıncılık & Şekerleme\n• İçecekler & Tatlılar\n• Smoothie'ler\n• Gıda İşleme"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Maharashtra, Hindistan",
-          "packaging": "Ana kartonlarda vakumla kapatılmış poli torbalar (10kg)",
-          "purity": "İlave Şeker, Sülfit veya Renklendirici Yok",
-          "grade": "Premium Uzun Kesim Dilimler",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan",
+          "availableForms": ["Pullar", "Chunks", "Toz", "Dilimler", "Küp Kesim", "Parçalar"],
+          "packaging": "100 g - 25 kg • Büyük Ambalajlar",
+          "purity": "Şeker ilavesiz, sülfitsiz, renklendirici içermez",
+          "grade": "Gıda Kalitesi • İhracat Kalitesi • Endüstriyel Kalite",
+          "minOrder": "100 Kilogram"
         }
       },
-      "fl-onion": {
-        "name": "Soğan Gevreği",
-        "desc": "Fast food erişteleri ve sosları için ideal olan doğal tatlı allisin'i korumak için sistematik olarak havayla kurutulan 10 mm'lik kırmızı ve beyaz soğan pullarını mükemmel şekilde kesin.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+      "df-Orange": {
+        "name": "Kuru Portakal Dilimleri",
+        "desc": "Sıcak ve soğuk içecekler, süsleme, pastacılık ve baharatlı içecekler için yoğun narenciye kokulu kurutulmuş portakal halkaları ve dilimleri.",
+        "details": {
+          "applications": "• Çay Karışımları\n• İçecekler & Kokteyller\n• Unlu Mamuller\n• Şekerleme\n• Tatlılar & Gevrekler\n• Çerez Karışımları\n• Garnitür & Dekor\n• Soslar & Çeşniler"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Nashik Vadisi, Hindistan",
-          "packaging": "Isıyla kapatılmış astarlı çift oluklu kutular",
-          "purity": "Nem < %5 garantili, sıfır toz",
-          "grade": "Gurme Pul Kesim (10-12mm)",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan",
+          "availableForms": ["Pullar", "Halkalar (Wheels)", "Toz", "Dilimler", "Kabuk (Zest)", "Parçalar"],
+          "packaging": "100 g - 25 kg • Büyük Ambalajlar",
+          "purity": "Şeker ilavesiz, sülfitsiz, renklendirici içermez",
+          "grade": "Gıda Kalitesi • İhracat Kalitesi • Endüstriyel Kalite",
+          "minOrder": "100 Kilogram"
         }
       },
-      "fl-garlic": {
-        "name": "Sarımsak Gevreği",
-        "desc": "Kurutulmuş sarımsak pulları temiz bir şekilde bölünerek, keskin allium lezzeti ve hazır yemek paketleri için hızlı nemlendirme sunar.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+      "df-Lemon": {
+        "name": "Kuru Limon Dilimleri",
+        "desc": "Çaylar, kokteyller, marinatlar ve gurme hamur işleri için taze narenciye asitliği ve doğal aromasıyla kurutulmuş limon tekerlekleri ve kabukları.",
+        "details": {
+          "applications": "• Çay & Demleme Karışımları\n• İçecekler\n• Unlu Mamuller & Tatlılar\n• Şekerleme\n• Çeşniler & Soslar\n• Marinatlar\n• Dekorasyon & Garnitür\n• Gıda Üretimi"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Malwa Platosu, Hindistan",
-          "packaging": "Isıyla kapatılmış astarlı çift oluklu kutular",
-          "purity": "Nem < %5 garantili, sıfır toz",
-          "grade": "Gurme Pul Kesim (10-12mm)",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan",
+          "availableForms": ["Dilimler", "Tekerlekler", "Parçalar", "Zest", "Kabuk", "Pullar", "Toz"],
+          "packaging": "100 g - 25 kg • Büyük Ambalajlar",
+          "purity": "Şeker ilavesiz, sülfitsiz, renklendirici içermez",
+          "grade": "Gıda Kalitesi • İhracat Kalitesi • Endüstriyel Kalite",
+          "minOrder": "100 Kilogram"
         }
       },
-      "fl-potato": {
-        "name": "Patates Gevreği",
-        "desc": "Hızlı gurme yemekler için renk yoğunluğunu ve hücresel dokuyu korumak üzere kurutulmuş birinci sınıf kurutulmuş patates pulları.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+      "df-Watermelon": {
+        "name": "Kuru Karpuz Dilimleri",
+        "desc": "Yazlık atıştırmalık karışımları, müsli ve hamur işleri için tatlı meyvemsi lezzetiyle nazikçe kurutulmuş karpuz parçaları.",
+        "details": {
+          "applications": "• Meyve Atıştırmalıkları\n• Kuruyemiş Karışımları\n• Gevrekler & Müsli\n• Granola\n• Şekerleme & Unlu Mamuller\n• Tatlılar\n• İçecekler\n• Meyve Karışımları"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Maharashtra, Hindistan",
-          "packaging": "Isıyla kapatılmış astarlı çift oluklu kutular",
-          "purity": "Nem < %5 garantili, sıfır toz",
-          "grade": "Gurme Pul Kesim (10-12mm)",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan",
+          "availableForms": ["Dilimler", "Küp Kesim", "Parçalar", "Pullar", "Toz"],
+          "packaging": "100 g - 25 kg • Büyük Ambalajlar",
+          "purity": "Şeker ilavesiz, sülfitsiz, renklendirici içermez",
+          "grade": "Gıda Kalitesi • İhracat Kalitesi • Endüstriyel Kalite",
+          "minOrder": "100 Kilogram"
         }
       },
-      "fl-tomato": {
-        "name": "Domates Gevreği",
-        "desc": "Hızlı gurme yemekler için renk yoğunluğunu ve hücresel dokuyu korumak üzere kurutulmuş birinci sınıf kurutulmuş domates pulları.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+      "df-Jackfruit": {
+        "name": "Kuru Ekmek Ağacı Meyvesi (Jackfruit) Dilimleri",
+        "desc": "Egzotik atıştırmalıklar ve karışımlar için eşsiz lezzeti ve hoş çiğneme dokusuyla kurutulmuş tropikal jak meyvesi parçaları.",
+        "details": {
+          "applications": "• Atıştırmalıklar\n• Kuruyemiş Karışımları\n• Gevrekler & Granola\n• Fırıncılık & Şekerleme\n• Tatlılar\n• Meyve Karışımları\n• İçecekler\n• Gıda İşleme"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Maharashtra, Hindistan",
-          "packaging": "Isıyla kapatılmış astarlı çift oluklu kutular",
-          "purity": "Nem < %5 garantili, sıfır toz",
-          "grade": "Gurme Pul Kesim (10-12mm)",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan",
+          "availableForms": ["Dilimler", "Chunks", "Parçalar", "Küp Kesim", "Pullar", "Toz"],
+          "packaging": "100 g - 25 kg • Büyük Ambalajlar",
+          "purity": "Şeker ilavesiz, sülfitsiz, renklendirici içermez",
+          "grade": "Gıda Kalitesi • İhracat Kalitesi • Endüstriyel Kalite",
+          "minOrder": "100 Kilogram"
         }
       },
-      "fl-beetroot": {
-        "name": "Pancar Gevreği",
-        "desc": "Hızlı gurme yemekler için renk yoğunluğunu ve hücresel dokuyu korumak üzere kurutulan birinci sınıf kurutulmuş pancar gevreği.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+      "df-Amla": {
+        "name": "Kuru Amla Parçaları",
+        "desc": "Geleneksel olarak çok yönlü kullanılan, doğal C vitamini ve tanenler bakımından zengin kurutulmuş Hint bektaşi üzümü parçaları.",
+        "details": {
+          "applications": "• Bitkisel Ürünler\n• Fonksiyonel Gıdalar\n• Özel Atıştırmalıklar\n• Şekerleme\n• İçecekler & Çay Karışımları\n• Diyetik Formülasyonlar\n• Meyve Karışımları"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Maharashtra, Hindistan",
-          "packaging": "Isıyla kapatılmış astarlı çift oluklu kutular",
-          "purity": "Nem < %5 garantili, sıfır toz",
-          "grade": "Gurme Pul Kesim (10-12mm)",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan",
+          "availableForms": ["Dilimler", "Parçalar", "Küp Kesim", "Pullar", "Kırılmış", "Toz"],
+          "packaging": "100 g - 25 kg • Büyük Ambalajlar",
+          "purity": "Şeker ilavesiz, sülfitsiz, renklendirici içermez",
+          "grade": "Gıda Kalitesi • İhracat Kalitesi • Endüstriyel Kalite",
+          "minOrder": "100 Kilogram"
         }
       },
-      "fl-carrot": {
-        "name": "Havuç Gevreği",
-        "desc": "Hızlı gurme yemekler için renk yoğunluğunu ve hücresel dokuyu korumak üzere kurutulan birinci sınıf kurutulmuş havuç pulları.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+      "df-Coconut": {
+        "name": "Kurutulmuş Hindistan Cevizi",
+        "desc": "Pastacılık, çikolata, köriler ve tatlılar için taze olgun Hindistan cevizlerinden elde edilmiş aromatik rende, pul ve cipsler.",
+        "details": {
+          "applications": "• Fırıncılık & Pastacılık\n• Çikolata & Pralin\n• Gevrekler & Müsli\n• Tatlılar & Dondurma\n• Köriler & Soslar\n• Atıştırmalık Çerezler\n• Gıda Endüstrisi"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Maharashtra, Hindistan",
-          "packaging": "Isıyla kapatılmış astarlı çift oluklu kutular",
-          "purity": "Nem < %5 garantili, sıfır toz",
-          "grade": "Gurme Pul Kesim (10-12mm)",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan",
+          "availableForms": ["Rende Hindistan Cevizi", "Pullar", "Cips", "Şeritler", "Dilimler", "Küp Kesim", "Toz"],
+          "packaging": "100 g - 25 kg • Büyük Ambalajlar",
+          "purity": "Şeker ilavesiz, sülfitsiz, renklendirici içermez",
+          "grade": "Gıda Kalitesi • İhracat Kalitesi • Endüstriyel Kalite",
+          "minOrder": "100 Kilogram"
         }
       },
-      "fl-spinach": {
-        "name": "Ispanak Gevreği",
-        "desc": "Hızlı gurme yemekler için renk yoğunluğunu ve hücresel dokuyu korumak üzere kurutulmuş birinci sınıf kurutulmuş ıspanak pulları.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+      "df-Kiwi": {
+        "name": "Kuru Kivi Dilimleri",
+        "desc": "Müsli, tatlılar, çikolata ve seçkin meyve karışımları için canlı yeşil rengiyle mayhoş-taze kurutulmuş kivi dilimleri.",
+        "details": {
+          "applications": "• Gevrekler & Granola\n• Kuruyemiş Karışımları\n• Unlu Mamuller\n• Şekerleme & Çikolata\n• Tatlılar & Dondurma\n• Yoğurt & Smoothie'ler\n• Atıştırmalıklar"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Maharashtra, Hindistan",
-          "packaging": "Isıyla kapatılmış astarlı çift oluklu kutular",
-          "purity": "Nem < %5 garantili, sıfır toz",
-          "grade": "Gurme Pul Kesim (10-12mm)",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan",
+          "availableForms": ["Dilimler", "Küp Kesim", "Parçalar", "Chunks", "Pullar", "Toz"],
+          "packaging": "100 g - 25 kg • Büyük Ambalajlar",
+          "purity": "Şeker ilavesiz, sülfitsiz, renklendirici içermez",
+          "grade": "Gıda Kalitesi • İhracat Kalitesi • Endüstriyel Kalite",
+          "minOrder": "100 Kilogram"
         }
       },
-      "fl-mixedveg": {
-        "name": "Karışık Sebze Gevreği",
-        "desc": "Hızlı gurme yemekler için renk yoğunluğunu ve hücresel dokuyu korumak üzere kurutulmuş birinci sınıf kurutulmuş karışık sebze pulları.",
-        "pricing": "Ticaret Masası ile iletişime geçin",
+      "df-Pomegranate": {
+        "name": "Kuru Nar Taneleri (Arils)",
+        "desc": "Çikolata, müsli, salata ve çaylar için yakut kırmızısı rengi ve tatlı-ekşi meyve aromasıyla nazikçe kurutulmuş nar taneleri.",
+        "details": {
+          "applications": "• Gevrekler & Granola\n• Kuruyemiş Karışımları & Barlar\n• Fırıncılık & Pastacılık\n• Tatlılar & Dondurma\n• İçecekler & Çaylar\n• Atıştırmalık Ürünler\n• Gıda Üretimi"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "Maharashtra, Hindistan",
-          "packaging": "Isıyla kapatılmış astarlı çift oluklu kutular",
-          "purity": "Nem < %5 garantili, sıfır toz",
-          "grade": "Gurme Pul Kesim (10-12mm)",
-          "minOrder": "500 Kilogram"
+          "origin": "Hindistan",
+          "availableForms": ["Arils (Taneler)", "Tohumlar", "Parçalar", "Pullar", "Kırılmış", "Toz"],
+          "packaging": "100 g - 25 kg • Büyük Ambalajlar",
+          "purity": "Şeker ilavesiz, sülfitsiz, renklendirici içermez",
+          "grade": "Gıda Kalitesi • İhracat Kalitesi • Endüstriyel Kalite",
+          "minOrder": "100 Kilogram"
         }
       },
-      "m-leaf-powder": {
-        "name": "Moringa Leaf Powder",
-        "desc": "Finely processed powder made from carefully selected moringa leaves. Suitable for food, wellness, nutraceutical and herbal applications.",
-        "pricing": "Contact Trade Desk",
+
+      /* ==================== 8. PANCHGAVYA & GOMAY ÜRÜNLERİ ==================== */
+      "pg-ganesh": {
+        "name": "Gomay Ganeşa Heykeli",
+        "desc": "Saf inek gübresi (Gomay) ve doğal bitkisel bağlayıcılardan geleneksel yöntemlerle el işçiliğiyle üretilmiş Ganeşa heykeli. Çevre dostudur, suda çözünür ve ibadetle onurlandırılır.",
+        "details": {
+          "applications": "• Ganeş Çaturti Festivali\n• Evde Puja & İbadet\n• Ofis & Çalışma Alanı Dekoru\n• Bayram Kutlamaları\n• Manevi Hediyeler\n• Çevre Dostu Kutlamalar",
+          "benefits": "• Doğa dostu festivalleri destekler\n• Tamamen doğal hammaddelerden üretilmiştir\n• Geleneksel el işçiliği\n• Biyolojik olarak tamamen çözünür\n• Alçı heykellere kutsal ve çevre dostu bir alternatif"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "India",
-          "packaging": "100 g, 250 g, 500 g, 1 kg, 5 kg, 10 kg, 20 kg & 25 kg",
-          "purity": "100% Moringa Leaf Powder",
-          "grade": "Food Grade / Export Grade",
-          "minOrder": "200 Kilograms"
+          "origin": "Hindistan",
+          "availableForms": ["2 inç", "3 inç", "7 inç", "Özel Boyutlar ve Tasarımlar"],
+          "packaging": "Koruyucu Ambalaj • Hediye Kutuları • Toplu Paketler • İhracat Ambalajı",
+          "purity": "Doğal • Çevre Dostu • El Yapımı",
+          "grade": "Geleneksel El Sanatı",
+          "minOrder": "100 Adet"
         }
       },
-      "m-leaf-flakes": {
-        "name": "Moringa Leaf Flakes",
-        "desc": "Carefully dried moringa leaves processed into flakes while maintaining their natural green colour and characteristic aroma.",
-        "pricing": "Contact Trade Desk",
+      "pg-shreeyantra": {
+        "name": "Gomay Şri Yantra",
+        "desc": "Kadim Hint tapınak geleneklerine göre Gomay ve doğal bitkisel materyallerden sanatkarlıkla hazırlanmış kutsal Şri Yantra rölyefi.",
+        "details": {
+          "applications": "• Puja Odaları\n• Ev Dekorasyonu\n• Ofisler\n• Tapınaklar\n• Meditasyon Alanları\n• Manevi Hediyelikler",
+          "benefits": "• Geleneksel manevi sembolizm\n• Saf doğal materyaller\n• Meditasyon ve odaklanma için ideal\n• Değerli kültürel bir hediye\n• Çevreye duyarlı dekorasyon"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "India",
-          "packaging": "100 g–25 kg",
-          "purity": "100% Pure Moringa",
-          "grade": "Food Grade / Export Grade",
-          "minOrder": "200 Kilograms"
+          "origin": "Hindistan",
+          "availableForms": ["Standart Boyut", "Duvar Formatı", "Masaüstü Standı", "Özel Tasarımlar"],
+          "packaging": "Koruyucu Ambalaj • Hediye Kutusu • İhracat Ambalajı",
+          "purity": "Doğal • Çevre Dostu • El Yapımı",
+          "grade": "Geleneksel El Sanatı",
+          "minOrder": "100 Adet"
         }
       },
-      "m-seed-powder": {
-        "name": "Moringa Seed Powder / Murungai Vidhai Powder l Drumstick Seed Powder",
-        "desc": "Finely processed moringa seed powder suitable for selected food, nutraceutical and industrial applications, subject to buyer specifications.",
-        "pricing": "Contact Trade Desk",
+      "pg-shubhlabh": {
+        "name": "Gomay Shubh Labh",
+        "desc": "Doğal Gomay'dan elde üretilmiş, giriş kapıları ve bayramlar için bereket ve uğur getiren Shubh Labh seti.",
+        "details": {
+          "applications": "• Ev Giriş Kapısı Dekoru\n• Puja Odaları\n• Mağazalar & Butikler\n• Ofisler\n• Divali Bayramı\n• Hediyelikler"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "India",
-          "packaging": "1 kg, 5 kg, 10 kg & 25 kg",
-          "purity": "100% Pure Moringa",
-          "grade": "Food / Industrial Grade depending on application",
-          "minOrder": "200 Kilograms"
+          "origin": "Hindistan",
+          "availableForms": ["Shubh Labh Seti", "Duvar Askısı", "Kapı Montajı", "Masaüstü"],
+          "packaging": "Tekli Paket • Hediye Setleri • Toptan Ambalaj",
+          "purity": "Doğal • Çevre Dostu • El Yapımı",
+          "grade": "Geleneksel El Sanatı",
+          "minOrder": "100 Set"
         }
       },
-      "m-seeds": {
-        "name": "Moringa Seeds",
-        "desc": "Carefully selected and cleaned moringa seeds sourced from India for food, agricultural, processing and other specified applications.",
-        "pricing": "Contact Trade Desk",
+      "pg-mobilestand": {
+        "name": "Gomay Telefon Standı",
+        "desc": "Sıkıştırılmış Gomay ve doğal reçinelerden üretilmiş çevre dostu masaüstü telefon tutucu. Geleneksel materyalleri modern kullanımla buluşturur.",
+        "details": {
+          "applications": "• Akıllı Telefon Standı\n• Ev Ofis & Çalışma Masası\n• İşyeri Masaları\n• Komodin\n• Sürdürülebilir Hediye"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "India",
-          "packaging": "1 kg, 5 kg, 10 kg, 25 kg & customized bulk packing",
-          "purity": "100% Pure Moringa",
-          "grade": "Export Grade",
-          "minOrder": "200 Kilograms"
+          "origin": "Hindistan",
+          "availableForms": ["Standart Stand", "Yatay Tasarım", "Dikey Tasarım", "Özel Formlar"],
+          "packaging": "Koruyucu Ambalaj • Hediye Paketi • Toptan Kargo",
+          "purity": "Doğal • Çevre Dostu • El Yapımı",
+          "grade": "Geleneksel El Sanatı",
+          "minOrder": "100 Adet"
         }
       },
-      "m-seed-oil": {
-        "name": "Moringa Seed Oil",
-        "desc": "Premium oil obtained from moringa seeds, suitable for cosmetic, personal-care, wellness and industrial applications depending on specification.",
-        "pricing": "Contact Trade Desk",
+      "pg-antiradiation": {
+        "name": "Gomay Radyasyon Önleyici Plaket",
+        "desc": "Geleneksel ayurvedik prensiplere göre üretilmiş, cep telefonlarına ve elektronik cihazlara yapıştırılmak üzere tasarlanmış kompakt Gomay plaketi.",
+        "details": {
+          "applications": "• Cep Telefonları\n• Dizüstü Bilgisayarlar\n• Modemler & Monitörler\n• Ofis Çalışma Alanları\n• Yaşam Tarzı Aksesuarı"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "India",
-          "packaging": "100 ml, 250 ml, 500 ml, 1 L, 5 L & bulk",
-          "purity": "100% Pure Moringa",
-          "grade": "Cosmetic / Industrial Grade",
-          "minOrder": "200 Kilograms"
+          "origin": "Hindistan",
+          "availableForms": ["Yuvarlak", "Kare", "Dekoratif Formlar", "Özel Tasarımlar"],
+          "packaging": "Tekli Torbalar • Hediye Kutuları • Toptan Paketler",
+          "purity": "Doğal • Çevre Dostu • El Yapımı",
+          "grade": "Geleneksel El Sanatı",
+          "minOrder": "500 Adet"
         }
       },
-      "m-leaf-extract": {
-        "name": "Moringa Leaf Extract",
-        "desc": "Concentrated moringa leaf extract designed for use as an ingredient in nutraceutical, herbal and functional-food formulations.",
-        "pricing": "Contact Trade Desk",
+      "pg-dhoop": {
+        "name": "Panchgavya Dhoop Tütsüsü",
+        "desc": "Dua ve meditasyon esnasında ortamı arındıran kokular yaymak üzere Panchgavya bitkisel karışımları, doğal reçineler ve aromatik ağaçlardan üretilmiş geleneksel tütsü.",
+        "details": {
+          "applications": "• Puja\n• Meditasyon\n• İbadet Odaları\n• Tapınaklar\n• Ortam Kokulandırma & Arındırma\n• Manevi Törenler\n• Ritüeller"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "India",
-          "packaging": "1 kg, 5 kg, 10 kg & 25 kg",
-          "purity": "100% Pure Moringa",
-          "grade": "Food / Nutraceutical Grade as specified",
-          "minOrder": "200 Kilograms"
+          "origin": "Hindistan",
+          "availableForms": ["Dhoop Çubukları", "Dhoop Konileri", "Dhoop Kapları (Cups)", "Tabletler", "Özel Formlar"],
+          "packaging": "10 Adet • 20 Adet • 50 Adet • 100 Adet • 250 g • 500 g • İhracat Ambalajı",
+          "purity": "Doğal • Çevre Dostu • Kömürsüz (Charcoal Free)",
+          "grade": "Ritüel Kalitesi",
+          "minOrder": "200 Paket"
         }
       },
-      "m-capsules": {
-        "name": "Moringa Capsules / Tablets",
-        "desc": "Moringa-based dietary supplement products manufactured according to applicable specifications and regulatory requirements.",
-        "pricing": "Contact Trade Desk",
+      "pg-diya": {
+        "name": "Panchgavya Diya (Kandil / Yağ Lambası)",
+        "desc": "Gomay ve doğal bağlayıcılardan el yapımı bayram kandilleri. Yandıktan sonra geride kimyasal atık bırakmadan tamamen doğal küle dönüşür.",
+        "details": {
+          "applications": "• Divali Işık Festivali\n• Puja & Dua\n• Dini Merasimler\n• Tapınaklar\n• Ortam Aydınlatması\n• Bayram Hediyeleri"
+        },
+        "pricing": "Ticaret Masasına Danışın",
         "spec": {
-          "origin": "India",
-          "packaging": "Bottles, jars, cartons",
-          "purity": "100% Pure Moringa",
-          "grade": "Dietary Supplement Grade",
-          "minOrder": "200 Kilograms"
+          "origin": "Hindistan",
+          "availableForms": ["Tekli Diya", "Diya Setleri", "Dekoratif Diyalar", "Bayram Hediye Setleri"],
+          "packaging": "Tekli Paket • 2/4/6/12'li Setler • Hediye Kutuları • Toptan Paket",
+          "purity": "Doğal • Çevre Dostu • Tamamen Kompostlanabilir",
+          "grade": "Geleneksel El Sanatı",
+          "minOrder": "500 Adet"
+        }
+      },
+      "pg-havansamagri": {
+        "name": "Panchgavya Havan Samagri",
+        "desc": "Vedik ateş törenleri için kutsal bitkiler, Panchgavya bileşenleri, sade yağ (Ghee) ve aromatik kökler içeren otantik adak bitkisi karışımı.",
+        "details": {
+          "applications": "• Havan\n• Yajna\n• Puja\n• Dini Merasimler\n• Tapınak Törenleri\n• Geleneksel Ritüeller",
+          "benefits": "• Otantik Vedik Formül\n• Seçkin Saf Doğal Bitkiler\n• Kutsal Ateş Törenleri İçin Özel Olarak Geliştirilmiştir"
+        },
+        "pricing": "Ticaret Masasına Danışın",
+        "spec": {
+          "origin": "Hindistan",
+          "availableForms": ["Toz", "Granül", "Bitkisel Karışım", "Geleneksel Karışım", "Özel Formülasyonlar"],
+          "packaging": "500 g • 1 kg • 5 kg • 25 kg Toptan Ambalajlar",
+          "purity": "Doğal • Saf Ritüel Karışımı",
+          "grade": "Ritüel Kalitesi • İhracat Kalitesi",
+          "minOrder": "200 Kilogram"
         }
       }
     }
-  },
-  "seo": {
-    "homeTitle": "DharaAveda Tapınağı | Onarıcı Kuantum Şifa ve Premium Wellness İhracatı",
-    "homeDesc": "DharaAveda Sanctuary, klasik Bach kır çiçeği terapisini, Usui Reiki çakra hizalamasını, Aura-Soma kromo-esansiyel yağlarını ve ses uyumlamalarını harmanlıyor.",
-    "exportTitle": "Tarımsal Ticaret Bölümü | DharaAveda Tapınağı",
-    "exportDesc": "Doğrudan kaynaklı birinci sınıf yeşil kakule, saf Shilajit reçinesi ve organik aromaterapi özleri. Yetkili APEDA ve SGS uyumluluğu.",
-    "wellnessTitle": "Onarıcı Kuantum Tapınağı ve Terapileri | DharaAveda",
-    "wellnessDesc": "Kerala'daki Wayanad tapınağımızda Usui Reiki, Bach çiçek danışmanlıkları ve 432Hz ses terapisini deneyimleyin.",
-    "bookingTitle": "Uyumlama Uzmanlığınızı Programlayın | DharaAveda",
-    "bookingDesc": "Reiki uyumlaması, Bach çiçek konsültasyonları veya derin ses şifası için gizli alım seansınızı ayırın.",
-    "contactTitle": "Konsey Masasıyla İletişime Geçin | DharaAveda",
-    "contactDesc": "Toplu tarımsal gönderiler, emtia sözleşmeleri veya sığınak sağlıklı yaşam kabulleri için iletişime geçin."
   }
 };

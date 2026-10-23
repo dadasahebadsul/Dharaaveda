@@ -1,1564 +1,2524 @@
 import { StaticTranslations } from "../translations";
+import { TESTIMONIAL_TOPICS } from "../../data/testimonialTopics";
+
+// Słownik tłumaczeń tematów opinii (Topic Translations Mapping in Polish)
+const TOPIC_TRANSLATIONS_PL: Record<string, string> = {
+  "All": "Wszystkie",
+  "Addiction": "Uzależnienia i nałogi",
+  "ADHD": "ADHD",
+  "Aggression": "Agresja i złość",
+  "Agitation": "Pobudzenie i niepokój",
+  "Alertness": "Czujność i skupienie",
+  "Allergies": "Alergie",
+  "Anger": "Gniew i złość",
+  "Ankle Ache": "Ból kostki",
+  "Anxiety": "Lęk i niepokój",
+  "Anxity": "Zaburzenia lękowe",
+  "Arguing": "Kłótnie i spory",
+  "Attention": "Uwaga i koncentracja",
+  "Autism": "Wsparcie w autyzmie",
+  "Back pain": "Ból pleców",
+  "Balance": "Równowaga i harmonia",
+  "Behavioral patterns": "Wzorce zachowań",
+  "Bitterness": "Gorycz i żal",
+  "Bloating": "Wzdęcia",
+  "Blood pressure": "Ciśnienie krwi",
+  "Blood sugar": "Poziom cukru we krwi",
+  "Body aches": "Bóle całego ciała",
+  "Body itching": "Świąd ciała",
+  "Breathing difficulty": "Duszności / Trudności w oddychaniu",
+  "Calm": "Ukojenie",
+  "Calmness": "Wewnętrzny spokój",
+  "Cancer": "Wsparcie onkologiczne",
+  "Career": "Kariera i ambicje",
+  "Chest congestion": "Ucisk w klatce piersiowej",
+  "Clarity": "Jasność umysłu",
+  "Comfort": "Komfort i ukojenie",
+  "Communication": "Komunikacja",
+  "Concentration": "Koncentracja i skupienie",
+  "Confidence": "Pewność siebie",
+  "Confusion": "Zagubienie i dezorientacja",
+  "Connection": "Więź i bliskość",
+  "Constipation": "Zaparcia",
+  "Courage": "Odwaga i hart ducha",
+  "Cough": "Kaszel",
+  "Depression": "Depresja i obniżony nastrój",
+  "Determination": "Determinacja i wytrwałość",
+  "Diabetes": "Cukrzyca i kontrola glikemii",
+  "Digestion": "Trawienie",
+  "Disc herniation": "Dyskopatia (Przepuklina krążka)",
+  "Discipline": "Dyscyplina",
+  "Dizziness": "Zawroty głowy",
+  "Emotional balance": "Równowaga emocjonalna",
+  "Emotional distress": "Cierpienie emocjonalne",
+  "Emotional Eating": "Jedzenie emocjonalne",
+  "Emotional healing": "Uzdrowienie emocjonalne",
+  "Emotional stability": "Stabilność emocjonalna",
+  "Emotional well-being": "Dobrostan emocjonalny",
+  "Empathy": "Empatia i zrozumienie",
+  "Energy": "Energia i witalność",
+  "Energy booster": "Zastrzyk energii",
+  "Energy level": "Poziom energii",
+  "Eye problems": "Problemy ze wzrokiem",
+  "Family bonding": "Więzi rodzinne",
+  "Fatigue": "Przewlekłe zmęczenie",
+  "Fear": "Strach i fobie",
+  "Financial stress": "Stres finansowy",
+  "Focus": "Skupienie",
+  "Forgiveness": "Wybaczenie",
+  "Frustration": "Frustracja",
+  "Gas": "Gazy i wzdęcia",
+  "Grief": "Żałoba i żal po stracie",
+  "Guilt": "Poczucie winy",
+  "Happiness": "Szczęście i radość",
+  "Headache": "Ból głowy",
+  "Healing": "Uzdrowienie i regeneracja",
+  "Health": "Zdrowie",
+  "Heart health": "Zdrowie serca",
+  "Heavy head": "Uczucie ciężkości głowy",
+  "Holistic health": "Zdrowie holistyczne",
+  "Hope": "Nadzieja i optymizm",
+  "Hyperactivity": "Nadpobudliwość",
+  "Hypertension": "Nadciśnienie tętnicze",
+  "Immunity": "Układ odpornościowy",
+  "Inner peace": "Wewnętrzny spokój",
+  "Inner strength": "Wewnętrzna siła",
+  "Insecurity": "Brak poczucia bezpieczeństwa",
+  "Insomnia": "Bezsenność i zaburzenia snu",
+  "Intestinal health": "Zdrowie jelit",
+  "Irritability": "Drażliwość i nerwowość",
+  "Joint pain": "Bóle stawów",
+  "Joy": "Radość życia",
+  "Kidney health": "Zdrowie nerek",
+  "Leadership": "Przywództwo",
+  "Loneliness": "Samotność",
+  "Love": "Miłość i akceptacja",
+  "Memory": "Pamięć",
+  "Menopause": "Menopauza i zmiany hormonalne",
+  "Mental clarity": "Klarowność umysłu",
+  "Migraine": "Migrena",
+  "Mindfulness": "Uważność (Mindfulness)",
+  "Mood swings": "Wahania nastroju",
+  "Motivation": "Motywacja",
+  "Muscle pain": "Bóle mięśni",
+  "Nausea": "Nudności",
+  "Neck pain": "Ból karku i szyi",
+  "Nervousness": "Nerwowość i napięcie",
+  "Optimism": "Optymizm",
+  "Overthinking": "Gonitwa myśli (Overthinking)",
+  "Pain relief": "Ulga w bólu",
+  "Panic attacks": "Napady paniki",
+  "Patience": "Cierpliwość",
+  "Peace": "Spokój",
+  "Physical health": "Zdrowie fizyczne",
+  "Positivity": "Pozytywne nastawienie",
+  "Pregnancy": "Wsparcie w ciąży",
+  "Procrastination": "Prokrastynacja (Odkładanie na później)",
+  "PTSD": "PTSD i trauma psychiczna",
+  "Reconciliation": "Pojednanie i zgoda",
+  "Relationships": "Relacje międzyludzkie",
+  "Relaxation": "Głęboki relaks",
+  "Resilience": "Odporność psychiczna",
+  "Restlessness": "Niepokój ruchowy",
+  "Sadness": "Smutek i przygnębienie",
+  "Self-care": "Troska o siebie",
+  "Self-confidence": "Pewność siebie",
+  "Self-esteem": "Poczucie własnej wartości",
+  "Self-love": "Miłość do samego siebie",
+  "Skin allergies": "Alergie skórne",
+  "Skin itching": "Świąd skóry",
+  "Sleep": "Sen",
+  "Sleep quality": "Jakość snu",
+  "Spiritual growth": "Rozwój duchowy",
+  "Stamina": "Wytrzymałość i kondycja",
+  "Stress": "Stres",
+  "Stress relief": "Redukcja stresu",
+  "Success": "Sukces",
+  "Tension": "Napięcie nerwowe",
+  "Tiredness": "Zmęczenie",
+  "Trauma": "Uleczenie traumy",
+  "Trust": "Zaufanie",
+  "Vitality": "Witalność życiowa",
+  "Weight loss": "Redukcja wagi",
+  "Worry": "Zamartwianie się"
+};
 
 export const translations: StaticTranslations = {
   "navbar": {
-    "home": "Dom",
+    "home": "Strona główna",
     "export": "Eksport",
-    "therapy": "Terapia",
+    "therapy": "Terapie",
     "contact": "Kontakt",
     "myBookings": "Moje rezerwacje",
-    "admin": "Administrator",
+    "admin": "Admin",
     "console": "Konsola",
     "language": "Język",
-    "selectLanguage": "Wybierz Święty język",
-    "subTitle": "Klinika Rolnictwa i Aury",
-    "searchPlaceholder": "Wyszukaj język...",
-    "toggleMenu": "Przełącz zakres nawigacji",
-    "adminTitle": "Panel kontrolny administratora"
+    "selectLanguage": "Wybierz język",
+    "subTitle": "Rolnictwo & Klinika Aury",
+    "searchPlaceholder": "Szukaj języka...",
+    "toggleMenu": "Przełącz menu nawigacji",
+    "adminTitle": "Panel Zarządzania Administratora"
   },
   "footer": {
-    "desc": "Elitarny ekosystem o wysokich wibracjach, łączący łańcuch dostaw produktów rolnych dla przedsiębiorstw i globalną dystrybucję przypraw z wysokiej klasy klinikami odnowy biologicznej wykorzystującymi dźwięk kwantowy i bioczęstotliwości kwiatowe.",
-    "agriTitle": "Dział Rolniczy",
+    "desc": "Elitarny, wysokoenergetyczny ekosystem łączący korporacyjny łańcuch dostaw w rolnictwie i globalną dystrybucję przypraw z wysokiej klasy klinikami bioharmonizacji częstotliwością kwiatów i dźwiękiem kwantowym.",
+    "agriTitle": "Dział Rolny",
     "wellnessTitle": "Dział Wellness",
-    "corpTitle": "Korporacyjne biurko",
-    "agriLink1": "Elitarne przyprawy i perełki kulinarne",
-    "agriLink2": "Oczyszczona himalajska żywica Shilajit",
-    "agriLink3": "Czyste organiczne ekstrakty aromaterapeutyczne",
-    "agriLink4": "Niestandardowa certyfikacja fitosanitarna",
-    "agriStatus": "● 100% kontrola śledzenia",
-    "wellnessLink1": "Konsultacje kwiatowe Edwarda Bacha",
+    "corpTitle": "Biuro Korporacyjne",
+    "agriLink1": "Elitarne Przyprawy & Kulinarne Skarby",
+    "agriLink2": "Oczyszczona Żywica Shilajit z Himalajów",
+    "agriLink3": "Czyste Organiczne Ekstrakty Aromaterapeutyczne",
+    "agriLink4": "Indywidualna Certyfikacja Fitosanitarna",
+    "agriStatus": "● 100% Identyfikowalność i Audyt",
+    "wellnessLink1": "Terapia Kwiatowa Bacha",
     "wellnessLink2": "Terapia Rekkhanoho",
-    "wellnessLink3": "Dostrajanie polifoniczne kwarcowe 432 Hz",
-    "wellnessLink4": "Zaplanuj sesję w prywatnej rezydencji",
-    "corpOffice": "Globalne Biuro Handlowe:",
+    "wellnessLink3": "Dostrojenia Polifoniczne Misami Kwarcowymi 432 Hz",
+    "wellnessLink4": "Zarezerwuj Sesję Rezydencyjną",
+    "corpOffice": "Biuro Handlu Globalnego:",
     "corpSanctuary": "Sanktuarium Wellness:",
-    "rights": "Wszelkie prawa zastrzeżone. Zarejestrowana Jednostka Handlowa.",
-    "myBookings": "Moje rezerwacje",
-    "badgeApeda": "CERTYFIKAT APEDY",
-    "badgeFssai": "STANDARDOWY EKSPORT FSSAI",
-    "badgeUsda": "Zgodny z USDA ORGANIC"
+    "rights": "Wszelkie prawa zastrzeżone. Zarejestrowany Podmiot Handlowy.",
+    "myBookings": "Moje Rezerwacje",
+    "badgeApeda": "CERTYFIKOWANY PRZEZ APEDA",
+    "badgeFssai": "STANDARDY EKSPORTOWE FSSAI",
+    "badgeUsda": "ZGODNOŚĆ Z NORMĄ USDA ORGANIC"
   },
   "home": {
-    "heroTitle": "Konwergencja handlu światowego i uzdrawiania holistycznego",
-    "heroSubtitle": "Dharaaveda harmonizuje najwyższej jakości łańcuchy dostaw produktów rolnych z regenerującymi terapiami energetycznymi.",
-    "ctaExports": "Przeglądaj Eksport",
-    "ctaTherapies": "Przeglądaj terapie",
-    "aboutTitle": "Łączenie nagród Ziemi i indywidualnego odzyskiwania",
-    "aboutSubtitle": "NASZA FILOZOFIA DWÓCH PODZIAŁÓW",
-    "aboutDesc1": "Dharaaveda działa na styku handlu międzynarodowego i holistycznego dobrego samopoczucia. Wierzymy, że prawdziwy dobrobyt ma charakter zarówno globalny, jak i głęboko osobisty.",
-    "aboutDesc2": "Nasz Dział Rolniczy współpracuje bezpośrednio z drobnymi gospodarstwami rolnymi zajmującymi się ekologią w celu dystrybucji najwyższej jakości przypraw i produktów suszonych na całym świecie. Jednocześnie nasz Dział Terapii tworzy w Wayanad ciche elektromagnetyczne sanktuaria, aby przywrócić równowagę układu nerwowego i witalność komórkową.",
-    "showcaseTitle": "Poznaj nasze dywizje",
-    "showcaseSubtitle": "Wybierz branżę, aby wejść do naszych dedykowanych przestrzeni",
+    "heroTitle": "Miejsce spotkania globalnego handlu i holistycznego uzdrawiania",
+    "heroSubtitle": "Dharaaveda harmonizuje światowej klasy rolniczy łańcuch dostaw z terapiami odnowy energetycznej o wysokiej częstotliwości.",
+    "ctaExports": "Poznaj Eksport",
+    "ctaTherapies": "Poznaj Terapie",
+    "aboutTitle": "Łączymy obfitość ziemi z indywidualną odnową",
+    "aboutSubtitle": "NASZA FILOZOFIA DWÓCH FILARÓW",
+    "aboutDesc1": "Dharaaveda Global Exim z pasją dostarcza indyjskie produkty rolne najwyższej jakości na rynki międzynarodowe, jednocześnie pielęgnując holistyczne samopoczucie zakorzenione w naturze. Specjalizujemy się w etycznym pozyskiwaniu przypraw, dehydratyzowanych warzyw, proszków owocowych i warzywnych, ziół, prosa, ryżu, artykułów spożywczych i produktów o wartości dodanej, które spełniają rygorystyczne międzynarodowe standardy jakości.",
+    "aboutDesc2": "Równolegle z naszymi globalnymi operacjami eksportowymi, nasz Dział Holistycznego Wellness oferuje naturalne terapie wspierające zdrowie fizyczne, emocjonalne i psychiczne. Poprzez Terapię Kwiatową Bacha, uzdrawianie dźwiękiem, medytację, uzdrawianie energią, uważność (mindfulness) i inne holistyczne praktyki wellness pomagamy przywrócić wewnętrzną równowagę i prowadzić bardziej zharmonizowane życie. Nasze zaangażowanie w jakość, zrównoważony rozwój i dobrostan tworzy trwałą wartość dla społeczności na całym świecie.",
+    "showcaseTitle": "Poznaj Nasze Działy",
+    "showcaseSubtitle": "Wybierz sektor, aby przejść do wyspecjalizowanej przestrzeni",
+
     "exportCardTitle": "Dział Eksportu",
-    "exportCardDesc": "Łączenie głęboko indyjskich farm botanicznych z najwyższej jakości światowymi aptekami, domami kosmetycznymi i importerami żywności. Najwyższej jakości przyprawy, zboża i ekstrakty adaptogenne dostarczane z zachowaniem absolutnej zgodności fitosanitarnej.",
-    "exportHighlight1": "Certyfikat APEDA i SGS",
-    "exportHighlight2": "Bezpośrednie zaopatrzenie z gospodarstw rolnych",
-    "exportHighlight3": "Globalne trasy morskie i powietrzne",
-    "exportHighlight4": "Opakowanie zbiorcze na zamówienie",
-    "exportCardBtn": "Zobacz Usługi eksportowe",
-    "therapyCardTitle": "Oddział Terapii",
-    "therapyCardDesc": "Dostrój swoje biopole, usuń głęboką traumę cyklu życia i przywróć absolutny spokój somatyczny. Wciągające konsultacje polegające na mieszaniu esencji kwiatowych, wyrównaniu czakr Reiki i uzdrawianiu polifonicznym dźwiękiem kwarcowym.",
-    "therapyHighlight1": "Terapia kwiatowa Bacha",
-    "therapyHighlight2": "Wyrównanie Usui Reiki",
-    "therapyHighlight3": "Wellness emocjonalny",
-    "therapyHighlight4": "Uzdrawianie dźwiękiem 432 Hz",
-    "therapyCardBtn": "Zobacz usługi terapeutyczne",
-    "whyTitle": "Dlaczego warto wybrać Dharaawedę",
-    "whySubtitle": "Bezkompromisowe standardy w zakresie logistyki i dobrego samopoczucia",
-    "whyTrustTitle": "Absolutne zaufanie",
-    "whyTrustDesc": "Całkowita przejrzystość, pełna zgodność fitosanitarna i certyfikowane protokoły zachowania poufności.",
-    "whyQualityTitle": "Jakość wedyjska",
-    "whyQualityDesc": "Bezpośrednia identyfikowalność od farmy do portu i specjalnie opracowane środki o częstotliwości biologicznej.",
-    "whyExpertiseTitle": "Sprawdzona wiedza",
-    "whyExpertiseDesc": "Pokolenia dziedzictwa rolniczego w połączeniu z certyfikowanymi praktykami energetycznymi.",
-    "whyReachTitle": "Globalny zasięg",
-    "whyReachDesc": "Reliable freight shipping lanes delivering to leading importers in 34+ countries.",
-    "whyHolisticTitle": "Holistyczne Wellness",
-    "whyHolisticDesc": "Głębokie uzdrowienie komórkowe w czystych, naturalnych górskich sanktuariach.",
-    "highlightsTitle": "Wyróżnione najważniejsze informacje",
-    "highlightsSubtitle": "Kluczowe obszary naszej działalności",
-    "exportHighlightTitle": "Fokus działu eksportu",
-    "therapyHighlightTitle": "Fokus działu terapii",
-    "highlightsExport1": "Produkty Rolne",
-    "highlightsExport1Desc": "Ręcznie zbierane banany Cavendish, mango Alphonso i organiczne ekstrakty z trzciny cukrowej.",
-    "highlightsExport2": "Elitarne przyprawy",
-    "highlightsExport2Desc": "Kurkuma Salem, odważny kardamon, chilli Guntur i czarny pieprz Malabar.",
-    "highlightsExport3": "Produkty suszone",
-    "highlightsExport3Desc": "Niskotemperaturowe płatki cebulowe, suszony pomidor i puder z buraków.",
-    "highlightsExport4": "Globalna logistyka",
-    "highlightsExport4Desc": "Niestandardowe uszczelnienie barierą próżniową, certyfikaty SGS i niestandardowe opiłki portów.",
-    "highlightsTherapy1": "Terapia kwiatowa Bacha",
-    "highlightsTherapy1Desc": "Niestandardowe płynne środki wybrane do aktywnego stresu poznawczego i uwalniania neuronów.",
-    "highlightsTherapy2": "Rekkhanoho/Reiki",
-    "highlightsTherapy2Desc": "Nieinwazyjne równoważenie czakr biopola i przywracanie chromatycznego pola energetycznego.",
-    "highlightsTherapy3": "Wellness emocjonalny",
-    "highlightsTherapy3Desc": "Protokoły odzyskiwania układu nerwowego zaprojektowane w celu usunięcia zmęczenia związanego ze stylem życia.",
-    "highlightsTherapy4": "Uzdrawianie energetyczne",
-    "highlightsTherapy4Desc": "Dostrajanie dźwięku polifonicznego śpiewu kwarcowego 432 Hz w komorach wolnych od pola elektromagnetycznego.",
-    "statsTitle": "Nasz ślad operacyjny",
-    "statsSubtitle": "Pomiar naszego globalnego wpływu i sukcesu klinicznego",
-    "statCountries": "Obsługiwane kraje",
-    "statProducts": "Kategorie produktów",
-    "statSessions": "Sesje terapeutyczne",
-    "statSatisfaction": "Zadowolenie klienta",
-    "testimonialsTitle": "Głosy rezonansu",
-    "testimonialsSubtitle": "Informacje zwrotne od naszych partnerów handlowych i osób odwiedzających sanktuarium",
-    "ctaTitle": "Rozpocznij swoją podróż",
-    "ctaSubtitle": "Połącz się z naszymi wyspecjalizowanymi biurami oddziałów",
-    "ctaExportBoxTitle": "Szukasz rozwiązań eksportowych?",
-    "ctaExportBoxDesc": "Połącz się z naszym biurem Commodity Arbitrage, aby uzyskać informacje na temat umów dotyczących kontenerów masowych, opakowań niestandardowych lub zgodności z przepisami logistycznymi.",
-    "ctaExportBoxBtn": "Porozmawiaj z Biurem Eksportu",
-    "ctaTherapyBoxTitle": "Szukasz holistycznego uzdrowienia?",
-    "ctaTherapyBoxDesc": "Umów się na prywatną konsultację lub zarezerwuj pobyt w willi w naszym górskim sanktuarium Wayanad, aby dostroić się do biopola.",
-    "ctaTherapyBoxBtn": "Zarezerwuj spożycie sanktuarium"
+    "exportCardSubtitle": "Globalny Handel Towarowy",
+    "exportCardBadge": "GLOBALNY ŁAŃCUCH DOSTAW",
+    "exportCardDesc": "Dharaaveda Global Exim to zaufany partner w globalnym zaopatrzeniu w indyjskie produkty rolne, spożywcze, prozdrowotne oraz autentyczne wyroby Panchgavya najwyższej jakości. Współpracujemy z certyfikowanymi rolnikami, producentami i spółdzielniami rolniczymi, dostarczając całe przyprawy, mieszanki przyprawowe, dehydratyzowane warzywa, egzotyczne świeże warzywa, zioła, proszki owocowo-warzywne, proso, ryż, przetworzone produkty spożywcze, pożywne przekąski, produkty o wartości dodanej oraz czyste produkty Panchgavya na rynki międzynarodowe. Każda partia jest pozyskiwana w sposób odpowiedzialny, poddawana rygorystycznej kontroli jakości w akredytowanych laboratoriach NABL w razie potrzeby i spełnia międzynarodowe przepisy dotyczące bezpieczeństwa żywności oraz normy eksportowe, gwarantując niezawodność, pełną identyfikowalność i doskonałość w globalnym łańcuchu dostaw.",
+
+    "exportCardHighlight1": "Zarejestrowany Eksporter APEDA",
+    "exportCardHighlight2": "Licencjonowany Eksporter FSSAI",
+    "exportCardHighlight3": "Pełna Zgodność z IEC & GST",
+    "exportCardHighlight4": "Produkty Badane w Laboratoriach NABL",
+    "exportCardHighlight5": "Kompleksowa Obsługa Dokumentacji Eksportowej",
+    "exportCardHighlight6": "Opakowania na Zamówienie (OEM & Private Label)",
+    "exportCardHighlight7": "Logistyka Morska, Lotnicza i Multimodalna",
+    "exportCardHighlight8": "Gwarancja Jakości według Światowych Standardów",
+    "exportCardHighlight9": "Zrównoważone i Etyczne Zaopatrzenie",
+    "exportCardHighlight10": "Opakowania Zbiorcze Przemysłowe i Detaliczne",
+
+    "exportHighlight1": "Certyfikacja APEDA i SGS",
+    "exportHighlight2": "Bezpośrednie Zaopatrzenie od Tradycyjnych Rolników",
+    "exportHighlight3": "Międzynarodowe Szlaki Frachtu Morskiego i Lotniczego",
+    "exportHighlight4": "Dedykowane Przemysłowe Opakowania Zbiorcze",
+
+    "exportCardBtn": "Zobacz Usługi Eksportowe",
+    "therapyCardTitle": "Dział Terapii",
+
+    "therapyCardSubtitle": "Holistyczna Odnowa i Wellness",
+
+    "therapyCardBadge": "HARMONIZACJA BIOPOLA",
+
+    "therapyCardDesc":
+      "Odkryj na nowo wewnętrzną równowagę, spokój emocjonalny i głębokie poczucie harmonii dzięki spersonalizowanym, indywidualnie dopasowanym podejściom holistycznym.",
+
+    "therapyCardDesc2":
+      "Nasze sesje wellness harmonijnie łączą starożytną mądrość ze współczesnymi praktykami zdrowotnymi, tworząc spokojną i bezpieczną przestrzeń do relaksu, samopoznania, klarowności emocjonalnej, uważnej refleksji i głębokiej regeneracji.",
+
+    "therapySectionTitle": "Nasze Terapie",
+
+    "therapyHighlight1": "Terapia Kwiatowa Bacha",
+
+    "therapyHighlight1Desc":
+      "Spersonalizowane konsultacje esencji kwiatowych opracowane z myślą o wspieraniu równowagi emocjonalnej, samoświadomości i wewnętrznego spokoju, dopasowane do unikalnych potrzeb każdego człowieka.",
+
+    "therapyHighlight2": "Sesje Dobrostanu Emocjonalnego",
+
+    "therapyHighlight2Desc":
+      "Indywidualne, wspierające sesje oferujące bezpieczną przestrzeń do refleksji nad emocjami, głębszego zrozumienia siebie, wewnętrznego ukojenia i harmonii umysłu.",
+
+    "therapyHighlight3": "Terapia Wellness Rekkhanho",
+
+    "therapyHighlight3Desc":
+      "Tradycyjna praktyka dobrostanu skupiająca się na głębokim relaksie, pełnej świadomości ciała oraz pielęgnowaniu równowagi i sił witalnych.",
+
+    "therapyCardBtn": "Poznaj Usługi Wellness",
+    "whyTitle": "Dlaczego Dharaaveda",
+    "whySubtitle": "Bezkompromisowe standardy w globalnej logistyce i holistycznej odnowie zdrowia",
+    "whyTrustTitle": "Absolutne Zaufanie",
+    "whyTrustDesc": "Pełna przejrzystość, rygorystyczne normy fitosanitarne i certyfikowane protokoły poufności.",
+    "whyQualityTitle": "Czysta Wedyjska Jakość",
+    "whyQualityDesc": "Bezpośrednia identyfikowalność od pola do portu oraz precyzyjnie dostrojone formuły bioharmonizujące.",
+    "whyExpertiseTitle": "Sprawdzone Doświadczenie",
+    "whyExpertiseDesc": "Wielopokoleniowa tradycja rolnicza połączona z wiedzą międzynarodowo certyfikowanych terapeutów energetycznych.",
+    "whyReachTitle": "Globalny Zasięg",
+    "whyReachDesc": "Niezawodne szlaki transportowe obsługujące wiodących importerów w ponad 34 krajach.",
+    "whyHolisticTitle": "Holistyczny Dobrostan",
+    "whyHolisticDesc": "Głęboka regeneracja na poziomie komórkowym w dziewiczych, górskich sanktuariach przyrody.",
+    "highlightsTitle": "Główne Atuty",
+    "highlightsSubtitle": "Kluczowe obszary naszej działalności operacyjnej",
+    "exportHighlightTitle": "Filar Działu Eksportu",
+    "therapyHighlightTitle": "Filar Działu Terapii",
+    "highlightsExport1": "Świeże Plony Ziemi",
+    "highlightsExport1Desc": "Ręcznie selekcjonowane banany Cavendish, mango Alphonso i czysty organiczny ekstrakt z trzciny cukrowej.",
+    "highlightsExport2": "Elitarne Przyprawy",
+    "highlightsExport2Desc": "Kurkuma Salem, aromatyczny cały kardamon, ostra papryczka Guntur i czarny pieprz Malabar.",
+    "highlightsExport3": "Wysokiej Jakości Susze",
+    "highlightsExport3Desc": "Niskotemperaturowe płatki cebuli, suszony rozpyłowo proszek pomidorowy i proszek z buraka ćwikłowego.",
+    "highlightsExport4": "Zintegrowana Globalna Logistyka",
+    "highlightsExport4Desc": "Niestandardowe próżniowe bariery ochronne, inspekcje SGS i sprawna odprawa celna w portach docelowych.",
+    "highlightsTherapy1": "Terapia Kwiatowa Bacha",
+    "highlightsTherapy1Desc": "Spersonalizowane ciekłe remedia łagodzące stres poznawczy i wyciszające przeciążony układ nerwowy.",
+    "highlightsTherapy2": "Rekkhanoho",
+    "highlightsTherapy2Desc": "Bezinwazyjne dostrajanie czakr biopola i wibracyjna harmonizacja pełnego spektrum pola energetycznego.",
+    "highlightsTherapy3": "Dobrostan Emocjonalny",
+    "highlightsTherapy3Desc": "Protokoły regeneracji układu nerwowego stworzone z myślą o przezwyciężaniu chronicznego zmęczenia i wypalenia.",
+    "highlightsTherapy4": "Uzdrawianie Energią",
+    "highlightsTherapy4Desc": "Dostrajanie polifonicznymi misami z kryształu kwarcu 432 Hz w komorze ekranowanej elektromagnetycznie.",
+    "statsTitle": "Nasza Obecność Operacyjna",
+    "statsSubtitle": "Wskaźniki naszego globalnego zasięgu i sukcesów klinicznych",
+    "statCountries": "Obsługiwanych Krajów",
+    "statProducts": "Kategorii Produktów",
+    "statSessions": "Przeprowadzonych Sesji Terapii",
+    "statSatisfaction": "Wskaźnik Zadowolenia",
+    "testimonialsTitle": "Głosy Rezonansu",
+    "testimonialsSubtitle": "Opinie naszych globalnych partnerów handlowych i gości sanktuarium wellness",
+    "ctaTitle": "Rozpocznij Swoją Podróż",
+    "ctaSubtitle": "Skontaktuj się z naszymi wyspecjalizowanymi działami",
+    "ctaExportBoxTitle": "Szukasz Rozwiązań Eksportowych?",
+    "ctaExportBoxDesc": "Skontaktuj się z naszym biurem Arbitrażu Towarowego w sprawie kontraktów pełnokontenerowych, pakowania OEM lub logistyki.",
+    "ctaExportBoxBtn": "Porozmawiaj z Działem Eksportu",
+    "ctaTherapyBoxTitle": "Szukasz Holistycznego Ukojenia?",
+    "ctaTherapyBoxDesc": "Zarezerwuj poufną konsultację lub pobyt w naszym sanktuarium w Wayanad w celu harmonizacji biopola.",
+    "ctaTherapyBoxBtn": "Zarezerwuj Sesję w Sanktuarium"
   },
   "export": {
-    "division": "Wydział Handlu Międzynarodowego",
+    "division": "Dział Handlu Międzynarodowego",
     "heroTitle": "DOSKONAŁOŚĆ GLOBALNEGO ŁAŃCUCHA DOSTAW",
-    "heroDesc": "Dharaaveda Global Exim specjalizuje się w eksporcie najwyższej jakości produktów rolnych, składników żywności i naturalnych produktów wellness do klientów na całym świecie. Nasza zintegrowana sieć zaopatrzenia, zapewnienia jakości i logistyki zapewnia niezawodne dostawy, pełną identyfikowalność oraz zgodność z międzynarodowymi przepisami dotyczącymi handlu i bezpieczeństwa żywności.",
-    "apedaAuth": "Etyczne pozyskiwanie",
-    "sgsPurity": "Logistyka ogólnoświatowa",
-    "cargoTransit": "GLOBALNY TRANZYT ŁADUNKÓW",
-    "cargoDesc": "Trasa ładunków morskich i lotniczych",
-    "secure": "BEZPIECZNY",
-    "catalogue": "KATALOG DYNAMICZNY",
-    "selectGoods": "Wybierz Towary rolne",
-    "searchPlaceholder": "Wyszukaj kategorie lub produkty...",
-    "noMatch": "Żadne kategorie ani produkty nie odpowiadają Twojemu parametrowi.",
-    "adjustSearch": "Spróbuj dostosować zapytanie.",
-    "freightNetworks": "Globalne sieci towarowe",
-    "operationsTitle": "Działalność handlowa oparta na uczciwości",
-    "sgsTitle": "Pełna weryfikacja SGS",
-    "sgsDesc": "Każda partia śladowa poddawana jest chromatografii gazowej i testom czystości analitycznej. Zgodność fitosanitarna gwarantuje bezproblemowe wyznaczanie tras portowych.",
-    "isoTitle": "Norma wzajemna ISO",
-    "isoDesc": "Działamy zgodnie z rygorystycznymi międzynarodowymi wytycznymi dotyczącymi higieny. Próżniowo-szczelne opakowanie blokuje kosmiczne światło UV, zachowując świeżość w nienaruszonym stanie podczas transportu.",
-    "originTitle": "Bezpośrednie pochodzenie Wayanad",
-    "originDesc": "Nasze posiadłości z przyprawami eliminują niepotrzebnych pośredników handlowych, zapewniając bezpośrednio lokalnym wedyjskim drobnym rolnikom maksymalną godziwą rekompensatę.",
-    "fastTrack": "SZYBKA WYCENA ŚCIEŻKI",
-    "speakArbitrage": "Porozmawiaj z naszym biurem arbitrażu towarowego",
-    "arbitrageDesc": "Potrzebujesz specjalistycznej, niestandardowej zawartości wilgoci, dużych ton lub umów na transport kontenerów morskich? Połącz się bezpośrednio, aby uzyskać priorytetową obsługę transakcji.",
-    "cargoTimelines": "Typowe harmonogramy ładunków",
-    "sgsClearance": "Dopuszczenie analizy SGS:",
-    "sgsDays": "4-5 dni roboczych",
-    "packagingPrep": "Niestandardowe przygotowanie opakowania:",
-    "packagingDays": "5-7 dni roboczych",
-    "portOfLoad": "Port FOB obciążenia:",
+    "heroDesc": "Dharaaveda Global Exim specjalizuje się w eksporcie najwyższej jakości produktów rolnych, przetworzonej żywności i naturalnych produktów prozdrowotnych do odbiorców na całym świecie. Nasza zintegrowana sieć zaopatrzenia, kontrola jakości i logistyka gwarantują niezawodne dostawy, pełną identyfikowalność oraz zgodność z międzynarodowymi przepisami handlowymi i normami bezpieczeństwa żywności.",
+    "apedaAuth": "Etyczne Zaopatrzenie",
+    "sgsPurity": "Globalna Logistyka",
+    "cargoTransit": "GLOBALNY TRANZYT TOWAROWY",
+    "cargoDesc": "Szlaki Frachtu Morskiego i Lotniczego",
+    "secure": "BEZPIECZEŃSTWO",
+    "catalogue": "DYNAMICZNY KATALOG",
+    "selectGoods": "Wybierz Towary Rolne",
+    "searchPlaceholder": "Szukaj kategorii lub produktu...",
+    "noMatch": "Brak kategorii lub produktów odpowiadających podanym parametrom.",
+    "adjustSearch": "Spróbuj zmienić słowa kluczowe wyszukiwania.",
+    "freightNetworks": "Globalne Sieci Spedycyjne",
+    "operationsTitle": "Operacje Handlowe Oparte na Uczciwości",
+    "sgsTitle": "Pełna Weryfikacja SGS",
+    "sgsDesc": "Każda partia towaru przechodzi chromatografię gazową i testy czystości analitycznej. Zgodność fitosanitarna gwarantuje bezproblemową odprawę w portach docelowych.",
+    "isoTitle": "Międzynarodowe Standardy ISO",
+    "isoDesc": "Działamy zgodnie z rygorystycznymi międzynarodowymi wytycznymi sanitarnymi. Opakowania próżniowe chronią przed promieniowaniem UV, zachowując pełną świeżość podczas tranzytu.",
+    "originTitle": "Bezpośrednie Pochodzenie z Wayanad",
+    "originDesc": "Nasze plantacje przypraw omijają pośredników, zapewniając uczciwe i godne wynagrodzenie bezpośrednio lokalnym rolnikom.",
+    "fastTrack": "SZYBKA ŚCIEŻKA WYCENY",
+    "speakArbitrage": "Porozmawiaj z Naszym Biurem Arbitrażu Towarowego",
+    "arbitrageDesc": "Potrzebujesz niestandardowej wilgotności, dużego tonażu lub kontraktów na dostawy pełnokontenerowe? Skontaktuj się z nami bezpośrednio, aby uzyskać priorytetową obsługę handlową.",
+    "cargoTimelines": "Szacowany Harmonogram Frachtu",
+    "sgsClearance": "Czas analizy laboratoryjnej SGS:",
+    "sgsDays": "4-5 Dni Roboczych",
+    "packagingPrep": "Przygotowanie opakowań niestandardowych:",
+    "packagingDays": "5-7 Dni Roboczych",
+    "portOfLoad": "Port załadunku FOB:",
     "portName": "Nhava Sheva, Bombaj",
-    "secureTransit": "BEZPIECZNY TRANSPORT",
-    "readyStatus": "100% GOTOWE",
-    "qualityHighlights": "Najważniejsze informacje dotyczące jakości eksportu",
-    "keyBenefits": "Kluczowe korzyści",
-    "shippingPacking": "Globalna wysyłka i pakowanie",
-    "packageLabel": "Pakiet:",
-    "capabilityLabel": "Zdolność:",
+    "secureTransit": "BEZPIECZNY TRANZYT",
+    "readyStatus": "100% GOTOWOŚCI",
+    "qualityHighlights": "Wyróżniki Jakości Eksportowej",
+    "keyBenefits": "Kluczowe Korzyści",
+    "shippingPacking": "Globalna Wysyłka i Pakowanie",
+    "packageLabel": "Opakowanie:",
+    "capabilityLabel": "Zdolność Dostawcza:",
     "showcaseCategories": {
       "spices": {
-        "badge": "Dział Przypraw i Przypraw",
-        "title": "Elitarne przyprawy i autentyczne przyprawy",
-        "description": "Aromaty klasy wedyjskiej, ostre chilli i złożone proszki kulinarne zmielone zgodnie z absolutnymi standardami bezpieczeństwa mikrobiologicznego. Bezpośrednie pozyskiwanie z gospodarstw rolnych gwarantuje solidną zawartość oleju i intensywne profile smakowe.",
+        "badge": "Dział Przypraw i Dodatków Kulinarnych",
+        "title": "Elitarne Przyprawy i Autentyczne Mieszanki",
+        "description": "Surowce aromatyczne spełniające normy wedyjskie, pikantne papryczki chili i złożone proszki kulinarne mielone z zachowaniem bezwzględnego bezpieczeństwa mikrobiologicznego. Pozyskiwanie bezpośrednio od rolników gwarantuje wysoką zawartość olejków eterycznych i bogaty profil smakowy.",
         "highlights": [
-          "Kurkumina Złota selekcja kurkumy (>5%)",
-          "Czarny pieprz Tellicherry sprawdzony piperyną",
-          "Sudan Dye negatywne chilli Guntur",
-          "Higieniczne mielenie kriogeniczne w niskiej temperaturze"
+          "Wyselekcjonowana kurkuma Curcumin Gold (>5%)",
+          "Czarny pieprz Tellicherry badany na zawartość piperyny",
+          "Chili Guntur wolne od barwników Sudan",
+          "Higieniczne mielenie kriogeniczne w niskich temperaturach"
         ],
         "benefits": [
           "Wysoka retencja lotnych olejków eterycznych",
-          "Nieskazitelny aromat i stabilność smaku",
-          "Przetwarzanie w 100% organiczne, bez dodatków",
-          "Globalna zgodność z aflatoksynami"
+          "Stabilność aromatu i nieskazitelny smak",
+          "100% czystości przetwórczej bez dodatków chemicznych",
+          "Pełna zgodność z międzynarodowymi normami wolności od aflatoksyn"
         ],
-        "packaging": "Wielowarstwowe worki Kraft 25 kg z wkładką polietylenową, opcje pakowania próżniowego.",
-        "capability": "Skonsolidowane mieszane przesyłki kontenerowe LCL lub do 20 ton metrycznych na FCL.",
-        "shippingInfo": "FOB Nhava Sheva (Bombaj) lub Mundra Port. Trasa priorytetowa ładunku lotniczego.",
+        "packaging": "Wielowarstwowe worki Kraft 25 kg z wkładką polietylenową, dostępne również opcje próżniowe.",
+        "capability": "Dostawy drobnicowe LCL lub do 20 ton metrycznych na pełny kontener FCL.",
+        "shippingInfo": "FOB Nhava Sheva (Bombaj) lub Port Mundra. Priorytetowe korytarze frachtu lotniczego.",
         "features": [
           {
-            "title": "Kurkumina Złoto",
-            "desc": "Złota kurkuma w proszku zawierająca aktywną zawartość kurkuminy przekraczającą 5% do zastosowań spożywczych i klinicznych."
+            "title": "Curcumin Gold",
+            "desc": "Złocisty proszek z kurkumy o zawartości aktywnej kurkuminy powyżej 5%, idealny do zastosowań kulinarnych i nutraceutycznych."
           },
           {
-            "title": "Pieprz Malabarski",
-            "desc": "Wyjątkowo odważne jagody czarnego pieprzu cenione za głębokie ciepło piperyny i złożone nuty leśne."
+            "title": "Pieprz Malabar",
+            "desc": "Bardzo duże ziarna czarnego pieprzu, cenione za intensywną ostrość piperyny i naturalny drzewny aromat."
           },
           {
-            "title": "Chilli mielone krio",
-            "desc": "Chilli Guntur Sannam w proszku mielone pod kontrolą kriogeniczną w celu zablokowania utraty oleju spowodowanej ciepłem."
+            "title": "Kriogenicznie Mielone Chili",
+            "desc": "Chili Guntur Sannam mielone kriogenicznie, co zapobiega utracie olejków eterycznych pod wpływem ciepła."
           },
           {
-            "title": "Cytrusowa kolendra",
-            "desc": "Najwyższej jakości nasiona Malwy zmielone na drobne oczka, zawierające ciepłe, cytrusowe, lotne frakcje."
+            "title": "Cytrusowa Kolendra",
+            "desc": "Najwyższej jakości nasiona kolendry Malwa drobno zmielone, zachowujące ciepłe, cytrusowe nuty zapachowe."
           }
         ]
       },
       "veg_powders": {
-        "badge": "Biurko z proszkami roślinnymi",
-        "title": "Czyste suszone proszki roślinne",
-        "description": "Dobro natury fachowo zachowane\n\nDharaaveda Global Exim oferuje najwyższej jakości odwodnione proszki warzywne produkowane ze starannie wyselekcjonowanych, świeżych warzyw z gospodarstw rolnych przy użyciu zaawansowanej technologii suszenia. Nasze produkty zachowują swój naturalny kolor, aromat, smak i wartości odżywcze, dzięki czemu idealnie nadają się do szerokiego zakresu zastosowań w przetwórstwie spożywczym i przemyśle.\n\nPrzetwarzane w rygorystycznych warunkach higienicznych i spełniające międzynarodowe standardy jakości, nasze proszki warzywne cieszą się zaufaniem producentów żywności, firm nutraceutycznych, producentów przypraw i eksporterów na całym świecie. Zależy nam na zapewnianiu stałej jakości, niezawodnych dostaw i niestandardowych rozwiązań w zakresie opakowań, aby sprostać różnorodnym wymaganiom klientów na całym świecie.",
+        "badge": "Dział Proszków Warzywnych",
+        "title": "Czyste Odwodnione Proszki Warzywne",
+        "description": "Doskonałość Natury Precyzyjnie Zachowana\n\nDharaaveda Global Exim dostarcza szeroką gamę najwyższej jakości suszonych proszków warzywnych, wytwarzanych ze starannie wyselekcjonowanych świeżych warzyw przy użyciu zaawansowanej technologii dehydratacji. Nasze produkty zachowują naturalny kolor, aromat, smak i wartości odżywcze, co czyni je idealnymi do przetwórstwa spożywczego i zastosowań przemysłowych.\n\nPrzetwarzane w rygorystycznych warunkach higienicznych i zgodnie z międzynarodowymi normami jakości, nasze proszki cieszą się zaufaniem producentów żywności, firm nutraceutycznych, producentów przypraw i importerów na całym świecie. Zapewniamy stałą jakość, pewność dostaw i spersonalizowane rozwiązania opakowaniowe.",
         "highlights": [
-          "100% naturalności i najwyższej jakości",
-          "Przetworzone higienicznie",
-          "Bez sztucznych barwników i konserwantów",
-          "Stała jakość na rynkach eksportowych",
-          "Opcje opakowań zbiorczych i detalicznych",
-          "Indywidualne specyfikacje dostępne na żądanie"
+          "100% Naturalne & Jakość Premium",
+          "Higienicznie Przetwarzane",
+          "Bez Sztucznych Barwników i Konserwantów",
+          "Stabilna Jakość na Rynki Eksportowe",
+          "Opcje Opakowań Hurtowych i Detalicznych",
+          "Dostępne Niestandardowe Specyfikacje na Zamówienie"
         ],
         "benefits": [
-          "Natychmiastowe proporcje rekonstytucji wody",
-          "Intensywne stężenie organicznych aromatów",
-          "Zachowuje naturalne witaminy i błonnik",
-          "Nieskazitelna wizualna retencja pigmentu"
+          "Błyskawiczna rekonstytucja w kontakcie z wodą",
+          "Intensywny koncentrat naturalnego smaku",
+          "Zachowanie witamin i naturalnego błonnika",
+          "Perfekcyjna trwałość naturalnego koloru"
         ],
-        "packaging": "Bębny światłowodowe z podwójnymi workami wewnętrznymi z polietylenu (20 kg / 25 kg).",
-        "capability": "12-15 ton metrycznych na FCL. Niestandardowe receptury mieszanek przypraw/warzyw.",
-        "shippingInfo": "Tranzyt oceaniczny za pośrednictwem kontenerów chłodniczych o kontrolowanej temperaturze do portów światowych.",
+        "packaging": "Bębny fibrowe z podwójnym workiem polietylenowym (20 kg / 25 kg).",
+        "capability": "12-15 ton metrycznych na FCL. Dedykowane receptury mieszanek warzywnych.",
+        "shippingInfo": "Transport morski w kontenerach chłodniczych z kontrolowaną temperaturą do portów na całym świecie.",
         "features": [
           {
-            "title": "Pomidor suszony rozpyłowo",
-            "desc": "Rozpuszczalny sproszkowany miąższ czerwonych pomidorów, bogaty w likopen, nadający natychmiastowo pikantną głębię umami."
+            "title": "Rozpyłowo Suszony Pomidor",
+            "desc": "Rozpuszczalny proszek pomidorowy bogaty w likopen, zapewniający natychmiastowy, głęboki smak umami."
           },
           {
-            "title": "Burak Betalainowy",
-            "desc": "Drobno zmielony proszek z buraków zapewniający intensywne, naturalne, szkarłatne kolory i bogactwo azotanów."
+            "title": "Burak z Betalainą",
+            "desc": "Drobno zmielony proszek z buraka o intensywnej rubinowej barwie, bogaty w naturalne azotany."
           },
           {
-            "title": "Szpinak chlorofilowy",
-            "desc": "Jasnozielony rozpuszczalny szpinak w proszku zawierający żelazo i chlorofil w diecie."
+            "title": "Szpinak Chlorofilowy",
+            "desc": "Rozpuszczalny w wodzie proszek ze szpinaku o żywej zieleni, zachowujący naturalne żelazo i chlorofil."
           },
           {
-            "title": "Allicyna Czosnek",
-            "desc": "Ostry proszek czosnkowy zmielony z wybranych goździków, zapewniający szybkie rozprzestrzenianie się i smak."
+            "title": "Czosnek z Allicyną",
+            "desc": "Wyrazisty, aromatyczny proszek czosnkowy ze starannie dobranych ząbków, gwarantujący natychmiastowe rozpuszczanie i głęboki aromat."
           }
         ]
       },
       "fruit_powders": {
-        "badge": "Biurko z proszkami owocowymi",
-        "title": "Proszki i substancje rozpuszczalne z owoców sadowniczych",
-        "description": "Proszki owocowe premium dla światowego przemysłu spożywczego\n\nDharaaveda Global Exim oferuje najwyższej jakości suszone proszki owocowe produkowane ze starannie wyselekcjonowanych, wysokiej jakości owoców przy użyciu zaawansowanej technologii suszenia. Nasze proszki owocowe zachowują naturalny smak, aromat, kolor i wartości odżywcze świeżych owoców, co czyni je idealnym składnikiem do szerokiej gamy zastosowań w żywności, napojach, nutraceutykach i słodyczach.\n\nWytwarzane w rygorystycznych warunkach higienicznych i zgodnie z międzynarodowymi normami jakości, nasze produkty cieszą się zaufaniem przetwórców żywności, producentów napojów, firm produkujących suplementy zdrowotne i światowych importerów. Zależy nam na zapewnianiu stałej jakości, niezawodnych dostaw i niestandardowych rozwiązań w zakresie opakowań, aby sprostać zmieniającym się potrzebom rynków międzynarodowych.",
+        "badge": "Dział Proszków Owocowych",
+        "title": "Proszki Owocowe i Rozpuszczalne Koncentraty",
+        "description": "Najwyższej Jakości Proszki Owocowe dla Przemysłu Spożywczego\n\nDharaaveda Global Exim oferuje serię odwodnionych proszków owocowych klasy premium, wytwarzanych z doskonałych owoców przy użyciu nowoczesnych technologii suszenia. Zachowują one naturalny smak, aromat, barwę oraz bogactwo składników odżywczych świeżych owoców, stanowiąc niezastąpiony składnik deserów, napojów, nutraceutyków i wyrobów cukierniczych.\n\nProdukowane w sterylnych warunkach zgodnie z międzynarodowymi normami, nasze proszki owocowe są wybierane przez przetwórców żywności, producentów napojów, producentów suplementów diety i importerów na całym świecie.",
         "highlights": [
-          "100% naturalności i najwyższej jakości",
-          "Przetworzone higienicznie",
-          "Bez sztucznych barwników, aromatów i konserwantów",
-          "Bogaty naturalny smak i aromat",
-          "Produkty o jakości eksportowej",
-          "Opcje opakowań zbiorczych i detalicznych",
-          "Indywidualne specyfikacje dostępne na żądanie"
+          "100% Naturalne & Jakość Premium",
+          "Higienicznie Przetwarzane",
+          "Bez Sztucznych Barwników, Aromatów i Konserwantów",
+          "Bogaty Naturalny Smak i Aromat",
+          "Produkty Jakości Eksportowej",
+          "Opcje Opakowań Zbiorczych i Detalicznych",
+          "Specyfikacje na Indywidualne Zamówienie"
         ],
         "benefits": [
-          "Czysty owocowy aromat i słodka nuta",
-          "Wysoka zawartość witaminy C i bioaktywność",
-          "Idealna mieszanka do nabiału i wypieków",
-          "Składniki zgodne z czystą etykietą"
+          "Czysty aromat owocowy i orzeźwiająca kwasowość",
+          "Wysoka zawartość witaminy C i związków bioaktywnych",
+          "Doskonała rozpuszczalność w nabiale i wyrobach piekarniczych",
+          "Zgodność z koncepcją czystej etykiety (Clean Label)"
         ],
-        "packaging": "Woreczki zamykane próżniowo z folii aluminiowej w pudełkach zbiorczych z tektury falistej.",
-        "capability": "8-10 ton metrycznych na FCL. Wsparcie w zakresie opakowań pod marką własną.",
-        "shippingInfo": "Ekspresowy transport lotniczy ładunków lub morski transport kontenerowy z kontrolowaną temperaturą.",
+        "packaging": "Zgrzewane próżniowo worki z folii aluminiowej w solidnych kartonach zbiorczych.",
+        "capability": "8-10 ton metrycznych na FCL. Wsparcie w zakresie marek własnych (OEM).",
+        "shippingInfo": "Ekspresowy fracht lotniczy lub transport kontenerowy z monitorowaniem temperatury.",
         "features": [
           {
-            "title": "Cavendish Banan",
-            "desc": "Puder z zielonych i dojrzałych bananów, bogaty w skrobię oporną, idealny do mieszanek bezglutenowych."
+            "title": "Banan Cavendish",
+            "desc": "Proszek z zielonych i dojrzałych bananów bogaty w skrobię oporną, idealny do mieszanek bezglutenowych."
           },
           {
-            "title": "Kezar Mango",
-            "desc": "Złocista masa owocowa oddaje słodki aromat ręcznie zbieranych indyjskich mango."
+            "title": "Mango Kesar",
+            "desc": "Złocisty ekstrakt owocowy oddający pełnię aromatu ręcznie zbieranego indyjskiego mango."
           },
           {
-            "title": "Amla askorbinowa",
-            "desc": "Organicznie pozyskiwany proszek agrestowy zawierający wysoce skoncentrowaną naturalną witaminę C."
+            "title": "Amla z Witaminą C",
+            "desc": "Proszek z organicznych owoców amli o wyjątkowo wysokiej naturalnej zawartości witaminy C."
           },
           {
-            "title": "Granat przeciwutleniający",
-            "desc": "Suszony rozpyłowo sok z granatów w proszku zapewniający bogate polifenole i wizualne różowe odcienie."
+            "title": "Przeciwutleniający Granat",
+            "desc": "Rozpyłowo suszony proszek z soku z granatu, bogaty w polifenole o pięknej różowej barwie."
           }
         ]
       },
       "moringa": {
-        "badge": "Biurko z pożywieniem Moringa",
-        "title": "Ekologiczne produkty Moringa najwyższej jakości",
-        "description": "Organicznie uprawiane liście Moringa oleifera, proszki, herbaty i ekstrakty pochodzące z wolnych od pestycydów, wysokowydajnych indyjskich posiadłości. Przetwarzane zgodnie z protokołami suszenia w cieniu w celu ochrony niezbędnych aminokwasów.",
+        "badge": "Dział Superfood Moringa",
+        "title": "Organiczne Produkty z Moringi Premium",
+        "description": "Organicznie uprawiane liście moringi (Moringa oleifera), proszki, herbatki i ekstrakty pozyskiwane z wysokowydajnych, indyjskich plantacji wolnych od pestycydów. Przetwarzane zgodnie z procedurą suszenia w cieniu (shadow-drying), chroniącą wrażliwe aminokwasy egzogenne.",
         "highlights": [
-          "USDA i APEDA Organiczne uprawy certyfikowane",
-          "Ścisłe utwardzanie liści w cieniu",
-          "Standaryzowany na fitochemikalia i flawonoidy",
-          "99,9% czystego materiału liścia, zero piasku"
+          "Uprawy certyfikowane USDA Organic i APEDA",
+          "Ściśle kontrolowane suszenie liści w cieniu",
+          "Standaryzacja na zawartość fitochemikaliów i flawonoidów",
+          "99,9% czystości liści, bez piasku i domieszek"
         ],
         "benefits": [
-          "Kompletne białko roślinne zawierające 9 aminokwasów",
-          "Ekstremalna zawartość żelaza, wapnia i witamin",
-          "Bardzo stabilny okres trwałości w uszczelnieniu próżniowym",
-          "Idealny do suplementów i kosmetyków"
+          "Kompletne białko roślinne zawierające 9 niezbędnych aminokwasów",
+          "Wyjątkowa zawartość żelaza, wapnia i witamin",
+          "Wysoka stabilność przechowalnicza w hermetycznym opakowaniu",
+          "Doskonałe do suplementów diety i preparatów kosmetycznych"
         ],
-        "packaging": "Worki barierowe próżniowe z wkładem z żelu krzemionkowego, pakowane w wzmocnione pudełka.",
-        "capability": "5-8 ton metrycznych na partię. Konfigurowalne kawałki liści i opakowania hurtowe.",
-        "shippingInfo": "Zapieczętowane suche kontenery, priorytetowa spedycja lotnicza do światowych dystrybutorów wellness.",
+        "packaging": "Hermetyczne worki barierowe z wkładkami pochłaniającymi wilgoć w kartonach wzmocnionych.",
+        "capability": "5-8 ton metrycznych na partię. Frakcje cięcia liści na zamówienie i pakiety hurtowe.",
+        "shippingInfo": "Hermetyczne suche kontenery, priorytetowa wysyłka lotnicza do dystrybutorów wellness na świecie.",
         "features": [
           {
-            "title": "Proszek z liści Organics",
-            "desc": "Drobno zmielony proszek z liści moringi o głębokim szmaragdowym kolorze i trawiastym smaku."
+            "title": "Organiczny Proszek z Liści",
+            "desc": "Drobno zmielony proszek z liści moringi o głębokiej szmaragdowej barwie i świeżym ziołowym aromacie."
           },
           {
-            "title": "Oczyść wędzone liście",
-            "desc": "Całe, suszone w cieniu liście sortowane mechanicznie w celu usunięcia gałązek, łodyg i kurzu."
+            "title": "Czyste Suszone Liście",
+            "desc": "Suszone w cieniu całe liście sortowane maszynowo w celu usunięcia gałązek, łodyżek i kurzu."
           },
           {
-            "title": "Ziołowa herbata Moringa",
-            "desc": "Równomiernie przycięte liście zoptymalizowane pod kątem torebek z herbatą, oferują świeży napar ziołowy wellness."
+            "title": "Ziołowa Herbata z Moringi",
+            "desc": "Liście o jednolitej frakcji cięcia zoptymalizowane do torebek herbaty, dające odświeżający napar prozdrowotny."
           },
           {
-            "title": "Standaryzowany ekstrakt",
-            "desc": "Skoncentrowany ekstrakt z liści moringi standaryzowany na całkowitą zawartość bioflawonoidów do preparatów klinicznych."
+            "title": "Ekstrakt Standaryzowany",
+            "desc": "Skoncentrowany ekstrakt z liści moringi standaryzowany na sumę bioflawonoidów do formulacji laboratoryjnych."
           }
         ]
       },
       "seeds": {
-        "badge": "Biurko z nasionami oleistymi",
-        "title": "Wysokiej jakości sortowany olej i nasiona dietetyczne",
-        "description": "Ekskluzywne, organiczne nasiona oleiste i odżywcze o najwyższej jakości eksportowej, systematycznie czyszczone, sortowane i pakowane pod absolutną kontrolą fitosanitarną. Wysoka wydajność oleju i czysta czystość Sortex sprawiają, że idealnie nadają się do przetwórstwa spożywczego i przemysłowego.",
+        "badge": "Dział Nasion Oleistych i Spożywczych",
+        "title": "Selekcjonowane Nasiona Spożywcze i Oleiste",
+        "description": "Dharaaveda Global Exim dostarcza nasiona jakości eksportowej pochodzące bezpośrednio ze sprawdzonych gospodarstw rolnych w Indiach. Każda partia jest dokładnie czyszczona, sortowana i pakowana zgodnie z rygorystycznymi normami sanitarnymi, gwarantując najwyższą czystość, świeżość oraz pełną zgodność ze standardami APEDA i międzynarodowymi normami eksportowymi.",
         "highlights": [
-          "Sortowanie optyczne kolorów w 99,9% Sortex",
-          "Rygorystyczne audyty fumigacji i czyszczenia",
-          "Certyfikowany, wolny od pestycydów i pozostałości",
-          "Wysoka zawartość wielonienasyconych kwasów tłuszczowych"
+          "Jakość Eksportowa",
+          "Wysoka Czystość",
+          "Higienicznie Przetwarzane",
+          "Pełna Zgodność z APEDA",
+          "Dostępność Dostaw Masowych"
         ],
         "benefits": [
-          "Wysokie współczynniki ekstrakcji naturalnego oleju",
-          "Niezwykle czyste nasiona, bez zanieczyszczeń",
-          "Jednolite wymiary nasion i profile kolorystyczne",
-          "Pakowane tak, aby blokować wilgoć atmosferyczną"
+          "Wysoki stopień ekstrakcji naturalnych olejów",
+          "Nadzwyczajna czystość ziarna bez zanieczyszczeń mineralnych",
+          "Jednolita kalibracja wielkości nasion i profil kolorystyczny",
+          "Barierowe opakowania zabezpieczające przed wilgocią z powietrza"
         ],
-        "packaging": "Worki tkane polipropylenowe lub wielowarstwowe torby papierowe (25 kg / 50 kg).",
-        "capability": "18-22 ton metrycznych na kontener (FCL). Niestandardowe specyfikacje wilgotności.",
-        "shippingInfo": "Bezpośrednie liniowce oceaniczne, kierowanie ładunków masowych do komercyjnych piekarni i dystrybutorów.",
+        "packaging": "Worki polipropylenowe tkane lub worki papierowe wielowarstwowe (25 kg / 50 kg).",
+        "capability": "18-22 ton metrycznych na kontener FCL. Niestandardowe parametry wilgotności na życzenie.",
+        "shippingInfo": "Bezpośrednie statki drobnicowe i kontenerowe do piekarni przemysłowych i dystrybutorów.",
         "features": [
           {
-            "title": "Łuszczony sezam",
-            "desc": "Automatycznie czyszczone nasiona białego sezamu o wysokiej zawartości oleju i słodkim orzechowym smaku."
+            "title": "Siemię Lniane (Flax Seeds)",
+            "desc": "Siemię lniane (Linum usitatissimum) to wysokiej jakości nasiona oleiste cenione za kwasy Omega-3 (ALA), błonnik, białko i minerały."
           },
           {
-            "title": "Złoty len",
-            "desc": "Wysokiej jakości nasiona lnu bogate w błonnik pokarmowy i niezbędne kwasy tłuszczowe Omega-3."
+            "title": "Nasiona Sezamu (Sesame Seeds)",
+            "desc": "Nasiona sezamu (Sesamum indicum) słyną z wysokiej zawartości oleju, zdrowych tłuszczów, wapnia i żelaza."
           },
           {
-            "title": "Chia tworzące żel",
-            "desc": "Organiczne czarne nasiona chia o doskonałych wskaźnikach pęcznienia i jakości śluzu."
+            "title": "Nasiona Chia (Chia Seeds)",
+            "desc": "Nasiona chia (Salvia hispanica) to ceniony superfood obfitujący w kwasy tłuszczowe Omega-3, błonnik i białko roślinne."
           },
           {
-            "title": "Zielona Dynia",
-            "desc": "Czyste pestki dyni, posortowane w celu uzyskania jednolitego, wyrazistego zielonego koloru i chrupkości."
+            "title": "Pestki Dyni (Pumpkin Seeds)",
+            "desc": "Pestki dyni (Pepitas) to pożywne nasiona bogate w białko, zdrowe tłuszcze, magnez, cynk, żelazo i antyoksydanty."
           }
         ]
       },
       "dehydrated_veg": {
-        "badge": "Dehydrated Vegetables Desk",
-        "title": "Premium Dehydrated Vegetables Catalogue",
-        "description": "Premium quality dehydrated vegetables sourced from trusted Indian suppliers, carefully processed to preserve natural flavour, colour and aroma. Suitable for food manufacturers, HoReCa, wholesalers and international distributors.",
+        "badge": "Dział Odwodnionych Warzyw",
+        "title": "Katalog Odwodnionych Warzyw Premium",
+        "description": "Suszone warzywa najwyższej jakości pozyskiwane od sprawdzonych indyjskich dostawców, starannie przetwarzane w celu zachowania naturalnego smaku, koloru i aromatu. Dedykowane dla przemysłu przetwórstwa spożywczego, sektora HoReCa, hurtowników i międzynarodowych importerów.",
         "highlights": [
-          "100% premium Indian origin sourcing",
-          "Preserves natural flavour, colour & aroma",
-          "Flakes, granules, powder, sliced & diced forms",
-          "Food-grade, export quality with buyer specs"
+          "100% Autentyczne indyjskie surowce najwyższej klasy",
+          "Zachowanie naturalnego smaku, barwy i aromatu",
+          "Płatki, grys, proszek, plasterki i kostka",
+          "Jakość spożywcza eksportowa dopasowana do specyfikacji kupującego"
         ],
         "benefits": [
-          "Long shelf life and convenient storage",
-          "Ideal for food processing & HoReCa",
-          "Moisture protection with inner liner packaging",
-          "Customized private label & bulk packaging"
+          "Długi okres przydatności i wygoda magazynowania",
+          "Idealne do przetwórstwa spożywczego i HoReCa",
+          "Ochrona przed wilgocią dzięki wkładkom barierowym",
+          "Opakowania Private Label oraz dostawy luzem w workach przemysłowych"
         ],
-        "packaging": "5 kg, 10 kg, 20 kg, 25 kg & 50 kg food-grade poly/paper bags, HDPE & corrugated boxes.",
-        "capability": "10-12 Metric Tons per FCL. Customized cuts, forms & private label packaging.",
-        "shippingInfo": "Standard dry containers or reefer routing to industrial seasoning kitchens.",
+        "packaging": "Worki foliowe/papierowe spożywcze 5 kg, 10 kg, 20 kg, 25 kg i 50 kg, skrzynki HDPE i kartony faliste.",
+        "capability": "10-12 ton metrycznych na FCL. Cięcia niestandardowe i pakowanie marki własnej.",
+        "shippingInfo": "Standardowe kontenery suche lub reefery do przemysłowych wytwórni żywności.",
         "features": [
           {
-            "title": "Dehydrated Onion & Garlic",
-            "desc": "Available in flakes, chopped, minced, granules & powder for food processing, soups & seasoning blends."
+            "title": "Suszona Cebula i Czosnek",
+            "desc": "Dostępne w płatkach, siekane, grys i proszek do przetwórstwa, zup i mieszanek przyprawowych."
           },
           {
-            "title": "Dehydrated Ginger & Tomato",
-            "desc": "Clean sliced & powdered for spice mixes, beverages, gravies, bakery & ready-to-eat meals."
+            "title": "Suszony Imbir i Pomidor",
+            "desc": "Czyste plastry i proszki do herbat, mieszanek korzennych, sosów, pieczywa i dań gotowych."
           },
           {
-            "title": "Dehydrated Carrot & Beetroot",
-            "desc": "Naturally rich in color & nutrition for soups, smoothies, baby food, natural coloring & health drinks."
+            "title": "Suszona Marchew i Burak",
+            "desc": "Bogate w naturalne barwniki i składniki odżywcze do dań dla niemowląt, zup, smoothie i soków."
           },
           {
-            "title": "Dehydrated Spinach & Cabbage",
-            "desc": "Shelf-stable green veggies & cabbage cuts for instant noodles, pasta, chutneys & food service."
+            "title": "Suszony Szpinak i Kapusta",
+            "desc": "Trwałe warzywa liściaste i krajanka kapuściana do dań instant, makaronów, farszów i cateringu."
           }
         ]
       },
       "dehydrated_fruits": {
-        "badge": "Biurko z suszonymi owocami",
-        "title": "Suszone owoce osłonięte przed słońcem",
-        "description": "Wysokiej jakości plastry i suszone owoce o długich krojach, przygotowane z ręcznie zbieranych sadów organicznych. Zachowuje naturalne cukry fruktozowe, ciągnącą się konsystencję i niezbędne witaminy bez chemicznych konserwantów.",
+        "badge": "Dział Owoców Suszonych",
+        "title": "Naturalnie Suszone Owoce Bez Dodatków",
+        "description": "Najwyższej klasy plastry i paski suszonych owoców przygotowane ze starannie wyselekcjonowanych, ręcznie zbieranych upraw. Zachowują naturalną fruktozę, doskonałą mięsistą strukturę i cenne witaminy bez użycia chemicznych konserwantów.",
         "highlights": [
-          "Zero dodatku cukru trzcinowego i substancji słodzących",
-          "Nie zawiera siarczynów i nie zawiera barwników chemicznych",
-          "Elastyczne kształty krojenia i niestandardowa wilgotność",
-          "Sady z certyfikatem wolne od pestycydów"
+          "Bez dodatku cukru i sztucznych słodzików",
+          "Bez siarczynów i syntetycznych barwników",
+          "Różnorodne formy cięcia i regulowana wilgotność",
+          "Pochodzenie z certyfikowanych upraw wolnych od pestycydów"
         ],
         "benefits": [
-          "Naturalna słodycz i gumowaty posmak w ustach",
-          "Doskonała stabilność podczas przechowywania w suchym miejscu",
-          "Idealne do przekąsek i wypieków",
-          "Niska zawartość pozostałości i przetwarzanie z czystą etykietą"
+          "Głęboka naturalna słodycz i doskonała konsystencja",
+          "Wyjątkowa stabilność przechowywania w suchych warunkach",
+          "Doskonałe jako zdrowa przekąska i komponent wyrobów cukierniczych",
+          "Niski poziom pozostałości i czysty profil produkcyjny (Clean Label)"
         ],
-        "packaging": "Woreczki laminowane BOPP z wewnętrznymi pochłaniaczami tlenu i opakowaniami kartonowymi.",
-        "capability": "6-8 ton metrycznych na FCL. Dostępne rozmiary cięć dostosowanych do indywidualnych potrzeb.",
-        "shippingInfo": "Suche kontenery o niskiej wilgotności i transport lotniczy o stabilnej temperaturze.",
+        "packaging": "Barierowe worki laminowane BOPP z pochłaniaczami tlenu w kartonach zbiorczych.",
+        "capability": "6-8 ton metrycznych na FCL. Frakcje wielkości cięcia dopasowane do wymagań.",
+        "shippingInfo": "Klimatyzowane kontenery suche o niskiej wilgotności oraz transport lotniczy.",
         "features": [
           {
-            "title": "Plasterki Moreli",
-            "desc": "Miękkie, naturalnie słodkie plastry moreli zakonserwowane o skoncentrowanym owocowym smaku i żywym kolorze."
+            "title": "Plastry Moreli",
+            "desc": "Miękkie, naturalnie słodkie suszone morele o intensywnym owocowym aromacie i pięknej barwie."
           },
           {
             "title": "Kawałki Fig",
-            "desc": "Żujące suszone na słońcu kawałki fig o wysokiej zawartości rozpuszczalnego błonnika i karmelizowanej słodyczy."
+            "desc": "Naturalnie suszone kawałki fig o wysokiej zawartości błonnika i głębokim karmelowym posmaku."
           },
           {
             "title": "Paski Mango",
-            "desc": "Długo cięte paski suszonego mango charakteryzujące się tropikalnym aromatem i jasnym złotym kolorem."
+            "desc": "Długie suszone paski mango zachowujące tropikalny bukiet i soczysty złoty odcień."
           },
           {
-            "title": "Chipsy z papai",
-            "desc": "Plasterki suszonej papai cenione za doskonałą konsystencję i bogactwo mikroelementów."
+            "title": "Chipsy z Papai",
+            "desc": "Kawałki suszonej papai cenione za wyjątkową chrupkość i bogactwo mikroelementów."
           }
         ]
       }
     }
   },
-  "booking": {
-    "clinic": "KLINIKI HARMONIZACJI",
-    "sanctuary": "Wibracyjne sanktuarium",
-    "desc": "Wszelkie konsultacje prowadzone są w całkowitej tajemnicy. Nasi terapeuci opracowują niestandardowe środki zaradcze, które odpowiadają aktywnym obszarom stresu, ułatwiając fizyczne uwolnienie i powrót do zdrowia.",
-    "confidential": "Poufne spożycie",
-    "confidentialDesc": "Mapowanie biopola, diagnostyka termiczna i historie przypadków pozostają zamknięte.",
-    "private": "Prywatne rezydencje",
-    "privateDesc": "Komory są izolowane w naszych głębokich leśnych ogrodach Wayanad w Kerali w Indiach.",
-    "aligning": "Dopasowywanie diagnostyki aury...",
-    "scheduler": "Harmonogram pobytu harmonijnego",
-    "title": "Zaplanuj swoją terapię",
-    "formDesc": "Zarezerwuj specjalnie zmieszany kwiat Bacha, wyrównanie Reiki lub terapeutyczne uzdrawianie dźwiękiem głębokiego kwarcu.",
-    "successTitle": "Rozpoczęto rezerwację miejsca zamieszkania",
-    "successDesc": "Dziękuję, {imię}. Twoja prośba o spotkanie w sprawie {service} została zarejestrowana w naszym bezpiecznym rejestrze sanktuarium.",
-    "slipTitle": "Żądany dokument sesji",
+  "myBookings": {
+    "badge": "Święty Rejestr",
+    "title": "Moje Rezerwacje",
+    "description":
+      "Śledź zaplanowane sesje terapii wysokoenergetycznych oraz pobieraj lub udostępniaj potwierdzenia sesji rezydencyjnych.",
+    "paid": "Opłacone",
+    "viewSlip": "Zobacz Potwierdzenie",
+    "noResidencies": "Brak Zaplanowanych Pobytów",
+    "noSessions":
+      "Nie masz jeszcze zaplanowanych sesji terapii. Zharmonizuj swoje biopole i częstotliwości życiowe już dziś.",
+    "scheduleSession": "Zaplanuj Sesję",
+    "downloadReceipt": "Pobierz Potwierdzenie PDF",
+    "shareReceipt": "Udostępnij Potwierdzenie",
+    "bookingReference": "Numer Referencyjny Rezerwacji",
+    "status": "Status: Konto Zweryfikowane i Opłacone",
+    "bookingId": "ID Rezerwacji",
+    "therapyType": "Rodzaj Terapii",
     "date": "Data",
-    "hour": "Godzina",
-    "note": "Koordynator naszej kliniki zadzwoni do Ciebie lub napisze e-mail w celu sfinalizowania plików przyjęcia biorezonansu.",
-    "anotherBtn": "Zarezerwuj kolejną sesję",
-    "labelName": "Twoje imię i nazwisko *",
-    "labelEmail": "Kontaktowy adres e-mail *",
-    "labelPhone": "Telefon bezpośredni *",
-    "labelService": "Usługa dostrajania terapeutycznego *",
-    "labelDate": "Data zamieszkania *",
-    "labelTime": "Preferowany czas przyjazdu *",
-    "labelNotes": "Objawy energetyczne, wyzwalacze stresu lub preferencje żywieniowe",
-    "placeholderName": "np. Heinricha Müllera",
-    "placeholderEmail": "e.g. sales@dharaaveda.com",
-    "placeholderPhone": "+91 9175462485",
-    "placeholderNotes": "Wspomnij o bólu fizycznym, blokadach życiowych, wzorcach stresu emocjonalnego lub jeśli wolisz praktykującego kobietę/mężczyznę...",
-    "errorFields": "Proszę wypełnić wszystkie wymagane pola oznaczone *.",
-    "submitting": "Przesyłanie rezerwacji księgi...",
-    "submit": "Księgi rezerwacji Attune",
-    "loadingModalities": "Ładowanie świętych modalności...",
-    "pickSlot": "Wybierz miejsce...",
-    "slot1": "08:00 – Pobór rosy o wschodzie słońca",
-    "slot2": "11:00 – Synchronizacja zenitu słonecznego",
-    "slot3": "14:30 – Popołudniowe światło gwiazd",
-    "slot4": "17:30 – Spokojny zachód słońca w Wayanad"
+    "arrivalTime": "Godzina Przybycia",
+    "duration": "Czas Trwania",
+    "customerEmail": "Adres E-mail Klienta",
+    "transactionId": "ID Transakcji",
+    "amountPaid": "Kwota Opłacona",
+    "generating": "Generowanie dokumentu...",
+    "downloadPdf": "Pobierz Potwierdzenie (PDF)",
+    "close": "Zamknij",
+    "receiptDownloaded": "Potwierdzenie zostało pomyślnie pobrane.",
+    "receiptDownloadFailed": "Nie udało się wygenerować pliku PDF z potwierdzeniem.",
+    "receiptShared": "Potwierdzenie zostało pomyślnie udostępnione.",
+    "receiptShareFailed": "Nie udało się udostępnić potwierdzenia.",
+    "receiptGenerateFailed": "Nie udało się wygenerować potwierdzenia.",
+    "receiptShareFailedFallback": "Nie udało się udostępnić potwierdzenia.",
+    "bachFlowerTherapy": "TERAPIA KWIATOWA BACHA"
+  },
+  "booking": {
+    "clinic": "KLINIKA WELLNESS DHARAAVEDA",
+    "sanctuary": "Sanktuarium Wibracji Biopola",
+    "desc": "Odkryj spersonalizowane sesje odnowy biologicznej zaprojektowane, aby wspierać Twój głęboki relaks, równowagę emocjonalną i holistyczne zdrowie. Zapoznaj się z naszymi terapiami i prześlij rezerwację, aby połączyć się z naszymi terapeutami.",
+
+    "confidential": "Twoja Prywatność",
+    "confidentialDesc": "Dane Twojej rezerwacji są traktowane z zachowaniem pełnej poufności.",
+    "private": "Sesje Indywidualne",
+    "privateDesc": "Zapoznaj się z dostępnymi terapiami i wybierz sesję najlepiej odpowiadającą Twoim preferencjom.",
+    "aligning": "Ładowanie...",
+    "scheduler": "Rezerwacja Sesji Wellness",
+    "title": "Zaplanuj Swoją Terapię",
+    "formDesc": "Wybierz rodzaj terapii, datę i godzinę, a następnie podaj dane kontaktowe, aby przesłać rezerwację.",
+    "successTitle": "Zgłoszenie Rezerwacji Przyjęte",
+    "successDesc": "Dziękujemy, {name}. Twoje zgłoszenie rezerwacji na usługę: {service} zostało pomyślnie przyjęte.",
+    "slipTitle": "Podsumowanie Rezerwacji Sesji",
+    "date": "Data Sesji",
+    "hour": "Czas Trwania Sesji",
+    "note": "Nasz zespół skontaktuje się z Tobą telefonicznie lub mailowo, jeśli będą potrzebne dodatkowe informacje.",
+    "anotherBtn": "Zaplanuj Kolejną Sesję",
+    "labelName": "Imię i Nazwisko *",
+    "labelEmail": "Kontaktowy Adres E-mail *",
+    "labelPhone": "Bezpośredni Numer Telefonu *",
+    "labelService": "Wybrana Usługa Harmonizująca *",
+    "labelDate": "Data Sesji Konsultacyjnej *",
+    "labelTime": "Preferowana Godzina Przybycia *",
+    "labelNotes": "Objawy Energetyczne, Źródła Stresu lub Szczególne Preferencje",
+    "placeholderName": "Wprowadź swoje imię i nazwisko",
+    "placeholderEmail": "Wprowadź swój adres e-mail",
+    "placeholderPhone": "Wprowadź numer telefonu",
+    "placeholderNotes": "Opisz istotne objawy, preferencje lub szczególne życzenia (opcjonalnie)",
+    "errorFields": "Proszę wypełnić wszystkie wymagane pola oznaczone gwiazdką (*).",
+    "submitting": "Przesyłanie zgłoszenia rezerwacji...",
+    "submit": "Przejdź do Rezerwacji",
+    "loadingModalities": "Ładowanie listy dostępnych terapii...",
+    "pickSlot": "Wybierz przedział czasowy...",
+    "slot1": "08:00 - Sesja Poranna",
+    "slot2": "11:00 - Sesja Przedpołudniowa",
+    "slot3": "14:30 - Sesja Popołudniowa",
+    "slot4": "17:30 - Sesja Wieczorna / Zmierzch",
+
+    "stepTherapy": "Terapia",
+    "stepDate": "Data",
+    "stepTime": "Godzina",
+    "stepDetails": "Dane",
+    "stepPayment": "Płatność",
+
+    "selectTherapy": "Wybierz Terapię w Sanktuarium",
+    "emotionalEnergy": "Harmonizacja Emocji i Energii",
+    "connectTherapist": "Aby zapoznać się z aktualną ofertą i dopasowanymi sesjami wellness, zachęcamy do bezpośredniego kontaktu z naszym terapeutą.",
+    "session": "Sesja",
+    "choose": "Wybierz",
+
+    "selectDate": "Wybierz Datę Sesji",
+    "back": "Wstecz",
+    "selectTimeSlot": "Wybierz Dostępny Przedział Czasowy",
+    "selectedDate": "Wybrana Data",
+    "change": "Zmień",
+    "loadingSlots": "Sprawdzanie dostępności terminów...",
+    "booked": "Zarezerwowane",
+    "selected": "Wybrane",
+    "available": "Dostępne",
+
+    "enterDetails": "Wprowadź Dane Kontaktowe",
+    "fullName": "Twoje Imię i Nazwisko *",
+    "emailAddress": "Adres E-mail *",
+    "mobileNumber": "Bezpośredni Numer Telefonu *",
+    "namePlaceholder": "np. Jan Kowalski",
+    "otpPlaceholder": "Wprowadź 6-cyfrowy kod OTP",
+    "sendOtp": "Wyślij OTP",
+    "sendingOtp": "Wysyłanie OTP...",
+    "verifyOtp": "Zweryfikuj OTP",
+    "verifyingOtp": "Weryfikacja...",
+    "resendOtp": "Wyślij OTP Ponownie",
+    "emailVerified": "Adres e-mail został pomyślnie zweryfikowany",
+    "notesLabel": "Objawy, Uwagi lub Specjalne Życzenia (Opcjonalnie)",
+    "notesPlaceholder": "Wskaż swoje indywidualne preferencje lub pytania...",
+    "continueSummary": "Przejdź do Podsumowania",
+
+    "healingSubtitle":
+      "Wzniosła przestrzeń uzdrawiania, w której naturalne terapie przywracają wewnętrzną równowagę.",
+
+    "sunriseDewIntake": "Poranna Sesja Kropli Rosy (Sunrise Dew)",
+    "solarZenithSync": "Synchronizacja w Zenicie Słońca (Solar Zenith)",
+    "afternoonStarlight": "Popołudniowy Blask Gwiazd (Afternoon Starlight)",
+    "wayanadSunsetCalm": "Spokój Zachodu Słońca w Wayanad",
+    "dateNoLongerAvailable":
+      "Ta data nie jest już dostępna. Proszę wybrać dzień dzisiejszy lub datę w przyszłości."
   },
   "contact": {
-    "accessLines": "LINIE BEZPOŚREDNIE DOSTĘPOWE",
-    "council": "Skontaktuj się z Radą DharaAveda",
-    "desc": "Niezależnie od tego, czy organizujesz statki transportowe do przewozu przypraw masowo, czy planujesz niestandardowe przyjęcia do kliniki, nasi przedstawiciele zapewniają elitarną opiekę korporacyjną.",
+    "accessLines": "BEZPOŚREDNIE LINIE KONTAKTOWE",
+    "council": "Skontaktuj się z Zarządem DharaAveda",
+    "desc": "Zarówno przy organizacji frachtu morskiego dla hurtowych dostaw przypraw, jak i przy planowaniu holistycznych terapii klinicznych, nasi specjaliści zapewniają obsługę korporacyjną najwyższej klasy.",
     "exportDesk": "BIURO LOGISTYKI EKSPORTOWEJ",
-    "cargoAffairs": "Sprawy towarów i ładunków morskich",
-    "sanctuaryAdmissions": "WSTĘP DO WILLI SANKTUARIUM",
-    "healingReserves": "Rezerwy holistycznego leczenia",
-    "responseRate": "Średni czas reakcji brokerów kontraktów towarowych wynosi 24 godziny robocze.",
-    "transmissionSealed": "Skrzynia biegów uszczelniona",
-    "transmissionDesc": "Twoja wiadomość, {name}, została przetworzona. Wkrótce skontaktuje się z Tobą doradca ds. koordynacji samorządu z odpowiedniego wydziału.",
-    "sendAnother": "Wyślij kolejną wiadomość",
-    "labelName": "Twoje imię i nazwisko *",
-    "labelEmail": "Adres e-mail *",
-    "labelPhone": "Bezpośredni kontakt telefoniczny",
-    "labelMessage": "Twoje zapytania / wymagania *",
-    "placeholderName": "np. Heinricha Müllera",
+    "cargoAffairs": "Sprawy Towarowe i Fracht Morski",
+    "sanctuaryAdmissions": "RECEPCJA WILLI SANKTUARIUM",
+    "healingReserves": "Rezerwacje Terapii Holistycznych",
+    "responseRate": "Średni czas odpowiedzi brokera kontraktów towarowych wynosi do 24 godzin roboczych.",
+    "transmissionSealed": "Wiadomość Została Wysłana",
+    "transmissionDesc": "Twoja wiadomość, {name}, została pomyślnie przekazana. Doradca zarządu z odpowiedniego działu skontaktuje się z Tobą wkrótce.",
+    "sendAnother": "Wyślij Kolejną Wiadomość",
+    "labelName": "Twoje Imię i Nazwisko *",
+    "labelEmail": "Adres E-mail *",
+    "labelPhone": "Bezpośredni Numer Telefonu",
+    "labelMessage": "Twoje Zapytanie / Potrzeby *",
+    "placeholderName": "np. Jan Kowalski",
     "placeholderEmail": "sales@dharaaveda.com",
     "placeholderPhone": "+91 9175462485",
-    "placeholderMessage": "Opisz wymagania dotyczące ładunku masowego przypraw, zamiary terapii klinicznej lub bezpieczne zapytania dotyczące planowania...",
-    "submit": "Przesyłka wysyłkowa",
-    "transmitting": "Przesyłanie przesyłki...",
-    "errorFields": "Proszę wypełnić wszystkie pola obowiązkowe.",
-    "addressLine1": "B 501 Springwood, Near HP Petrol Pump, Mharunji, Pune – 411057, Maharasztra, Indie",
-    "addressLine2": "B 501 Springwood, Near HP Petrol Pump, Mharunji, Pune – 411057, Maharasztra, Indie"
+    "placeholderMessage": "Opisz swoje zapotrzebowanie na hurtowe dostawy przypraw, zainteresowanie terapiami klinicznymi lub pytania dotyczące terminów...",
+    "submit": "Wyślij Zapytanie",
+    "transmitting": "Wysyłanie Wiadomości...",
+    "errorFields": "Proszę wypełnić wszystkie wymagane pola.",
+    "addressLine1": "B 501 Springwood, Near HP Petrol Pump, Mharunji, Pune – 411057, Maharashtra, India",
+    "addressLine2": "B 501 Springwood, Near HP Petrol Pump, Mharunji, Pune – 411057, Maharashtra, India",
+    "otpSend": "Wyślij OTP",
+    "otpSending": "Wysyłanie",
+    "otpVerified": "Zweryfikowano",
+    "otpHeading": "Zweryfikuj swój adres e-mail",
+    "otpSentMessage": "6-cyfrowy kod weryfikacyjny został wysłany na adres",
+    "otpPlaceholder": "Wprowadź 6-cyfrowy kod OTP",
+    "otpVerify": "Zweryfikuj OTP",
+    "otpVerifying": "Weryfikacja",
+    "otpResend": "Wyślij OTP Ponownie",
+    "otpRequired": "Prosimy o zweryfikowanie adresu e-mail kodem OTP przed przesłaniem zapytania.",
+    "phonePlaceholder": "Wprowadź numer telefonu"
+  },
+  "testimonialTopics": {
+    "backToWellness": "Powrót do Wellness",
+    "sectionLabel": "Historie Pacjentów",
+    "pageTitle": "Poznaj Doświadczenia Pacjentów",
+    "pageDescription":
+      "Wybierz temat, aby zobaczyć opinie i doświadczenia pacjentów powiązane z danym obszarem.",
+    "scrollHint": "← Przesuń lub przewiń, aby przeglądać wszystkie tematy →",
+
+    "topics": Object.fromEntries(
+      TESTIMONIAL_TOPICS
+        .filter((topic) => topic !== "All")
+        .map((topic) => [topic, TOPIC_TRANSLATIONS_PL[topic] || topic])
+    ),
+  },
+  "testimonials": {
+    "back": "Wstecz",
+    "sectionLabel": "Opinie",
+    "pageTitle": "Opinie Pacjentów",
+    "pageDescription":
+      "Poznaj bezpośrednie relacje osób, które doświadczyły korzyści płynących z naszych terapii prozdrowotnych.",
+    "storiesLabel": "Historie Pacjentów",
+    "storiesTitle": "Prawdziwe Doświadczenia Pacjentów",
+    "filterLabel": "Filtruj Według Tematu",
+    "loading": "Ładowanie opinii...",
+    "empty": "Brak dostępnych opinii w tej chwili.",
+    "emptyTopic": "Nie znaleziono historii pacjentów dla wybranego tematu."
   },
   "product": {
     "extendedCatalogue": "ROZSZERZONY KATALOG",
-    "premiumItems": "Przedmioty premium",
-    "viewProducts": "Zobacz produkty",
-    "titleCatalogue": "Katalog",
-    "availableCargo": "Dostępne partie ładunku",
-    "minOrder": "Minimalne zamówienie",
-    "pricingModel": "Model cenowy",
-    "sendInquiry": "Wyślij zapytanie/wycenę",
-    "close": "Zamknąć",
-    "apedaCompliant": "Produkty najwyższej jakości|| Etyczne i zrównoważone pozyskiwanie|| Indywidualne rozwiązania w zakresie opakowań!",
-    "inquiryRequestQuote": "Poproś o wycenę",
-    "inquiryDirectAccess": "Bezpośredni dostęp do naszego biura ds. eksportu produktów rolnych dla:",
-    "inquirySuccessTitle": "Zapytanie ofertowe zostało zarejestrowane",
-    "inquirySuccessDesc": "Twoje zgłoszenie do biura handlowego zostało zainicjowane. Dedykowany specjalista ds. ładunków sprawdzi specyfikacje Twojego ładunku w ciągu 24 standardowych godzin roboczych.",
-    "inquiryCloseWindow": "Zamknij okno",
-    "inquiryLabelName": "Imię i nazwisko *",
-    "inquiryLabelEmail": "Firmowy adres e-mail *",
+    "premiumItems": "Kluczowe Towary",
+    "viewProducts": "Zobacz Produkty",
+    "titleCatalogue": "Katalog Produktów",
+    "modalCloseTitle": "Zamknij Katalog",
+    "aboutProduct": "O Produkcie",
+    "applications": "Zastosowania & Przeznaczenie",
+    "keyFeatures": "Główne Cechy",
+    "shelfLifeStorage": "Okres Przydatności & Przechowywanie",
+    "storage": "Przechowywanie",
+    "availableCurcuminGrades": "Dostępne Poziomy Kurkuminy",
+    "qualityTesting": "Jakość & Testy Laboratoryjne",
+    "benefitsHighCurcumin": "Zalety Kurkumy o Wysokiej Zawartości Kurkuminy",
+    "gradeApplications": "Klasy Jakości & Zastosowania",
+    "benefits": "Kluczowe Korzyści",
+    "metadataOrigin": "POCHODZENIE",
+    "metadataPurity": "CZYSTOŚĆ",
+    "metadataGrade": "KLASA JAKOŚCI",
+    "metadataPackaging": "OPAKOWANIE",
+    "availableCargo": "Dostępność Partii Towarowych",
+    "minOrder": "Minimalne Zamówienie",
+    "pricingModel": "Model Wyceny",
+    "sendInquiry": "Wyślij Zapytanie Ofertowe",
+    "close": "Zamknij",
+    "apedaCompliant": "Standard Eksportowy Zgodny z APEDA",
+    "inquiryBadge": "MIĘDZYNARODOWE ZAPYTANIE HANDLOWE",
+    "inquiryRequestQuote": "Poproś o Wycenę",
+    "inquiryDirectAccess": "Bezpośredni kontakt z naszym Działem Eksportu Rolnego w sprawie",
+    "inquirySuccessTitle": "Zapytanie Ofertowe Zarejestrowane",
+    "inquirySuccessDesc": "Twoje zgłoszenie zostało utworzone. Nasz specjalista ds. frachtu przeanalizuje podaną specyfikację w ciągu standardowych 24 godzin roboczych.",
+    "inquiryCloseWindow": "Zamknij Okno",
+    "inquiryLabelName": "Imię i Nazwisko *",
+    "inquiryLabelEmail": "Firmowy Adres E-mail *",
     "inquiryLabelCompany": "Firma / Organizacja",
-    "inquiryLabelQuantity": "Docelowa ilość (np. tony) *",
-    "inquiryPlaceholderName": "np. Elena Rostowa",
+    "inquiryLabelQuantity": "Wielkość Zamówienia (np. w tonach) *",
+    "inquiryPlaceholderName": "np. Elena Rostova",
     "inquiryPlaceholderEmail": "sales@dharaaveda.com",
     "inquiryPlaceholderCompany": "np. Hanseatic Spices GmbH",
-    "inquiryPlaceholderQuantity": "np. 5 ton metrycznych",
-    "inquiryPlaceholderMessage": "Wspomnij o konkretnych prośbach o uszczelnienie próżniowe, wybrane porty portowe (np. Rotterdam, Hamburg) i wymagania dotyczące świadectw fitosanitarnych...",
-    "inquiryLoggingSpecs": "Rejestrowanie specyfikacji ładunku...",
-    "inquirySubmit": "Wyślij zapytanie",
-    "inquiryErrorFields": "Proszę wypełnić wszystkie pola obowiązkowe."
+    "inquiryPlaceholderQuantity": "np. 5 Ton Metrycznych",
+    "inquiryMessageLabel": "Docelowy Port Morski / Wymagania Dotyczące Pakowania",
+    "inquiryPlaceholderMessage": "Wskaż preferencje dotyczące opakowań próżniowych, port docelowy (np. Rotterdam, Hamburg, Gdańsk) oraz certyfikaty fitosanitarne...",
+    "inquiryLoggingSpecs": "Rejestrowanie Specyfikacji Towaru...",
+    "inquirySubmit": "Prześlij Zapytanie Ofertowe",
+    "inquiryErrorFields": "Proszę wypełnić wszystkie wymagane pola.",
+    "more": "Więcej",
+    "less": "Mniej",
+    "availableForms": "DOSTĘPNE FORMY",
+    "spicesIntroduction": "W Dharaaveda Global Exim łączymy drobiazgowe zaopatrzenie z kontrolowanym przetwórstwem, aby zapewnić niezmienną jakość w każdej dostawie. Nasze produkty są wytwarzane zgodnie z rygorystycznymi normami sanitarnymi i kontroli jakości, z pełną dokumentacją laboratoryjną spełniającą obowiązujące międzynarodowe przepisy bezpieczeństwa żywności.\n\nOd całych przypraw i ziół aromatycznych po drobno zmielone proszki kulinarne – naszym celem jest zachowanie naturalnego smaku, aromatu, koloru i wartości odżywczych w całym łańcuchu przetwarzania, pakowania i transportu.",
+    "sendingOtp": "Wysyłanie...",
+    "verified": "Zweryfikowano ✓",
+    "sendOtp": "Wyślij OTP",
+    "orderType": "RODZAJ ZAMÓWIENIA",
+    "sampleOrder": "Zamówienie Próbek",
+    "actualOrder": "Zamówienie Handlowe",
+    "targetQuantity": "DOCELOWA ILOŚĆ (KG)",
+    "minimumQuantityPlaceholder": "Minimum 1 kg",
+    "phonePlaceholder": "Wprowadź numer telefonu",
+    "emailVerificationOtp": "Kod Weryfikacyjny OTP E-mail",
+    "otpPlaceholder": "Wprowadź 6-cyfrowy kod OTP",
+    "verifyingOtp": "Weryfikacja...",
+    "verifyOtp": "Zweryfikuj OTP",
+    "emailVerified": "Adres e-mail został pomyślnie zweryfikowany"
   },
   "wellness": {
-    "floatingCTAText": "Sesja dostrojenia",
-    "heroBadge": "Regeneracyjne Sanktuarium Kwantowe",
-    "heroTitle": "Uspokajająca harmonia kwantowa",
-    "heroDesc": "Prawdziwa trwałość zaczyna się tam, gdzie zanikają naprężenia strukturalne. Sanktuarium DharaAveda łączy w sobie klasyczne środki z dzikich kwiatów Edwarda Bacha, wyrównanie czakr Usui Reiki, chromo-olejki eteryczne Aura-Soma i wciągające fale dźwiękowe śpiewające kwarc 432 Hz. Dostosuj częstotliwość swojej aury, oczyść głęboką traumę cyklu życia i przywróć absolutny spokój biologiczny.",
-    "heroExploreBtn": "Poznaj modalności Sanktuarium",
-    "modalitiesBadge": "STAROŻYTNA WIEDZA PRZYWRÓCONA",
-    "modalitiesTitle": "Nasze metody terapeutyczne",
-    "modalitiesDesc": "Każda sesja rezydentury klinicznej jest dostosowywana pod kątem spożycia, łącząc wyspecjalizowane częstotliwości w celu uwolnienia fizycznego i emocjonalnego.",
-    "modalityNoServices": "Dostrajanie harmonogramów uzdrawiania wibracyjnego...",
-    "modalityTimelineTitle": "Chronologiczna ścieżka sesji",
-    "modalityRequestBtn": "Poproś o miejsce zamieszkania",
-    "testimonialsBadge": "HARMONICZNE ŚLUBY",
-    "testimonialsTitle": "Głosy dostrojonej ulgi",
-    "testimonialsNoData": "Referencje załadowane do plików udostępnianych przez klienta bez ujawniania informacji.",
-    "reviewsBadge": "AUTENTYCZNE ECHA",
-    "reviewsTitle": "Dyrektywy dotyczące mediów społecznościowych",
-    "reviewsDesc": "Bezpośrednie migawki cyfrowych rozmów i publiczne opinie klientów doświadczających naszych energetycznych dostrojeń.",
-    "reviewsEmpty": "Nie przesłano jeszcze żadnych recenzji zrzutów ekranu w mediach społecznościowych.",
-    "reviewsExpand": "Rozwiń obraz",
-    "badgeWhatsapp": "Recenzja WhatsAppa",
-    "badgeInstagram": "Recenzja na Instagramie",
-    "aboutBadge": "ZAŁOŻYCIEL I MISTRZ PRAKTYK",
-    "aboutPhilosophyTitle": "Nasza filozofia rezonansu",
-    "faqBadge": "Często zadawane pytania na temat WIEDZY ŚWIĘTEJ",
-    "faqTitle": "Zapytania o dostrojenie",
-    "faqDesc": "Odpowiedzi na powtarzające się przemyślenia dotyczące naszych programów rezydencji terapeutycznych energetycznych i adaptogennych.",
+    "floatingCTAText": "Zarezerwuj Sesję",
+    "heroBadge": "",
+    "heroTitle": "ODKRYJ SWOJĄ WEWNĘTRZNĄ RÓWNOWAGĘ",
+    "heroSubtitle": "Łagodne wsparcie dla umysłu, emocji i ciała",
+    "heroDesc": "Odkryj spersonalizowane podejście do emocjonalnego dobrostanu dzięki Terapii Kwiatowej Bacha i Terapii Rakkhenho.\n\nTerapia Kwiatowa Bacha oferuje łagodny sposób na transformację wzorców emocjonalnych, takich jak stres, lęk, strach, poczucie przytłoczenia czy brak wiary w siebie. Terapia Rakkhenho zapewnia głęboko relaksujące doświadczenie ukierunkowane na wyciszenie i wewnętrzną harmonię.\n\nZatrzymaj się. Weź głęboki oddech. Połącz się ze sobą na nowo.",
+    "heroExploreBtn": "Poznaj Nasze Terapie",
+
+    "modalitiesBadge": "SPERSONALIZOWANY WELLNESS",
+    "modalitiesTitle": "Nasze Usługi Wellness",
+    "modalitiesDesc": "Zapoznaj się z dostępnymi usługami i porozmawiaj z naszym zespołem, aby dobrać sesję idealnie dopasowaną do Twoich potrzeb.",
+    "modalityNoServices": "Dostępne usługi pojawią się tutaj wkrótce.",
+    "modalityTimelineTitle": "Czego Możesz Się Spodziewać Podczas Sesji",
+    "modalityRequestBtn": "Zgłoś Chęć Udziału w Sesji",
+    "modalityResidence": "SESJE REZYDENCYJNE",
+    "bookingConsultation": "Zarezerwuj Konsultację",
+    "scheduleHealingSession": "Zaplanuj Sesję Terapii",
+    "requestAppointment": "Poproś o Termin",
+    "viewAllTestimonials": "Zobacz Wszystkie Opinie",
+    "customizedSessionNote": "Aby zapoznać się z aktualną ofertą i dopasowanymi sesjami wellness, zachęcamy do bezpośredniego kontaktu z naszym terapeutą.",
+
+    "testimonialsBadge": "OPINIE KLIENTÓW",
+    "testimonialsTitle": "Doświadczenia Naszych Gości",
+    "testimonialsNoData": "Opinie klientów pojawią się tutaj wkrótce.",
+    "ratingTitle": "Wskaźnik Zadowolenia Klientów",
+    "ratingSub": "Na podstawie {count} opinii klientów.",
+    "writeReview": "Napisz Opinię",
+
+    "reviewsBadge": "RECENZJE GOŚCI",
+    "reviewsTitle": "Opinie i Wycinki z Mediów Społecznościowych",
+    "reviewsDesc": "Zobacz autentyczne opinie udostępnione przez klientów w mediach społecznościowych i innych kanałach.",
+    "reviewsEmpty": "Brak opublikowanych zrzutów ekranu opinii z mediów społecznościowych.",
+    "reviewsExpand": "Powiększ Zdjęcie",
+    "badgeWhatsapp": "Opinia z WhatsApp",
+    "badgeInstagram": "Opinia z Instagrama",
+
+    "aboutBadge": "ZAŁOŻYCIELKA & PRAKTYK WELLNESS",
+    "aboutPhilosophyTitle": "Nasza Filozofia Dobrostanu",
+    "aboutDefaultRole": "Założycielka & Praktyk Wellness",
+    "aboutDefaultText": "Vikranti jest doświadczoną terapeutką holistyczną z głęboką wiedzą w zakresie tradycyjnych praktyk zdrowotnych, Reiki i Terapii Kwiatowej Bacha.",
+    "aboutDefaultPhilosophy": "Nasze podejście koncentruje się na tworzeniu uświęconej przestrzeni sprzyjającej głębokiemu relaksowi, autorefleksji i przywracaniu harmonii.",
+
+    "faqBadge": "NAJCZĘŚCIEJ ZADAWANE PYTANIA (FAQ)",
+    "faqTitle": "FAQ Wellness",
+    "faqDesc": "Znajdź odpowiedzi na najczęstsze pytania dotyczące naszych usług, formuły sesji oraz procedur rezerwacji.",
     "faqItems": [
       {
-        "question": "Jak wybrać pomiędzy terapią Rekkhanoho a kwiatem Bacha?",
-        "answer": "Zalecamy, aby podczas naszej wstępnej konsultacji dotyczącej rezerwacji podzielić się swoimi bezpośrednimi wyzwaniami emocjonalnymi lub fizycznymi. Doktor Vikranti i zespół przeskanują Twoje biopole energetyczne, aby utkać niestandardowe modalności dostosowane do Twojej częstotliwości rezonansowej."
+        "question": "Jak wybrać między Terapią Rakkhenho a Terapią Kwiatową Bacha?",
+        "answer": "Podczas wstępnej konsultacji opowiedz o swoich celach i rodzaju wsparcia, którego poszukujesz. Nasz zespół wyjaśni specyfikę każdej terapii i pomoże dobrać opcję najlepiej odpowiadającą Twoim potrzebom."
       },
       {
-        "question": "Czy te cykle terapii odbywają się osobiście czy online?",
-        "answer": "Podczas gdy Terapia Rekkhanoho i Dostrojenie Dźwięku są bardzo wciągające w naszym czystym odosobnieniu Wayanad Villa, emocjonalne konsultacje Bacha Flower i selektywne wsparcie biopola energetycznego mogą być wykonywane online z równą mocą duchową."
+        "question": "Czy sesje odbywają się stacjonarnie, czy online?",
+        "answer": "Dostępność zależy od rodzaju wybranej terapii. Skontaktuj się z naszym zespołem, aby ustalić, czy interesująca Cię sesja może odbyć się w formie stacjonarnej czy zdalnej."
       },
       {
-        "question": "Czy terapie te można zintegrować z nowoczesnymi konwencjonalnymi metodami leczenia?",
-        "answer": "Absolutnie. Nasze metody działają na subtelne ciała energetyczne (pranamaya kosha) i pola emocjonalne, uzupełniając konwencjonalną medycynę kliniczną, odblokowując stres komórkowy i ułatwiając przyspieszone somatyczne pętle samoleczenia."
+        "question": "Czy te sesje mogą uzupełniać konwencjonalne leczenie medyczne?",
+        "answer": "Nasze usługi wellness mają na celu wspieranie osobistego dobrostanu i nie zastępują porad lekarskich, diagnozy ani leczenia medycznego. W przypadku problemów zdrowotnych zawsze należy skonsultować się z wykwalifikowanym lekarzem."
       }
     ],
-    "locationBadge": "KLIMAT GÓRSKI WAYANAD",
-    "locationTitle": "Rekolekcje w willi Wayanad",
-    "locationDesc": "Nasze główne sale kliniczne znajdują się na mglistych wyżynach Wayanad w Kerali. Osiedle kliniczne charakteryzuje się wysokim poziomem jonów ujemnych, naturalną bieżącą górską wodą źródlaną i całkowitym brakiem hałasu związanego z promieniowaniem elektromagnetycznym, aby zapewnić głębokie odtworzenie biopola.",
-    "locationBanner": "Wayanad, sanktuarium w Kerali",
-    "writeReview": "Napisz recenzję",
-    "ratingTitle": "Dostrojona ocena satysfakcji",
-    "ratingSub": "Na podstawie zweryfikowanych świadectw rezonansu duchowego.",
-    "visitorEcho": "Echo Sanktuarium Gości",
-    "shareReview": "Podziel się swoją recenzją Sanktuarium",
-    "feedbackGuideline": "Twoje święte opinie kierują naszą wspólną ścieżką i są zatwierdzane przez naszego mistrza alchemika.",
-    "labelResonanceRating": "Ocena rezonansu kwantowego*",
-    "labelSilhouette": "Wybierz Portret sylwetki (opcjonalnie)",
-    "placeholderReview": "Opisz swoje uczucia, równowagę emocjonalną lub fizyczną ulgę...",
-    "btnSubmitReview": "Prześlij recenzję",
-    "btnDiscard": "Wyrzucać",
-    "reviewSuccessTitle": "Odebrano echo!",
-    "reviewSuccessDesc": "Dziękuję za podzielenie się swoim dostosowanym doświadczeniem. Twoja recenzja została zapisana w rejestrze i pojawi się na żywo po przejrzeniu i zatwierdzeniu przez naszego Moderatora Sanktuarium.",
-    "btnPerfect": "Doskonały",
-    "reviewTransmitting": "Przesyłanie...",
-    "reviewNameLabel": "Pełne imię i nazwisko*",
-    "reviewCityLabel": "Miasto/kraj (opcjonalnie)",
-    "reviewAvatarLabel": "Lub wprowadź niestandardowy adres URL zdjęcia...",
-    "reviewTitleDefault": "Gość Wellness",
-    "reviewErrorName": "Wymagane jest pełne imię i nazwisko",
-    "reviewErrorContent": "Wiadomość przeglądu jest wymagana",
-    "reviewErrorRating": "Ocena musi mieścić się w przedziale od 1 do 5 gwiazdek",
-    "reviewsModality": "MODALNOŚĆ MIESZKANIA"
+
+    "locationBadge": "NASZA LOKALIZACJA",
+    "locationTitle": "Sanktuarium Wellness w Wayanad",
+    "locationDesc": "Nasze sanktuarium znajduje się pośród malowniczych wzgórz Wayanad w stanie Kerala. Skontaktuj się z nami, aby uzyskać szczegóły dojazdu i harmonogram sesji.",
+    "locationBanner": "Wayanad, Kerala, Indie",
+
+    "visitorEcho": "Głosy Gości",
+    "shareReview": "Podziel Się Swoim Doświadczeniem",
+    "feedbackGuideline": "Podziel się opinią, aby pomóc nam w doskonaleniu naszych usług. Opinie podlegają weryfikacji przed publikacją.",
+    "labelResonanceRating": "Twoja Ocena *",
+    "labelSilhouette": "Wybierz Awatar (Opcjonalnie)",
+    "placeholderReview": "Opisz swoje wrażenia i doświadczenia...",
+    "btnSubmitReview": "Prześlij Opinię",
+    "btnDiscard": "Anuluj",
+    "reviewSuccessTitle": "Opinia Przyjęta z Sukcesem",
+    "reviewSuccessDesc": "Dziękujemy za podzielenie się swoim doświadczeniem. Twoja opinia została przesłana i pojawi się na stronie po weryfikacji i zatwierdzeniu.",
+    "btnPerfect": "Gotowe",
+    "reviewTransmitting": "Wysyłanie...",
+    "reviewNameLabel": "Imię i Nazwisko *",
+    "reviewCityLabel": "Miasto / Kraj (Opcjonalnie)",
+    "reviewAvatarLabel": "Lub wklej link URL do zdjęcia...",
+    "reviewTitleDefault": "Gość Sanktuarium",
+    "reviewErrorName": "Imię i nazwisko jest wymagane",
+    "reviewErrorContent": "Treść opinii jest wymagana",
+    "reviewErrorRating": "Ocena musi zawierać się w przedziale od 1 do 5 gwiazdek",
+    "serviceBookBtn": "Zarezerwuj Konsultację",
+    "serviceScheduleBtn": "Zaplanuj Sesję Terapii",
+    "serviceRequestBtn": "Poproś o Termin",
+    "viewAllTestimonials": "Zobacz Wszystkie Opinie",
+
+    "closeScheduler": "Zamknij Kalendarz",
+    "bookingLoading": "Ładowanie panelu rezerwacji...",
+
+    "footerCtaEyebrow": "Rozpocznij podróż ku wewnętrznej harmonii",
+    "footerCtaTitle": "Czy jesteś gotów przywrócić swój pierwotny rytm wibracyjny?",
+    "footerCtaDesc": "Niezależnie od tego, czy szukasz ukojenia emocjonalnego z kwiatami Bacha, czy głębokiego wyrównania energią Usui Reiki, nasi doświadczeni terapeuci pomogą Ci odnaleźć pełną harmonię. Liczba miejsc w naszym leśnym sanktuarium jest ściśle limitowana.",
+    "footerCtaButton": "Zaplanuj Sesję Terapii",
+
+    "reviewModalEyebrow": "Echa ze Świątyni Spokoju",
+    "reviewModalTitle": "Podziel Się Swoją Opinią",
+    "reviewModalDesc": "Twoje spostrzeżenia są cennym drogowskazem dla naszej społeczności i zostaną sprawdzone przez moderatorów.",
+
+    "reviewCityPlaceholder": "np. Warszawa, Polska",
+    "reviewMessagePlaceholder": "Treść Twojej Opinii*",
+    "reviewPhotoPlaceholder": "Lub wklej URL do zdjęcia...",
+    "reviewRatingSuffix": "Gwiazdek",
+
+    "ratingTitle": "Zintegrowana Ocena Satysfakcji",
+
+    "ratingSubtitle": "Na podstawie {count} zweryfikowanych opinii o rezonansie duchowym.",
+    "writeReview": "Napisz Opinię",
+
+    "aboutFounderName": "Dr Vikranti",
+    "aboutFounderRole": "Założycielka & Mistrzyni Rezonansu",
+    "aboutFounderDescription": "Vikranti wywodzi się z rodu o bogatych tradycjach pracy z biopolem i ziołami adaptogennymi. Ucząc się od mistrzów w Ghatach Zachodnich oraz posiadając certyfikaty Usui Shiki Ryoho Reiki i klasycznej terapii ekstraktami Edwarda Bacha, pełni rolę przewodniczki w programach odnowy energetycznej DharaAveda.",
+    "aboutPhilosophyQuote": "Uzdrowienie to cicha przestrzeń pomiędzy działaniami. Nie narzucamy dobrostanu z zewnątrz; pomagamy opadnąć szumowi poznawczemu, przestymulowaniu i biologicznym napięciom, aby Twoja wrodzona siła życiowa mogła płynąć swobodnie.",
+
+    "scrollLeftLabel": "Przewiń w lewo",
+    "scrollRightLabel": "Przewiń w prawo",
+
+    "expandedReviewImageLabel": "Powiększony Widok Opinii",
+    "closeImagePreviewLabel": "Zamknij podgląd obrazu",
+    "reviewMessageLabel": "Treść Opinii *"
   },
   "seo": {
-    "homeTitle": "Sanktuarium DharaAveda | Regenerujące leczenie kwantowe i eksport premium Wellness",
-    "homeDesc": "Sanktuarium DharaAveda łączy w sobie klasyczną terapię dzikimi kwiatami Bacha, wyrównanie czakr Usui Reiki, chromo-olejki eteryczne Aura-Soma i dostrojenie dźwiękowe.",
-    "exportTitle": "Oddział Handlu Rolnego | Sanktuarium DharaAveda",
-    "exportDesc": "Wysokiej jakości zielony kardamon z bezpośredniego źródła, czysta żywica Shilajit i organiczne ekstrakty aromaterapeutyczne. Autoryzowana zgodność z APEDA i SGS.",
-    "wellnessTitle": "Regeneracyjne Sanktuarium Kwantowe i Terapie | DharaAweda",
-    "wellnessDesc": "Skorzystaj z usług Usui Reiki, konsultacji kwiatowych Bacha i terapii dźwiękiem 432 Hz w naszym sanktuarium Wayanad w Kerali.",
-    "bookingTitle": "Zaplanuj swoją rezydencję dostrojoną | DharaAweda",
-    "bookingDesc": "Zarezerwuj poufną sesję wstępną w celu dostosowania Reiki, konsultacji kwiatowych Bacha lub głębokiego uzdrawiania dźwiękiem.",
-    "contactTitle": "Skontaktuj się z Biurem Rady | DharaAweda",
-    "contactDesc": "Skontaktuj się w sprawie masowych przesyłek rolnych, kontraktów towarowych lub wstępów do sanktuarium wellness."
+    "homeTitle": "Indyjskie Przyprawy, Odwodnione Proszki, Produkty Panchgavya & Gomay | Dharaaveda",
+    "homeDesc": "Dharaaveda Global Exim dostarcza eksportowej jakości indyjskie przyprawy, odwodnione proszki owocowe, produkty z moringi, nawóz kompostowy Panchgavya, rzeźby Gomay, diya, havan samagri i kadzidła dhoop dla odbiorców B2B w ZEA, USA, Wielkiej Brytanii, Singapurze i Malezji.",
+    "exportTitle": "Dostawca i Eksporter Odwodnionych Proszków Owocowych z Indii | Mielone, Spray-Dried & Freeze-Dried | Dharaaveda",
+    "exportDesc": "Dharaaveda Global Exim dostarcza odwodnione proszki owocowe, proszki suszone rozpyłowo i liofilizowane, proszek z liści moringi, przyprawy, produkty Panchgavya i Gomay dla przemysłu spożywczego, napojowego i rynków B2B.",
+    "exportKeywords": "dostawca odwodnionych proszków owocowych Indie, eksporter proszków owocowych Indie, hurtowe proszki owocowe, proszek owocowy drobny, proszki spray dried, proszki liofilizowane freeze dried, dostawca moringi Indie, eksporter moringi, produkty Panchgavya ZEA, produkty Gomay USA, Havan Samagri Indie USA, lampki Cow Dung Diya, kubeczki Gomay Havan Cups, naturalny dhoop Indie, dostawca przypraw Indie, eksporter przypraw z Indii, hurtowe przyprawy",
+    "wellnessTitle": "Sanktuarium & Terapie Odnowy Kwantowej | DharaAveda",
+    "wellnessDesc": "Doświadcz uzdrawiania Usui Reiki, konsultacji kwiatowych dr. Bacha oraz terapii dźwiękiem 432 Hz w naszym sanktuarium w Wayanad w stanie Kerala.",
+    "bookingTitle": "Zaplanuj Swoją Sesję Harmonizacji | DharaAveda",
+    "bookingDesc": "Zarezerwuj poufną konsultację na sesję Reiki, esencje Bacha lub głęboką terapię dźwiękiem kwantowym.",
+    "contactTitle": "Kontakt z Działem Eksportu & Handlu | Dharaaveda Global Exim",
+    "contactDesc": "Skontaktuj się z Dharaaveda Global Exim w sprawie zamówień pełnokontenerowych, pakowania OEM i międzynarodowej dystrybucji w ZEA, USA, Wielkiej Brytanii, Singapurze i Malezji."
   },
   "products": {
     "categories": {
       "spices": {
-        "title": "Przyprawy i przyprawy",
-        "desc": "Aromaty klasy Wed, ostre przyprawy i złożone proszki kulinarne zmielone zgodnie z absolutnymi standardami bezpieczeństwa mikrobiologicznego."
+        "title": "Przyprawy & Dodatki Kulinarne",
+        "desc": "Przyprawy Całe • Przyprawy Mielone • Płatki • Granulaty • Mieszanki Masala • Przyprawy Recepturowe • Dostawy Masowe & Eksport. Aromaty wedyjskie, pikantne chili i złożone proszki kulinarne mielone z bezwzględną czystością mikrobiologiczną."
       },
       "veg_powders": {
-        "title": "Suszone proszki roślinne",
-        "desc": "Drobne proszki warzywne, suszone w niskich temperaturach, aby zatrzymać bioaktywne składniki odżywcze, kolory i intensywne smaki."
+        "title": "Odwodnione Proszki Warzywne",
+        "desc": "Naturalne Bogactwo, Precyzyjnie Zachowane\n\nDharaaveda Global Exim oferuje serię suszonych proszków warzywnych wytwarzanych z wyselekcjonowanych świeżych warzyw przy użyciu zaawansowanych technik dehydratacji. Zachowują naturalny kolor, aromat, smak i wartości odżywcze, idealne do przemysłu spożywczego."
       },
       "fruit_powders": {
-        "title": "Suszone proszki owocowe",
-        "desc": "Wysokiej jakości suszone rozpyłowo i niskotemperaturowe odwodnione proszki owocowe, które oddają czystą słodycz, witaminy i aromat świeżych sadów."
+        "title": "Odwodnione Proszki Owocowe",
+        "desc": "Dostawca i Eksporter Proszków Owocowych z Indii | Mielone, Spray-Dried & Freeze-Dried\n\nDharaaveda Global Exim dostarcza proszki owocowe, koncentraty rozpuszczalne, proszki suszone rozpyłowo i liofilizaty oraz bazy do smoothie dla globalnego przemysłu spożywczego, napojowego i nutraceutycznego."
       },
       "moringa": {
-        "title": "Produkty Moringi",
-        "desc": "Oferujemy najwyższej jakości produkty na bazie Moringi, pochodzące z Indii, starannie przetworzone i zapakowane z myślą o żywności, nutraceutykach, ziołach, wellness i międzynarodowych rynkach eksportowych."
+        "title": "Produkty z Moringi (Moringa Oleifera)",
+        "desc": "Dostawca i Eksporter Produktów z Moringi z Indii\n\nDharaaveda Global Exim dostarcza certyfikowany proszek z liści moringi, płatki, herbatki ziołowe, nasiona, proszek z nasion oraz olej z nasion moringi dla rynków B2B w sektorach żywności, napojów, nutraceutyków i kosmetyków."
       },
       "seeds": {
-        "title": "Kategoria nasion",
-        "desc": "Ekskluzywne, organiczne nasiona oleiste i odżywcze o najwyższej jakości eksportowej, oczyszczone, sortowane i pakowane pod absolutną kontrolą fitosanitarną."
+        "title": "Nasiona Spożywcze & Oleiste",
+        "desc": "Dharaaveda Global Exim oferuje nasiona jakości eksportowej pochodzące ze sprawdzonych gospodarstw w Indiach. Każda partia jest czyszczona maszynowo i Sortex, sortowana i pakowana zgodnie z normami higienicznymi, gwarantując czystość i zgodność z normami APEDA."
       },
       "dehydrated_veg": {
-        "title": "Dehydrated Vegetables",
-        "desc": "Premium quality dehydrated vegetables sourced from trusted Indian suppliers, carefully processed to preserve natural flavour, colour and aroma. Suitable for food manufacturers, HoReCa, wholesalers and international distributors."
+        "title": "Warzywa Odwodnione",
+        "desc": "Suszone warzywa najwyższej jakości od renomowanych indyjskich producentów. Zachowują naturalny smak, kolor i zapach. Znakomite dla przetwórstwa, HoReCa, dystrybutorów i sieci handlowych."
       },
       "dehydrated_fruits": {
-        "title": "Suszone Owoce",
-        "desc": "Wysokiej jakości, długie i plastry suszonych owoców, osłoniętych słońcem, zachowujących naturalne cukry, konsystencję i witaminy."
+        "title": "Owoce Odwodnione",
+        "desc": "Dharaaveda Global Exim oferuje wyselekcjonowane suszone owoce zachowujące swój unikalny profil smakowy, aromat i elastyczną konsystencję, o przedłużonym okresie przydatności do spożycia."
       },
-      "flakes": {
-        "title": "Kategoria Płatki",
-        "desc": "Płatki warzywne klasy przemysłowej i dla smakoszy, suszone równomiernie w celu szybkiego nawodnienia w wygodnych produktach spożywczych i suchych mieszankach."
+      "panchgavya": {
+        "title": "Produkty Panchgavya & Gomay",
+        "desc": "Dostawca i Eksporter Tradycyjnych Produktów Panchgavya & Gomay z Indii | ZEA • USA • Wielka Brytania • Singapur • Malezja\n\nDharaaveda Global Exim to wiodący wytwórca i eksporter autentycznych wyrobów Panchgavya i Gomay, w tym nawozów z obornika krowiego, bio-enzymów, kompostu Panchgavya, rzeźb Gomay, lampek Diya, polan do Havanu, Havan Samagri, kadzideł Dhoop, Sambrani, trociczek Agarbatti. Opakowania na zamówienie i dostawy eksportowe dla klientów na całym świecie."
       }
     },
     "items": {
+      /* ==================== 1. SPICES & SEASONINGS ==================== */
       "s-turmeric": {
-        "name": "Kurkuma w proszku",
-        "desc": "Kurkuma w proszku to najwyższej jakości przyprawa wytwarzana ze starannie wyselekcjonowanych kłączy kurkumy, oferująca żywy złotożółty kolor, bogaty aromat i autentyczny smak. Szeroko stosowany w zastosowaniach kulinarnych, farmaceutycznych, nutraceutycznych, kosmetycznych i ajurwedyjskich, jest przetwarzany higienicznie w celu spełnienia międzynarodowych standardów jakości.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Proszek z Kurkumy (Turmeric Powder)",
+        "desc": "Dharaaveda Global Exim oferuje proszek z indyjskiej kurkumy najwyższej jakości o różnych poziomach kurkuminy, idealny do zastosowań spożywczych, nutraceutycznych i farmaceutycznych.",
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Regiony upraw premium w Indiach",
-          "packaging": "Drobny proszek • Całe paluszki kurkumowe • Polerowane paluszki kurkumowe • Granulki kurkumy • Niestandardowe rozmiary oczek",
-          "purity": "Testowane w laboratorium NABL • Gwarancja jakości",
-          "grade": "Żywność • Farmaceutyki • Nutraceutyki • Kosmetyki • Ajurweda",
-          "minOrder": "500 kilogramów"
+          "origin": "Indie (Wyselekcjonowane regiony upraw kurkumy)",
+          "availableForms": ["Drobny Proszek", "Całe Kłącza (Fingers)", "Kłącza Polerowane", "Grys Kurkumowy", "Niestandardowy Rozmiar Mesh"],
+          "packaging": "Atestowane worki spożywcze 25 kg & 50 kg • Worki PP z wkładką PE • Worki papierowe Kraft • Dostawy masowe & Private Label",
+          "purity": "100% Organiczna & Certyfikat Analityczny COA (Kurkumina, Pestycydy, Metale Ciężkie, Aflatoksyny, Mikrobiologia, Wilgotność)",
+          "grade": "Standardowa (Kurkumina 3,5%+) • Premium Wysokokurcuminowa (Kurkumina 7%+)",
+          "minOrder": "100 Kilogramów"
+        },
+        "details": {
+          "about": "Nasz proszek z kurkumy jest wytwarzany z wyselekcjonowanych kłączy i przetwarzany w warunkach higienicznych w celu zachowania naturalnej barwy, aromatu i właściwości prozdrowotnych.",
+          "availableCurcuminGrades": "• Klasa Standardowa: Kurkumina 3,5%+\n• Klasa Premium Wysokokurcuminowa: Kurkumina 7%+\n(Dokładne parametry potwierdzone badaniem laboratoryjnym COA dla każdej partii)",
+          "qualityTesting": "W przypadku dostaw eksportowych badane są m.in.:\n• Zawartość kurkuminy\n• Pozostałości pestycydów\n• Metale ciężkie\n• Aflatoksyny\n• Parametry mikrobiologiczne\n• Wilgotność\n• Inne parametry zgodnie z normami kraju importera\nCertyfikaty COA i dokumentacja zgodności dostarczane z każdą partią.",
+          "benefitsHighCurcumin": "Kurkuma naturalnie zawiera kurkuminoidy, z kurkuminą jako głównym związkiem aktywnym. Odmiany o wysokiej zawartości kurkuminy zapewniają znacznie silniejsze działanie biologiczne.",
+          "gradeApplications": "• Kurkuma Standardowa (3,5%+): Przetwórstwo spożywcze, mieszanki przypraw, sosy, przekąski\n• Kurkuma Premium (7%+): Żywność funkcjonalna, suplementy diety i nutraceutyki"
         }
       },
       "s-redchilli": {
-        "name": "Czerwone chili w proszku",
-        "desc": "Nasze czerwone chili w proszku składa się ze starannie wyselekcjonowanych, najwyższej jakości suszonych czerwonych papryczek chili, oferujących żywy, naturalny czerwony kolor, bogaty aromat i zrównoważoną ostrość. Higienicznie przetwarzany w celu zachowania świeżości i smaku, idealnie nadaje się do przetwórstwa żywności, mieszanek przypraw, przypraw, sosów, żywności gotowej do spożycia i międzynarodowych rynków eksportowych.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Proszek z Czerwonego Chili (Red Chilli Powder)",
+        "desc": "Proszek z papryki chili Guntur Sannam o intensywnie czerwonym naturalnym zabarwieniu i regulowanej ostrości do zastosowań w kuchniach międzynarodowych.",
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Region Guntur w Indiach",
-          "packaging": "• Drobny proszek • Średnie mielenie • Grube mielenie • Niestandardowe rozmiary oczek",
-          "purity": "Najwyższa jakość eksportowa • Higieniczne przetwarzanie • Gwarancja jakości",
-          "grade": "• Przetwórstwo spożywcze • Mieszanki przypraw • Przyprawy • Sosy • Pikle • Żywność gotowa do spożycia",
-          "minOrder": "500 kilogramów"
+          "origin": "Region Guntur, Indie",
+          "availableForms": ["Drobny Proszek", "Średnie Mielenie", "Grube Mielenie", "Niestandardowy Rozmiar Mesh"],
+          "packaging": "Wielowarstwowe worki papierowe Kraft 25 kg • Opakowania hurtowe i detaliczne Private Label",
+          "purity": "Wolne od aflatoksyn & Brak syntetycznych barwników Sudan",
+          "grade": "Selekcja Kashmiri Jasnoczerwona",
+          "minOrder": "500 Kilogramów"
         }
       },
       "s-coriander": {
-        "name": "Kolendra w proszku",
-        "desc": "Nasza kolendra w proszku jest produkowana z najwyższej jakości nasion kolendry, zapewniając bogaty aromat, autentyczny smak i stałą jakość. Starannie przetwarzany w higienicznych warunkach, jest idealny dla producentów żywności, blenderów przypraw i odbiorców na całym świecie.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Proszek z Kolendry (Coriander Powder)",
+        "desc": "Nasz proszek z kolendry jest wytwarzany z wyselekcjonowanych ziaren o głębokim aromacie, autentycznym smaku i stabilnej jakości. Przetwarzany higienicznie, doskonały dla przetwórców żywności, producentów mieszanek i importerów.",
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Radżastan i Madhya Pradesh w Indiach",
-          "packaging": "Wielowarstwowe torby papierowe 25 kg • Drobny proszek • Gruby proszek • Całe nasiona kolendry",
-          "purity": "Eksportowa jakość premium • Przetworzone higienicznie",
-          "grade": "Klasa eksportowa • Czyszczenie maszynowe",
-          "minOrder": "500 kilogramów"
+          "origin": "Radżastan & Madhya Pradesh, Indie",
+          "availableForms": ["Drobny Proszek", "Gruby Proszek", "Całe Ziarna Kolendry"],
+          "packaging": "Wielowarstwowe worki papierowe Kraft 25 kg • Opakowania masowe i detaliczne",
+          "purity": "Jakość Eksportowa Premium • Higienicznie Przetwarzana",
+          "grade": "Klasa Eksportowa • Czyszczona Maszynowo",
+          "minOrder": "500 Kilogramów"
         }
       },
       "s-cumin": {
-        "name": "Kminek w proszku",
-        "desc": "Nasz kminek w proszku jest drobno zmielony ze starannie wyselekcjonowanych nasion kminku premium, zapewniając bogaty, ziemisty aromat, ciepły smak i naturalną świeżość. Higienicznie przetwarzany w celu zachowania autentycznego smaku i jakości, jest szeroko stosowany w mieszankach przypraw, przyprawach, przetwórstwie spożywczym i międzynarodowych rynkach eksportowych.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Proszek z Kminu Rzymskiego (Cumin Powder)",
+        "desc": "Nasz kmin rzymski jest drobno mielony z ziaren kminu najwyższej jakości, uwalniając ciepły, ziemisty aromat i naturalną świeżość. Powszechnie stosowany w mieszankach przypraw i gastronomii na całym świecie.",
+        "details": {
+          "applications": "• Przetwórstwo Spożywcze\n• Mieszanki Przypraw\n• Marynaty i Sosy\n• Dania Gotowe (RTE)\n• Zupy i Buliony\n• Przekąski"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Gujarat i Radżastan, Indie",
-          "packaging": "25 kg wielowarstwowe torby papierowe Kraft • Drobny proszek • Średnie rozdrobnienie • Niestandardowe rozmiary oczek",
-          "purity": "Eksportowa jakość premium • Przetworzone higienicznie",
-          "grade": "Przetwórstwo spożywcze • Mieszanki przypraw • Przyprawy • Żywność gotowa do spożycia • Sosy • Przekąski",
-          "minOrder": "500 kilogramów"
+          "origin": "Gudźarat & Radżastan, Indie",
+          "availableForms": ["Drobny Proszek", "Średnie Mielenie", "Niestandardowy Rozmiar Mesh"],
+          "packaging": "Wielowarstwowe worki Kraft 25 kg • Opakowania masowe i detaliczne",
+          "purity": "Jakość Eksportowa Premium • Higienicznie Przetwarzany",
+          "grade": "Klasa Eksportowa",
+          "minOrder": "100 Kilogramów"
         }
       },
       "s-blackpepper": {
-        "name": "Czarny Pieprz",
-        "desc": "Nasz czarny pieprz pochodzi ze starannie wyselekcjonowanych ziaren pieprzu premium, znanych ze swojego śmiałego aromatu, ostrej ostrości i bogatego smaku. Higienicznie przetworzony i o zapewnionej jakości, idealnie nadaje się do zastosowań kulinarnych, mieszanek przypraw, przetwórstwa spożywczego, farmaceutyków i międzynarodowych rynków eksportowych.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Czarny Pieprz (Black Pepper)",
+        "desc": "Nasz czarny pieprz pochodzi z najlepszych owoców pieprzowca, słynących z ostrego aromatu, wyrazistej piperynowej pikantności i głębokiego smaku. Do zastosowań kulinarnych, farmaceutycznych i eksportu.",
+        "details": {
+          "applications": "• Przetwórstwo Spożywcze\n• Mieszanki Przypraw\n• Marynaty i Sosy\n• Farmaceutyka\n• Nutraceutyki"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Kerala i Karnataka w Indiach",
-          "packaging": "Wielowarstwowe torby papierowe 25 kg • Pieprz czarny w całości • Pieprz czarny mielony • Pieprz czarny mielony • Grubo mielony",
-          "purity": "Testowane w laboratorium NABL • Wilgotność zgodna ze specyfikacją kupującego",
-          "grade": "Przetwórstwo spożywcze • Mieszanki przypraw • Przyprawy • Marynaty • Farmaceutyki • Nutraceutyki",
-          "minOrder": "500 kilogramów"
+          "origin": "Kerala & Karnataka, Indie",
+          "availableForms": ["Całe Ziarna", "Pieprz Łamany", "Pieprz Mielony", "Grube Mielenie"],
+          "packaging": "Worki papierowe Kraft 25 kg • Opakowania hurtowe i detaliczne",
+          "purity": "Badany w Laboratoriach NABL • Wilgotność Zgodna ze Specyfikacją",
+          "grade": "Klasa Eksportowa",
+          "minOrder": "100 Kilogramów"
         }
       },
       "s-cardamom": {
-        "name": "Kardamon",
-        "desc": "Nasz kardamon premium jest starannie pozyskiwany ze słynnych indyjskich regionów uprawy przypraw i oferuje bogaty aromat, charakterystyczny smak i żywy naturalny kolor. Higienicznie przetworzone i o zapewnionej jakości, idealnie nadaje się do zastosowań kulinarnych, piekarniczych, cukierniczych, napojów, farmaceutycznych i eksportowych.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Zielony Kardamon (Cardamom)",
+        "desc": "Wyselekcjonowany z renomowanych plantacji kardamonu w Indiach, charakteryzuje się intensywnym zapachem, wyrazistym korzennym smakiem i naturalną zieloną barwą kapsułek. Zastosowanie w cukiernictwie, napojach, farmacji i eksporcie.",
+        "details": {
+          "applications": "• Przetwórstwo Spożywcze\n• Mieszanki Przypraw\n• Piekarnictwo i Cukiernictwo\n• Napoje i Herbaty\n• Farmacja\n• Ajurweda"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
           "origin": "Idukki, Kerala, Indie",
-          "packaging": "Wielowarstwowe torby papierowe 25 kg • Cały zielony kardamon • Nasiona kardamonu • Kardamon w proszku",
-          "purity": "Eksportowa jakość premium • Przetworzone higienicznie",
-          "grade": "Przetwórstwo spożywcze • Mieszanki przypraw • Piekarnia • Słodycze • Napoje • Farmaceutyki • Ajurweda",
-          "minOrder": "200 kilogramów"
+          "availableForms": ["Całe Zielone Kapsułki", "Nasiona Kardamonu", "Proszek z Kardamonu"],
+          "packaging": "Wielowarstwowe worki Kraft 25 kg • Opakowania masowe i detaliczne",
+          "purity": "Jakość Eksportowa Premium • Higienicznie Przetwarzany",
+          "grade": "Wyselekcjonowany Duży Zielony Kardamon (Bold)",
+          "minOrder": "200 Kilogramów"
         }
       },
       "s-cloves": {
-        "name": "Goździki",
-        "desc": "Nasze najwyższej jakości goździki są starannie pozyskiwane ze względu na ich bogaty aromat, intensywny smak i naturalną zawartość olejku. Higienicznie przetworzone i o gwarantowanej jakości, idealnie nadają się do zastosowań kulinarnych, farmaceutycznych i eksportowych.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Goździki (Cloves)",
+        "desc": "Goździki premium wybrane ze względu na intensywny korzenny zapach, rozgrzewający smak i wysoką naturalną zawartość eugenolu. Higienicznie przetwarzane dla gastronomii, farmacji i handlu międzynarodowego.",
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Kerala i Tamil Nadu, Indie",
-          "packaging": "25 kg wielowarstwowe torby papierowe Kraft • Dostępne niestandardowe opakowania zbiorcze i detaliczne",
-          "purity": "Eksportowa jakość premium • Przetworzone higienicznie",
-          "grade": "Ręcznie wybrane całe goździki",
-          "minOrder": "200 kilogramów"
+          "origin": "Kerala & Tamilnadu, Indie",
+          "availableForms": ["Mielone Goździki", "Całe Pąki i Frakcje"],
+          "packaging": "Wielowarstwowe worki Kraft 25 kg • Opakowania masowe i detaliczne",
+          "purity": "Jakość Eksportowa Premium • Higienicznie Przetwarzane",
+          "grade": "Ręcznie Sortowane Całe Goździki",
+          "minOrder": "200 Kilogramów"
         }
       },
       "s-cinnamon": {
-        "name": "Cynamon",
-        "desc": "Słodkie kolce cynamonu typu cejlońskiego, zbierane w sposób zrównoważony, zawierające bardzo niską zawartość kumaryny i delikatną drzewną słodycz.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Cynamon (Cinnamon)",
+        "desc": "Cynamon premium z wyselekcjonowanych plantacji o naturalnie słodkawym aromacie, delikatnym korzennym smaku i najwyższej czystości. Doskonały do wyrobów piekarniczych, napojów, farmaceutyków i na rynki zagraniczne.",
+        "details": {
+          "applications": "• Przetwórstwo Spożywcze\n• Wyroby Cukiernicze i Piekarnicze\n• Napoje\n• Mieszanki Przyprawowe\n• Farmacja\n• Ajurweda"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Ghaty Zachodnie, Indie",
-          "packaging": "Worki papierowe wielowarstwowe Kraft (25 kg)",
-          "purity": "100% czysty, wolny od metali ciężkich",
-          "grade": "Wysokiej jakości pióra Alba",
-          "minOrder": "500 kilogramów"
+          "origin": "Kerala & Tamilnadu, Indie",
+          "availableForms": ["Całe Laski (Quills)", "Kawałki Kory", "Mielony Cynamon", "Chipsy Cynamonowe"],
+          "packaging": "Wielowarstwowe worki Kraft 25 kg • Opakowania hurtowe i detaliczne",
+          "purity": "Jakość Eksportowa Premium • Higienicznie Przetwarzany",
+          "grade": "Cienkie Laski Cynamonowe Klasy Alba",
+          "minOrder": "500 Kilogramów"
         }
       },
       "s-nutmeg": {
-        "name": "Gałka muszkatołowa",
-        "desc": "Nasza gałka muszkatołowa premium jest starannie pozyskiwana z wybranych regionów uprawy przypraw i oferuje bogaty aromat, ciepły smak i naturalną świeżość. Higienicznie przetworzony i o gwarantowanej jakości, idealnie nadaje się do zastosowań kulinarnych, piekarniczych, cukierniczych, farmaceutycznych i wellness.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Gałka Muszkatołowa (Nutmeg)",
+        "desc": "Nasiona gałki muszkatołowej pochodzące ze sprawdzonych upraw, odznaczające się głębokim, ciepłym korzennym aromatem i świeżością. Zastosowanie w kuchni, piekarnictwie, wyrobach czekoladowych i nutraceutykach.",
+        "details": {
+          "applications": "• Przetwórstwo Spożywcze\n• Piekarnictwo & Cukiernictwo\n• Napoje\n• Mieszanki Przypraw\n• Farmaceutyka\n• Ajurweda"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
           "origin": "Kerala, Indie",
-          "packaging": "Wielowarstwowe torby papierowe o pojemności 25 kg • Dostępne niestandardowe opakowania zbiorcze i detaliczne • Gałka muszkatołowa cała • Gałka muszkatołowa w proszku • Gałka muszkatołowa spękana",
-          "purity": "Eksportowa jakość premium • Przetworzone higienicznie",
-          "grade": "Przetwórstwo spożywcze • Piekarnia • Słodycze • Napoje • Mieszanki przyprawowe • Farmaceutyka • Ajurweda",
-          "minOrder": "500 kilogramów"
+          "availableForms": ["Całe Orzechy Gałki", "Mielona Gałka Muszkatołowa", "Gałka Łamana"],
+          "packaging": "Wielowarstwowe worki Kraft 25 kg • Opakowania masowe i detaliczne",
+          "purity": "Jakość Eksportowa Premium • Higienicznie Przetwarzana",
+          "grade": "Całe Orzechy Klasy Eksportowej",
+          "minOrder": "100 Kilogramów"
         }
       },
       "s-staranise": {
-        "name": "Anyż gwiaździsty",
-        "desc": "Anyż gwiaździsty to aromatyczna przyprawa klasy premium o charakterystycznym kształcie gwiazdy i słodkim, lukrecjowym smaku. Idealny do zastosowań kulinarnych, ziołowych, napojów, farmaceutycznych i olejków eterycznych, jest starannie pozyskiwany i przetwarzany, aby zapewnić wyjątkową jakość i świeżość.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Anyż Gwiazdkowaty (Star Anise)",
+        "desc": "Anyż gwiazdkowaty to aromatyczna przyprawa o charakterystycznym kształcie gwiazdy i słodkawym, lukrecjowym smaku. Niezastąpiony w daniach kuchni azjatyckiej, herbatach ziołowych, farmacji i ekstrakcji olejków.",
+        "details": {
+          "applications": "• Gastronomia\n• Mieszanki Przypraw\n• Preparaty Ziołowe\n• Napoje\n• Farmacja"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Arunachal Pradesh i północno-wschodnie Indie",
-          "packaging": "Wielowarstwowe torby papierowe o pojemności 25 kg • Dostępne niestandardowe opakowania zbiorcze i detaliczne • Całe • Połamane • Proszek",
-          "purity": "Eksportowa jakość premium • Przetworzone higienicznie",
-          "grade": "Kulinarne • Mieszanki przypraw • Produkty ziołowe • Napoje • Farmaceutyki",
-          "minOrder": "500 kilogramów"
+          "origin": "Arunachal Pradesh & Północno-Wschodnie Indie",
+          "availableForms": ["Całe Gwiazdki", "Łamane", "Proszek"],
+          "packaging": "Wielowarstwowe worki Kraft 25 kg • Opakowania hurtowe i detaliczne",
+          "purity": "Jakość Eksportowa Premium • Higienicznie Przetwarzany",
+          "grade": "Całe Gwiazdki Klasy Eksportowej",
+          "minOrder": "100 Kilogramów"
         }
       },
       "s-fennel": {
-        "name": "Nasiona kopru włoskiego",
-        "desc": "Nasze najwyższej jakości nasiona kopru włoskiego są starannie pozyskiwane z najlepszych regionów uprawy Indii i oferują naturalnie słodki aromat, orzeźwiający smak i żywy zielony kolor. Higienicznie przetworzone i o gwarantowanej jakości, idealnie nadają się do zastosowań kulinarnych, cukierniczych, napojów, farmaceutycznych i wellness.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Nasiona Kopru Włoskiego / Fenkułu (Fennel Seeds)",
+        "desc": "Nasiona fenkułu z wiodących indyjskich upraw o słodkim aromacie, anyżkowym posmaku i żywej zielonej barwie. Higienicznie oczyszczone do zastosowań spożywczych, cukierniczych, naparów i suplementów.",
+        "details": {
+          "applications": "• Przetwórstwo Spożywcze\n• Mieszanki Przypraw\n• Piekarnictwo & Cukiernictwo\n• Napoje & Napary\n• Produkty Ziołowe\n• Ajurweda"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Radżastan i Gujarat w Indiach",
-          "packaging": "Wielowarstwowe torby papierowe o pojemności 25 kg • Dostępne niestandardowe opakowania zbiorcze i detaliczne • Całe nasiona kopru włoskiego • Koper włoski w proszku • Zmiażdżony koper włoski",
-          "purity": "Eksportowa jakość premium • Przetworzone higienicznie",
-          "grade": "Przetwórstwo spożywcze • Mieszanki przypraw • Piekarnia • Wyroby cukiernicze • Napoje • Produkty ziołowe • Ajurweda",
-          "minOrder": "500 kilogramów"
+          "origin": "Radżastan & Gudźarat, Indie",
+          "availableForms": ["Całe Nasiona", "Proszek z Fenkułu", "Nasiona Kruszone"],
+          "packaging": "Wielowarstwowe worki Kraft 25 kg • Opakowania masowe i detaliczne",
+          "purity": "Jakość Eksportowa Premium • Higienicznie Przetwarzane",
+          "grade": "Zielone Nasiona Klasy Eksportowej",
+          "minOrder": "100 Kilogramów"
         }
       },
       "s-mustard": {
-        "name": "Nasiona gorczycy",
-        "desc": "Nasze najwyższej jakości Nasiona Gorczycy są starannie pozyskiwane z wiodących regionów uprawy Indii i oferują bogaty aromat, naturalną ostrość i najwyższą jakość. Higienicznie przetworzone i z gwarancją jakości.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Gorczyca (Mustard Seeds)",
+        "desc": "Wyselekcjonowane ziarna gorczycy charakteryzujące się wyrazistym, ostrym smakiem i wysoką zawartością oleju. Higienicznie sortowane, gwarantujące najwyższą czystość biologiczną.",
+        "details": {
+          "applications": "• Przetwórstwo Spożywcze\n• Mieszanki Przypraw\n• Marynaty i Przetwory\n• Musztardy i Sosy\n• Tłoczenie Oleju\n• Przyprawy Stołowe"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Radżastan i Uttar Pradesh, Indie",
-          "packaging": "Wielowarstwowe torby papierowe o pojemności 25 kg • Dostępne niestandardowe opakowania zbiorcze i detaliczne • Całe nasiona gorczycy • Proszek musztardowy • Musztarda kruszona",
-          "purity": "Eksportowa jakość premium • Przetworzone higienicznie",
-          "grade": "Przetwórstwo spożywcze • Mieszanki przypraw • Pikle • Przyprawy • Ekstrakcja oleju • Przyprawy",
-          "minOrder": "500 kilogramów"
+          "origin": "Radżastan & Uttar Pradesh, Indie",
+          "availableForms": ["Całe Ziarna Gorczycy", "Mączka Gorczycowa", "Gorczyca Kruszona"],
+          "packaging": "Wielowarstwowe worki Kraft 25 kg • Opakowania masowe i detaliczne",
+          "purity": "Jakość Eksportowa Premium • Higienicznie Przetwarzana",
+          "grade": "Całe Ziarna Klasy Eksportowej",
+          "minOrder": "100 Kilogramów"
         }
       },
       "s-bayleaves": {
-        "name": "Liście Bayowe",
-        "desc": "Nasze najwyższej jakości liście laurowe są starannie pozyskiwane z wybranych regionów uprawy i oferują charakterystyczny aromat, łagodny ziemisty smak i naturalną świeżość. Higienicznie przetworzone i o gwarantowanej jakości, idealnie nadają się do zastosowań kulinarnych, mieszanek przyprawowych, przetwórstwa spożywczego i międzynarodowych rynków eksportowych.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Indyjski Liść Laurowy / Tejpatta (Bay Leaves)",
+        "desc": "Liście laurowe Tejpatta z regionów podhimalajskich, oferujące głęboki korzenny aromat przypominający cynamon i goździki. Niezastąpione w daniach biryani, zupach, curry i wywarach.",
+        "details": {
+          "applications": "• Przetwórstwo Spożywcze\n• Mieszanki Przypraw\n• Zupy i Buliony\n• Sosy Curry\n• Dania Ryżowe / Biryani\n• Aromatyzowanie Żywności\n• Produkty Ziołowe"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Uttarakhand i Himachal Pradesh w Indiach",
-          "packaging": "Wielowarstwowe torby papierowe o pojemności 25 kg • Dostępne niestandardowe opakowania zbiorcze i detaliczne • Całe liście laurowe • Zmiażdżone liście laurowe • Proszek z liści laurowych",
-          "purity": "Eksportowa jakość premium • Przetworzone higienicznie",
-          "grade": "Przetwórstwo spożywcze • Mieszanki przypraw • Zupy • Curry • Potrawy z ryżu • Przyprawy • Produkty ziołowe",
-          "minOrder": "500 kilogramów"
+          "origin": "Uttarakhand & Himachal Pradesh, Indie",
+          "availableForms": ["Całe Liście", "Liście Kruszone", "Mielone Liście"],
+          "packaging": "Wielowarstwowe worki Kraft 25 kg • Opakowania masowe na zamówienie",
+          "purity": "Jakość Eksportowa Premium • Higienicznie Przetwarzane",
+          "grade": "Klasa Eksportowa",
+          "minOrder": "100 Kilogramów"
         }
       },
       "s-garammasala": {
-        "name": "Garama Masali",
-        "desc": "Nasza najwyższej jakości Garam Masala jest fachowo mieszana przy użyciu starannie dobranych całych przypraw, aby zapewnić bogaty aromat, zrównoważony smak i autentyczny smak. Higienicznie przetworzone i o gwarantowanej jakości, idealnie nadaje się do domowych kuchni, przetwórstwa spożywczego, restauracji i międzynarodowych rynków eksportowych.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Garam Masala",
+        "desc": "Garam Masala to mistrzowska kompozycja całych, prażonych przypraw korzennych tworząca ciepły, bogaty bukiet aromatyczny. Doskonała dla gastronomii, cateringu i przemysłowej produkcji dań gotowych.",
+        "details": {
+          "applications": "• Codzienne Gotowanie\n• Dania Curry\n• Sosy i Buliony\n• Marynaty do Mięs i Drobiu\n• Przekąski\n• Dania Gotowe (RTE)\n• Przetwórstwo Spożywcze"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
           "origin": "Indie",
-          "packaging": "Wielowarstwowe torby papierowe o pojemności 25 kg • Dostępne niestandardowe opakowania zbiorcze i detaliczne • Drobny proszek • Gruba mieszanka • Niestandardowe mieszanki przypraw",
-          "purity": "Eksportowa jakość premium • Przetworzone higienicznie",
-          "grade": "Gotowanie • Curry • Sosy sosowe • Marynaty • Przekąski • Żywność gotowa do spożycia • Przetwarzanie żywności",
-          "minOrder": "500 kilogramów"
+          "availableForms": ["Drobny Proszek", "Mieszanka Średnia", "Receptury Indywidualne"],
+          "packaging": "Wielowarstwowe worki Kraft 25 kg • Opakowania masowe i detaliczne",
+          "purity": "Jakość Eksportowa Premium • Higienicznie Przetwarzana",
+          "grade": "Mieszanka Przypraw Premium",
+          "minOrder": "100 Kilogramów"
         }
       },
       "s-mixedspice": {
-        "name": "Mieszane mieszanki przypraw",
-        "desc": "Nasze najwyższej jakości mieszanki przypraw są fachowo wykonane przy użyciu starannie dobranych przypraw, aby zapewnić spójny aromat, autentyczny smak i najwyższą jakość. Higienicznie przetworzone i o gwarantowanej jakości, są idealne dla producentów żywności, restauracji, marek detalicznych i międzynarodowych rynków eksportowych.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Mieszanki Przyprawowe (Mixed Spice Blends)",
+        "desc": "Nasze uniwersalne mieszanki przyprawowe są komponowane ze starannie dobranych składników, gwarantując powtarzalny profil smakowy dla przetwórstwa spożywczego, restauracji i marek własnych.",
+        "details": {
+          "applications": "• Przetwórstwo Spożywcze\n• Mieszanki Błyskawiczne\n• Panierki i Posypki\n• Marynaty\n• Przekąski\n• Sosy\n• Gastronomia & HoReCa"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
           "origin": "Indie",
-          "packaging": "Wielowarstwowe torby papierowe o pojemności 25 kg • Dostępne niestandardowe opakowania zbiorcze, detaliczne i z etykietami prywatnymi • Dostępne mieszanki: Garam Masala, Kitchen King, Chaat Masala, Pav Bhaji, Biryani, Sabzi, Sambar, Rasam, Tea, Kala, Kanda Lasun, Peri Peri, mieszanki niestandardowe",
-          "purity": "Eksportowa jakość premium • Przetworzone higienicznie",
-          "grade": "Przetwórstwo spożywcze • Mieszanki gotowe do gotowania • Przyprawy • Marynaty • Przekąski • Sosy • Restauracja i catering",
-          "minOrder": "500 kilogramów"
+          "availableForms": ["Drobny Proszek", "Mieszanki Grube", "Kompozycje na Zamówienie"],
+          "packaging": "Wielowarstwowe worki Kraft 25 kg • Opakowania masowe, detaliczne i Private Label",
+          "purity": "Jakość Eksportowa Premium • Higienicznie Przetwarzane",
+          "grade": "Mieszanka Przypraw Premium",
+          "minOrder": "100 Kilogramów"
         }
       },
+      "s-kalamasala": {
+        "name": "Kala Masala",
+        "desc": "Dharaaveda Kala Masala to tradycyjna maharashtryjska mieszanka przypraw z całych, wolno prażonych ziół i nasion. Charakteryzuje się głębokim ciemnym kolorem, dymno-orzechowym aromatem i zrównoważonym pikantnym smakiem bez jakichkolwiek wypełniaczy czy domieszek.",
+        "details": {
+          "applications": "• Tradycyjne curry i sosy z Maharashtry\n• Dania warzywne\n• Misal, usal & zunka\n• Vada pav & street food\n• Potrawy z ryżu i pulao\n• Dania z roślin strączkowych (Dal)\n• Kuchnie hotelowe i restauracyjne\n• Gotowe mieszanki kulinarne\n• Przemysłowa produkcja przypraw"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
+        "spec": {
+          "origin": "Indie – Maharashtra (Wiodące zagłębie przyprawowe)",
+          "availableForms": ["Drobny Proszek", "Średnie Mielenie", "Niestandardowy Rozmiar Mesh"],
+          "packaging": "Opakowania detaliczne i hurtowe: 20 g • 50 g • 100 g • 200 g • 250 g • 500 g • 1 kg • 5 kg • 10 kg • 20 kg • 25 kg",
+          "purity": "Czysta Tradycyjna Receptura • 100% Bez Wypełniaczy",
+          "grade": "Food Grade Premium • Jakość Eksportowa • Zastosowanie Przemysłowe",
+          "minOrder": "200 Kilogramów"
+        }
+      },
+
+      /* ==================== 2. DEHYDRATED VEGETABLE POWDERS ==================== */
       "vp-beetroot": {
-        "name": "Proszek z buraków",
-        "desc": "Nasz najwyższej jakości proszek z buraków wytwarzany jest ze starannie wyselekcjonowanych buraków, oferując żywy, naturalny kolor, bogaty smak i najwyższą jakość. Higienicznie przetwarzany w celu zachowania jego naturalnych właściwości, idealnie nadaje się do przetwórstwa żywności, napojów, piekarnictwa, nutraceutyków, zdrowej żywności i międzynarodowych rynków eksportowych.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Proszek z Buraka (Beetroot Powder)",
+        "desc": "Nasz proszek z czerwonego buraka powstaje z dorodnych warzyw, dając naturalną głęboką rubinową barwę, słodkawy smak i bogactwo składników odżywczych. Niezastąpiony w żywności funkcjonalnej, napojach, wypiekach, suplementach i jako naturalny barwnik.",
+        "details": {
+          "applications": "• Żywność Prozdrowotna\n• Napoje Funkcjonalne\n• Smoothie & Soki\n• Piekarnictwo & Cukiernictwo\n• Przetwórstwo Spożywcze\n• Nutraceutyki\n• Naturalny Czerwony Barwnik"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
           "origin": "Indie",
-          "packaging": "Wielowarstwowe torby papierowe o pojemności 25 kg • Dostępne niestandardowe opakowania zbiorcze i detaliczne • Drobny proszek • Niestandardowe rozmiary oczek",
-          "purity": "Eksportowa jakość premium • Przetworzone higienicznie",
-          "grade": "Zdrowa żywność • Napoje • Koktajle • Piekarnia • Przetwórstwo spożywcze • Nutraceutyki • Naturalny barwnik spożywczy",
-          "minOrder": "500 kilogramów"
+          "availableForms": ["Drobny Proszek", "Niestandardowy Rozmiar Mesh"],
+          "packaging": "Wielowarstwowe worki Kraft 25 kg • Opakowania masowe i detaliczne",
+          "purity": "Jakość Eksportowa Premium • Higienicznie Przetwarzany",
+          "grade": "Food Grade Premium",
+          "minOrder": "100 Kilogramów"
         }
       },
-      "vp-tomato": {
-        "name": "Proszek Pomidorowy",
-        "desc": "Drobny suszony rozpyłowo proszek z czerwonych pomidorów przygotowany z dojrzałych pomidorów organicznych, idealny do zup błyskawicznych, sosów i przetarć przyprawowych.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+      "vp-tomatopowder": {
+        "name": "Proszek Pomidorowy (Tomato Powder)",
+        "desc": "Najwyższej jakości proszek pomidorowy z dojrzałych w słońcu pomidorów, suszony w celu zachowania czerwonej barwy, wyrazistego smaku umami i świeżego aromatu. Niezbędny surowiec dla przetwórstwa spożywczego.",
+        "details": {
+          "applications": "• Zupy & Buliony\n• Sosy i Pasty Pomidorowe\n• Ketchup & Dipy\n• Przyprawy i Posypki\n• Przekąski i Chipsy\n• Produkty Błyskawiczne\n• Dania Gotowe (RTE)\n• Wypieki i Piekarnictwo\n• Suplementy Diety\n• Przetwórstwo Spożywcze"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Farmy Karnataka, Indie",
-          "packaging": "Beczki laminowane odporne na wilgoć (20kg)",
-          "purity": "100% czyste suszone warzywa, bez dodatków",
-          "grade": "Premium suszone rozpyłowo / mielone w niskiej temperaturze",
-          "minOrder": "500 kilogramów"
+          "origin": "Indie",
+          "availableForms": ["Drobny Proszek", "Niestandardowy Rozmiar Mesh"],
+          "packaging": "1 kg • 5 kg • 10 kg • 20 kg • 25 kg • Opakowania na zamówienie",
+          "purity": "100% Czysty Proszek Pomidorowy – Bez Sztucznych Barwników, Aromatów i Konserwantów.",
+          "grade": "Food Grade / Jakość Eksportowa",
+          "minOrder": "100 Kilogramów"
         }
       },
       "vp-potato": {
-        "name": "Proszek Ziemniaczany",
-        "desc": "Nasz najwyższej jakości proszek ziemniaczany jest produkowany ze starannie wyselekcjonowanych ziemniaków i oferuje gładką konsystencję, naturalny smak i doskonałą konsystencję. Higienicznie przetworzone i o gwarantowanej jakości, idealnie nadaje się do zup, sosów, przekąsek, produktów piekarniczych, przetwórstwa spożywczego i międzynarodowych rynków eksportowych.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Proszek Ziemniaczany (Potato Powder)",
+        "desc": "Proszek ziemniaczany wytwarzany ze starannie dobranych ziemniaków o jednolitej, aksamitnej konsystencji i naturalnym smaku. Higienicznie przetwarzany do zup, sosów, przekąsek, pieczywa i produktów instant.",
+        "details": {
+          "applications": "• Przetwórstwo Spożywcze\n• Zupy i Zagęszczacze Sosów\n• Przekąski i Chipsy\n• Piekarnictwo & Cukiernictwo\n• Mieszanki Błyskawiczne\n• Dania Gotowe"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
           "origin": "Indie",
-          "packaging": "Wielowarstwowe torby papierowe o pojemności 25 kg • Dostępne niestandardowe opakowania zbiorcze i detaliczne • Drobny proszek • Niestandardowe rozmiary oczek",
-          "purity": "Eksportowa jakość premium • Przetworzone higienicznie",
-          "grade": "Przetwórstwo spożywcze • Zupy • Sosy • Przekąski • Wypieki • Mieszanki błyskawiczne • Żywność gotowa do spożycia",
-          "minOrder": "500 kilogramów"
+          "availableForms": ["Drobny Proszek", "Niestandardowy Rozmiar Mesh"],
+          "packaging": "Wielowarstwowe worki Kraft 25 kg • Opakowania masowe i detaliczne",
+          "purity": "Jakość Eksportowa Premium • Higienicznie Przetwarzany",
+          "grade": "Food Grade Premium",
+          "minOrder": "100 Kilogramów"
         }
       },
       "vp-garlic": {
-        "name": "Czosnek w proszku",
-        "desc": "Nasz najwyższej jakości proszek czosnkowy wytwarzany jest ze starannie wyselekcjonowanych ząbków czosnku, zapewniając bogaty aromat, autentyczny smak i doskonałą konsystencję. Higienicznie przetworzony i o gwarantowanej jakości, idealnie nadaje się do przypraw, mieszanek przypraw, sosów, przekąsek, przetwórstwa spożywczego i międzynarodowych rynków eksportowych.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Proszek Czosnkowy (Garlic Powder)",
+        "desc": "Nasz proszek czosnkowy powstaje z wyselekcjonowanych ząbków czosnku, charakteryzując się intensywnym zapachem, pikantnym smakiem i idealną sypkością. Stosowany w posypkach, mieszankach przypraw, sosach i przekąskach.",
+        "details": {
+          "applications": "• Przetwórstwo Spożywcze\n• Przyprawy i Posypki\n• Mieszanki Przyprawowe\n• Sosy i Marynaty\n• Słone Przekąski\n• Dania Gotowe\n• Pieczywo Czosnkowe"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
           "origin": "Indie",
-          "packaging": "Wielowarstwowe torby papierowe o pojemności 25 kg • Dostępne niestandardowe opakowania zbiorcze i detaliczne • Drobny proszek • Gruby proszek • Niestandardowe rozmiary oczek",
-          "purity": "Eksportowa jakość premium • Przetworzone higienicznie",
-          "grade": "Przetwórstwo spożywcze • Przyprawy • Mieszanki przypraw • Sosy • Przekąski • Żywność gotowa do spożycia • Wypieki",
-          "minOrder": "500 kilogramów"
+          "availableForms": ["Drobny Proszek", "Gruby Proszek", "Niestandardowy Rozmiar Mesh"],
+          "packaging": "Wielowarstwowe worki Kraft 25 kg • Opakowania masowe i detaliczne",
+          "purity": "Jakość Eksportowa Premium • Higienicznie Przetwarzany",
+          "grade": "Food Grade Premium",
+          "minOrder": "100 Kilogramów"
         }
       },
       "vp-ginger": {
-        "name": "Imbir w proszku",
-        "desc": "Nasz najwyższej jakości proszek imbirowy wytwarzany jest ze starannie wyselekcjonowanych kłączy imbiru i oferuje bogaty aromat, ciepły smak i naturalną świeżość. Higienicznie przetworzony i zapewniający jakość, idealnie nadaje się do przetwórstwa żywności, napojów, piekarnictwa, nutraceutyków, mieszanek przypraw i międzynarodowych rynków eksportowych.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Proszek Imbirowy (Ginger Powder)",
+        "desc": "Proszek ze świeżych kłączy imbiru o ciepłym, pikantno-cytrusowym smaku i wyrazistym aromacie. Doskonały do napojów rozgrzewających, herbat, ciastek imbirowych, nutraceutyków i receptur ajurwedyjskich.",
+        "details": {
+          "applications": "• Przetwórstwo Spożywcze\n• Napoje & Herbaty Ziołowe\n• Pierniki & Ciasteczka Imbirowe\n• Mieszanki Przypraw\n• Marynaty i Sosy\n• Nutraceutyki\n• Ajurweda"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
           "origin": "Indie",
-          "packaging": "Wielowarstwowe torby papierowe o pojemności 25 kg • Dostępne niestandardowe opakowania zbiorcze i detaliczne • Drobny proszek • Gruby proszek • Niestandardowe rozmiary oczek",
-          "purity": "Eksportowa jakość premium • Przetworzone higienicznie",
-          "grade": "Przetwórstwo spożywcze • Napoje • Pieczywo • Mieszanki przypraw • Przyprawy • Nutraceutyki • Ajurweda",
-          "minOrder": "500 kilogramów"
+          "availableForms": ["Drobny Proszek", "Gruby Proszek", "Niestandardowy Rozmiar Mesh"],
+          "packaging": "Wielowarstwowe worki Kraft 25 kg • Opakowania masowe i detaliczne",
+          "purity": "Jakość Eksportowa Premium • Higienicznie Przetwarzany",
+          "grade": "Food Grade Premium",
+          "minOrder": "100 Kilogramów"
         }
       },
       "vp-onion": {
-        "name": "Proszek cebulowy",
-        "desc": "Nasz najwyższej jakości proszek cebulowy wytwarzany jest ze starannie wyselekcjonowanej cebuli, oferując bogaty aromat, autentyczny smak i doskonałą konsystencję. Higienicznie przetworzony i o gwarantowanej jakości, idealnie nadaje się do przypraw, mieszanek przypraw, zup, sosów, przekąsek, przetwórstwa spożywczego i międzynarodowych rynków eksportowych.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Proszek Cebulowy (Onion Powder)",
+        "desc": "Wytwarzany z dojrzałych cebul o naturalnie słodkawym i wyrazistym smaku. Łatwy w dozowaniu, niezbędny w zupach, sosach, przekąskach i gotowych mieszankach przyprawowych.",
+        "details": {
+          "applications": "• Przetwórstwo Spożywcze\n• Przyprawy i Posypki\n• Mieszanki Przyprawowe\n• Zupy i Buliony\n• Sosy i Dipy\n• Słone Przekąski\n• Dania Gotowe"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
           "origin": "Indie",
-          "packaging": "Wielowarstwowe torby papierowe o pojemności 25 kg • Dostępne niestandardowe opakowania zbiorcze i detaliczne • Drobny proszek • Gruby proszek • Niestandardowe rozmiary oczek",
-          "purity": "Eksportowa jakość premium • Przetworzone higienicznie",
-          "grade": "Przetwórstwo spożywcze • Przyprawy • Mieszanki przypraw • Zupy • Sosy • Przekąski • Żywność gotowa do spożycia",
-          "minOrder": "500 kilogramów"
+          "availableForms": ["Drobny Proszek", "Gruby Proszek", "Niestandardowy Rozmiar Mesh"],
+          "packaging": "Wielowarstwowe worki Kraft 25 kg • Opakowania masowe i detaliczne",
+          "purity": "Jakość Eksportowa Premium • Higienicznie Przetwarzany",
+          "grade": "Food Grade Premium",
+          "minOrder": "100 Kilogramów"
         }
       },
       "vp-spinach": {
-        "name": "Szpinak w proszku",
-        "desc": "Nasz szpinak w proszku jest produkowany ze starannie wyselekcjonowanych, świeżych liści szpinaku, które są delikatnie odwodnione i drobno zmielone, aby zachować ich naturalny zielony kolor, składniki odżywcze i świeży liściasty aromat. Bogaty w żelazo, błonnik pokarmowy, witaminy i naturalny chlorofil, jest szeroko stosowany w przemyśle spożywczym, nutraceutycznym, piekarniczym i zdrowej żywności.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Proszek ze Szpinaku (Spinach Powder)",
+        "desc": "Proszek ze świeżych liści szpinaku, wolno suszony w celu zachowania żywej zieleni, naturalnego żelaza, błonnika i chlorofilu. Bardzo popularny w zdrowej żywności, makaronach i nutraceutykach.",
+        "details": {
+          "applications": "• Nutraceutyki & Suplementy Diety\n• Smoothie & Napoje Funkcjonalne\n• Zupy i Zielone Sosy\n• Pieczywo & Wyroby Piekarnicze\n• Makarony, Noodle & Dania Gotowe\n• Mieszanki Przyprawowe\n• Produkty Błyskawiczne"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
           "origin": "Indie",
-          "packaging": "Wielowarstwowe torby papierowe 25 kg • Niestandardowe opakowania luzem i sprzedaż detaliczna • Drobny proszek • Niestandardowe rozmiary oczek (na żądanie)",
-          "purity": "Eksportowa jakość premium • Przetworzone higienicznie",
-          "grade": "Nutraceutyki • Koktajle i napoje • Zupy i sosy • Wyroby piekarnicze i cukiernicze • Makarony i kluski • Przyprawy",
-          "minOrder": "500 kilogramów"
+          "availableForms": ["Drobny Proszek", "Niestandardowy Rozmiar Mesh"],
+          "packaging": "Wielowarstwowe worki Kraft 25 kg • Opakowania masowe i detaliczne",
+          "purity": "Jakość Eksportowa Premium • Higienicznie Przetwarzany",
+          "grade": "Food Grade Premium",
+          "minOrder": "100 Kilogramów"
         }
       },
       "vp-carrot": {
-        "name": "Proszek marchewkowy",
-        "desc": "Nasz proszek marchewkowy produkowany jest ze starannie wyselekcjonowanych świeżych marchwi, które są higienicznie przetwarzane, delikatnie suszone i drobno mielone, aby zachować ich naturalny kolor, słodycz i wartość odżywczą. Bogaty w naturalny beta-karoten, jest szeroko stosowany w przemyśle spożywczym, napojów, nutraceutycznym i piekarniczym.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Proszek z Marchwi (Carrot Powder)",
+        "desc": "Proszek marchewkowy z dorodnych warzyw, delikatnie suszony, zachowujący pomarańczowy odcień, naturalną słodycz i wysoką zawartość beta-karotenu. Używany w żywności dla dzieci, napojach i wypiekach.",
+        "details": {
+          "applications": "• Suplementy Diety & Nutraceutyki\n• Zupy & Sosy\n• Wyroby Cukiernicze i Piekarnicze\n• Mieszanki Błyskawiczne\n• Odżywki dla Niemowląt\n• Smoothie & Napoje\n• Makarony & Przekąski\n• Dania Gotowe"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
           "origin": "Indie",
-          "packaging": "Wielowarstwowe torby papierowe o pojemności 25 kg • Dostępne niestandardowe opakowania zbiorcze i detaliczne • Drobny proszek • Niestandardowe rozmiary oczek",
-          "purity": "Eksportowa jakość premium • Przetworzone higienicznie",
-          "grade": "Suplementy zdrowotne • Zupy i sosy • Pieczywo i słodycze • Preparaty do żywienia niemowląt • Koktajle i napoje",
-          "minOrder": "500 kilogramów"
+          "availableForms": ["Drobny Proszek", "Niestandardowy Rozmiar Mesh"],
+          "packaging": "Wielowarstwowe worki Kraft 25 kg • Opakowania masowe i detaliczne",
+          "purity": "Jakość Eksportowa Premium • Higienicznie Przetwarzany",
+          "grade": "Food Grade Premium",
+          "minOrder": "100 Kilogramów"
         }
       },
       "vp-cabbage": {
-        "name": "Proszek z kapusty",
-        "desc": "Nasz proszek z kapusty jest produkowany ze starannie wyselekcjonowanej świeżej kapusty, która jest higienicznie przetwarzana, delikatnie suszona i drobno mielona, ​​aby zachować jej naturalny smak, kolor i wartość odżywczą. Jest szeroko stosowany w przetwórstwie żywności, mieszankach przyprawowych, zupach, posiłkach gotowych do spożycia i zastosowaniach związanych ze zdrową żywnością.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Proszek z Kapusty (Cabbage Powder)",
+        "desc": "Proszek z białej kapusty poddanej higienicznej dehydratacji, zachowujący charakterystyczny smak i składniki odżywcze. Zastosowanie w zupach instant, sosach i mieszankach warzywnych.",
+        "details": {
+          "applications": "• Zupy & Sosy\n• Mieszanki Przypraw i Buliony\n• Produkty Błyskawiczne\n• Dania Gotowe (RTE/RTC)\n• Wytrawne Wypieki Piekarnicze\n• Słone Przekąski\n• Żywność Funkcjonalna\n• Makarony i Noodle"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
           "origin": "Indie",
-          "packaging": "Wielowarstwowe torby papierowe o pojemności 25 kg • Dostępne niestandardowe opakowania zbiorcze i detaliczne • Drobny proszek • Niestandardowe rozmiary oczek",
-          "purity": "Eksportowa jakość premium • Przetworzone higienicznie",
-          "grade": "Zupy i sosy • Przyprawy i mieszanki przypraw • Mieszanki żywności błyskawicznej • Potrawy gotowe do spożycia • Wyroby piekarnicze • Przekąski",
-          "minOrder": "500 kilogramów"
+          "availableForms": ["Drobny Proszek", "Niestandardowy Rozmiar Mesh (na życzenie)"],
+          "packaging": "Wielowarstwowe worki Kraft 25 kg • Opakowania masowe i detaliczne",
+          "purity": "Jakość Eksportowa Premium • Higienicznie Przetwarzany",
+          "grade": "Food Grade Premium",
+          "minOrder": "100 Kilogramów"
         }
       },
       "vp-moringa": {
-        "name": "Podudzie w proszku",
-        "desc": "Nasz proszek do podudzia jest produkowany ze starannie wyselekcjonowanych świeżych podudzi (strąków Moringa), które są higienicznie przetwarzane, delikatnie suszone i drobno mielone, aby zachować ich naturalny smak, kolor i wartość odżywczą. Jest szeroko stosowany w przetwórstwie żywności, nutraceutykach, zdrowej żywności i przyprawach.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Proszek ze Strąków Moringi (Drumstick Pods Powder)",
+        "desc": "Wytwarzany z młodych, soczystych strąków moringi (drumsticks). Wolno suszony i mielony, bogaty w mikroelementy i minerały. Stosowany w zupach i suplementach diety.",
+        "details": {
+          "applications": "• Zupy & Sosy\n• Mieszanki Przyprawowe\n• Produkty Błyskawiczne\n• Dania Gotowe\n• Wyroby Piekarnicze\n• Wytrawne Przekąski\n• Formuły Żywności Funkcjonalnej"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
           "origin": "Indie",
-          "packaging": "Wielowarstwowe torby papierowe o pojemności 25 kg • Dostępne niestandardowe opakowania zbiorcze i detaliczne • Drobny proszek • Niestandardowe rozmiary oczek",
-          "purity": "Eksportowa jakość premium • Przetworzone higienicznie",
-          "grade": "Nutraceutyki i zdrowa żywność • Zupy i sosy • Mieszanki żywności błyskawicznej • Przyprawy i mieszanki przypraw • Żywność gotowa do spożycia",
-          "minOrder": "500 kilogramów"
+          "availableForms": ["Drobny Proszek", "Niestandardowy Rozmiar Mesh (na życzenie)"],
+          "packaging": "Wielowarstwowe worki Kraft 25 kg • Opakowania masowe i detaliczne",
+          "purity": "Jakość Eksportowa Premium • Higienicznie Przetwarzany",
+          "grade": "Food Grade Premium",
+          "minOrder": "100 Kilogramów"
         }
       },
       "vp-greenchilli": {
-        "name": "Zielone chilli w proszku",
-        "desc": "Nasze zielone chili w proszku produkowane jest ze starannie wyselekcjonowanych świeżych zielonych papryczek chili, które są higienicznie przetwarzane, delikatnie suszone i drobno mielone, aby zachować ich naturalną ostrość, żywy zielony kolor i świeży aromat. Jest szeroko stosowany w przemyśle przetwórstwa spożywczego, przypraw, przekąsek i żywności gotowej do spożycia.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Proszek z Zielonego Chili (Green Chilli Powder)",
+        "desc": "Proszek z zielonych papryczek chili suszonych w niskiej temperaturze w celu zachowania ostrego, świeżego smaku, żywej zieleni i wyrazistego aromatu. Idealny do posypek i dań gotowych.",
+        "details": {
+          "applications": "• Zupy & Sosy\n• Przyprawy i Posypki\n• Mieszanki Błyskawiczne\n• Dania Gotowe\n• Wytrawne Przekąski\n• Produkcja Chipsów i Snacków\n• Dania Mrożone"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
           "origin": "Indie",
-          "packaging": "Wielowarstwowe torby papierowe o pojemności 25 kg • Dostępne niestandardowe opakowania zbiorcze i detaliczne • Drobny proszek • Niestandardowe rozmiary oczek",
-          "purity": "Eksportowa jakość premium • Przetworzone higienicznie",
-          "grade": "Mieszanki przypraw i przypraw • Produkcja przekąsek • Mieszanki żywności błyskawicznej • Zupy i sosy • Przetwory marynowane",
-          "minOrder": "500 kilogramów"
+          "availableForms": ["Drobny Proszek", "Niestandardowy Rozmiar Mesh (na życzenie)"],
+          "packaging": "Wielowarstwowe worki Kraft 25 kg • Opakowania masowe i detaliczne",
+          "purity": "Jakość Eksportowa Premium • Higienicznie Przetwarzany",
+          "grade": "Food Grade Premium",
+          "minOrder": "100 Kilogramów"
         }
       },
       "vp-corianderleaf": {
-        "name": "Proszek z liści kolendry",
-        "desc": "Nasz proszek z liści kolendry jest produkowany ze starannie wyselekcjonowanych świeżych liści kolendry (kolendry), które są higienicznie przetwarzane, delikatnie suszone i drobno mielone, aby zachować ich naturalny zielony kolor, świeży aromat i wartość odżywczą. Jest szeroko stosowany w mieszankach przyprawowych, zupach, sosach, produktach gotowych do spożycia i różnych zastosowaniach kulinarnych.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Proszek z Liści Kolendry (Coriander Leaf Powder)",
+        "desc": "Proszek z liści świeżej kolendry (cilantro) suszony delikatnie w celu zatrzymania świeżego, ziołowego aromatu i zielonego koloru. Znakomity do sosów, zup i dań kuchni świata.",
+        "details": {
+          "applications": "• Zupy & Sosy\n• Mieszanki Przyprawowe\n• Żywność Błyskawiczna\n• Dania Gotowe\n• Wytrawne Przekąski\n• Marynaty i Dressingi\n• Przemysł Spożywczy"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
           "origin": "Indie",
-          "packaging": "Wielowarstwowe torby papierowe o pojemności 25 kg • Dostępne niestandardowe opakowania zbiorcze i detaliczne • Drobny proszek • Niestandardowe rozmiary oczek",
-          "purity": "Eksportowa jakość premium • Przetworzone higienicznie",
-          "grade": "Przyprawy i mieszanki przypraw • Zupy i sosy • Mieszanki żywności błyskawicznej • Żywność gotowa do spożycia • Przekąski i produkty pikantne",
-          "minOrder": "500 kilogramów"
+          "availableForms": ["Drobny Proszek", "Niestandardowy Rozmiar Mesh (na życzenie)"],
+          "packaging": "Wielowarstwowe worki Kraft 25 kg • Opakowania masowe i detaliczne",
+          "purity": "Jakość Eksportowa Premium • Higienicznie Przetwarzany",
+          "grade": "Food Grade Premium",
+          "minOrder": "100 Kilogramów"
         }
       },
-      "vp-mint": {
-        "name": "Proszek miętowy",
-        "desc": "Suszony proszek miętowy o wysokiej czystości, mielony zgodnie ze standardami mikrosiatek, zapewniający szybką rozpuszczalność i dyspersję smaku.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+      "vp-mintpowder": {
+        "name": "Proszek z Liści Mięty (Mint Powder)",
+        "desc": "Dharaaveda Mint Powder powstaje ze starannie suszonych liści mięty, dając orzeźwiający aromat, chłodzący posmak i właściwości prozdrowotne. Idealny do napojów, herbat, sosów chutney i nutraceutyków.",
+        "details": {
+          "applications": "• Przyprawy Spożywcze\n• Mieszanki Ziołowe\n• Napoje Orzeźwiające\n• Herbaty Ziołowe\n• Sosy Chutney\n• Dressing i Dipy\n• Przekąski\n• Cukiernictwo & Piekarnictwo\n• Formuły Nutraceutyczne"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Maharasztra, Indie",
-          "packaging": "Beczki laminowane odporne na wilgoć (20kg)",
-          "purity": "100% czyste suszone warzywa, bez dodatków",
-          "grade": "Premium suszone rozpyłowo / mielone w niskiej temperaturze",
-          "minOrder": "500 kilogramów"
+          "origin": "Indie",
+          "availableForms": ["Drobny Proszek", "Średnie Mielenie", "Niestandardowy Rozmiar Mesh"],
+          "packaging": "100 g • 250 g • 500 g • 1 kg • 10 kg • 20 kg • 25 kg • Opakowania na zamówienie",
+          "purity": "100% Czysty Proszek Miętowy – Bez Sztucznych Barwników, Aromatów i Konserwantów.",
+          "grade": "Food Grade / Jakość Eksportowa",
+          "minOrder": "100 Kilogramów"
         }
       },
+      /* ==================== 3. DEHYDRATED FRUIT POWDERS ==================== */
       "fp-banana": {
-        "name": "Proszek bananowy",
-        "desc": "Nasz proszek bananowy jest produkowany ze starannie wyselekcjonowanych dojrzałych bananów, które są higienicznie przetwarzane, delikatnie suszone i drobno mielone, aby zachować ich naturalną słodycz, aromat i wartość odżywczą. Jest szeroko stosowany w przemyśle spożywczym, napojów, piekarniczym, nutraceutycznym i żywieniu niemowląt.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Proszek Bananowy (Banana Powder)",
+        "desc": "Nasz proszek bananowy powstaje z dojrzałych bananów poddanych higienicznemu suszeniu i drobnemu mieleniu. Zachowuje naturalną słodycz, charakterystyczny aromat i wartość odżywczą. Znakomity w cukiernictwie, napojach, żywności dla niemowląt i nutraceutykach.",
+        "details": {
+          "applications": "• Suplementy Diety & Nutraceutyki\n• Żywność dla Niemowląt & Małych Dzieci\n• Smoothie & Napoje Funkcjonalne\n• Piekarnictwo, Ciasta & Ciastka\n• Nabiał, Jogurty & Lody\n• Mieszanki Błyskawiczne\n• Płatki Śniadaniowe & Musli\n• Przetwórstwo Spożywcze"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
           "origin": "Indie",
-          "packaging": "Wielowarstwowe torby papierowe o pojemności 25 kg • Dostępne niestandardowe opakowania zbiorcze i detaliczne • Drobny proszek • Niestandardowe rozmiary oczek",
-          "purity": "Eksportowa jakość premium • Przetworzone higienicznie",
-          "grade": "Suplementy zdrowotne • Żywność dla niemowląt i żywienie niemowląt • Koktajle i napoje • Wyroby piekarnicze i cukiernicze • Produkty mleczne • Mieszanki żywności błyskawicznej",
-          "minOrder": "500 kilogramów"
+          "availableForms": ["Drobny Proszek", "Niestandardowy Rozmiar Mesh (na życzenie)"],
+          "packaging": "Wielowarstwowe worki Kraft 25 kg • Opakowania masowe i detaliczne",
+          "purity": "Jakość Eksportowa Premium • Higienicznie Przetwarzany",
+          "grade": "Food Grade Premium",
+          "minOrder": "100 Kilogramów"
         }
       },
       "fp-mango": {
-        "name": "Mango w proszku",
-        "desc": "Nasz proszek z mango jest produkowany ze starannie wyselekcjonowanych, najwyższej jakości mango, które są higienicznie przetwarzane, delikatnie suszone i drobno mielone, aby zachować ich naturalną słodycz, tropikalny aromat, żywy kolor i wartość odżywczą. Jest szeroko stosowany w przemyśle spożywczym, napojów, piekarniczym, cukierniczym i nutraceutycznym.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Proszek z Mango (Mango Powder)",
+        "desc": "Nasz proszek z mango wytwarzany jest z najlepszych dojrzałych owoców indyjskiego mango. Wolno suszony, zachowuje naturalną słodycz, urzekający tropikalny aromat, złocisty odcień i witaminy.",
+        "details": {
+          "applications": "• Napoje Owocowe & Smoothie\n• Cukiernictwo & Piekarnictwo\n• Lody & Desery Mleczne\n• Suplementy Diety & Nutraceutyki\n• Mieszanki Błyskawiczne\n• Dania Gotowe & Puddingi\n• Płatki Śniadaniowe\n• Przetwórstwo Spożywcze"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Sady Ratnagiri, Indie",
-          "packaging": "Wkładki z folii aluminiowej próżniowej w kartonach zbiorczych • Drobny proszek • Niestandardowe rozmiary oczek",
-          "purity": "Suszony rozpyłowo ze 100% organicznej pulpy owocowej",
-          "grade": "Mieszanki napojów i smoothie • Pieczywo i słodycze • Produkty mleczne i lody • Suplementy zdrowotne • Mieszanki żywności błyskawicznej",
-          "minOrder": "500 kilogramów"
-        }
-      },
-      "fp-guava": {
-        "name": "Gujawa w proszku",
-        "desc": "Nasz proszek z gujawy produkowany jest ze starannie wyselekcjonowanych, dojrzałych gujaw, które są higienicznie przetwarzane i suszone rozpyłowo, aby zachować ich naturalny tropikalny smak, aromat, kolor i wartość odżywczą. Bogaty w naturalną witaminę C i błonnik pokarmowy, jest szeroko stosowany w żywności, napojach, nutraceutykach, nabiału i słodyczach.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
-        "spec": {
-          "origin": "Indie (Maharasztra, Uttar Pradesh i Andhra Pradesh)",
-          "packaging": "Wielowarstwowe torby papierowe o pojemności 25 kg z wkładką polietylenową do kontaktu z żywnością • Opakowania próżniowe z folii aluminiowej do eksportu masowego • Niestandardowe opakowania luzem i sprzedaż detaliczna",
-          "purity": "100% czystego proszku z owoców gujawy • Bez sztucznych barwników • Bez konserwantów • Bez dodatku cukru",
-          "grade": "Napoje i koktajle • Suplementy zdrowotne • Piekarnia i słodycze • Produkty mleczne • Mieszanki żywności błyskawicznej",
-          "minOrder": "500 kilogramów"
-        }
-      },
-      "fp-pomegranate": {
-        "name": "Granat w proszku",
-        "desc": "Nasz proszek z granatów jest produkowany ze starannie wyselekcjonowanych, dojrzałych granatów, które są higienicznie przetwarzane i suszone rozpyłowo, aby zachować ich naturalny rubinowoczerwony kolor, owocowy smak i wartość odżywczą. Bogaty w naturalne przeciwutleniacze, polifenole i witaminę C, jest szeroko stosowany w przemyśle spożywczym, napojów, nutraceutyków i żywności funkcjonalnej.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
-        "spec": {
-          "origin": "Indie (Maharasztra, Karnataka i Gujarat)",
-          "packaging": "Wielowarstwowe torby papierowe o pojemności 25 kg z wkładką polietylenową do kontaktu z żywnością • Opakowania próżniowe z folii aluminiowej do eksportu masowego • Niestandardowe opakowania luzem i sprzedaż detaliczna",
-          "purity": "100% czysty proszek z granatu • Bez sztucznych barwników • Bez konserwantów • Bez dodatku cukru",
-          "grade": "Suplementy zdrowotne • Napoje funkcjonalne i koktajle • Piekarnia i słodycze • Produkty mleczne i lody • Mieszanki żywności instant",
-          "minOrder": "500 kilogramów"
+          "origin": "Plantacje w Ratnagiri i Południowych Indiach",
+          "availableForms": ["Drobny Proszek", "Niestandardowy Rozmiar Mesh (na życzenie)"],
+          "packaging": "Barierowe worki aluminiowe w kartonach zbiorczych",
+          "purity": "Suszony rozpyłowo ze 100% organicznego puree z mango",
+          "grade": "Klasa Spożywcza i Napojowa Grade A",
+          "minOrder": "100 Kilogramów"
         }
       },
       "fp-pineapple": {
-        "name": "Proszek ananasowy",
-        "desc": "Nasz proszek ananasowy jest produkowany ze starannie wyselekcjonowanych, dojrzałych ananasów, które są higienicznie przetwarzane i suszone rozpyłowo, aby zachować ich naturalny tropikalny smak, aromat, złoty kolor i wartość odżywczą. Naturalnie bogaty w witaminę C i bromelinę, jest szeroko stosowany w przemyśle spożywczym, napojów, nutraceutycznym, piekarniczym i cukierniczym.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Proszek Ananasowy (Pineapple Powder)",
+        "desc": "Wytwarzany z soczystych, dojrzałych ananasów, suszony rozpyłowo w celu zachowania słodko-kwaśnego tropikalnego smaku, świeżego aromatu i złotej barwy. Bogaty w naturalną witaminę C i enzym bromelainę.",
+        "details": {
+          "applications": "• Napoje Owocowe & Smoothie\n• Suplementy Diety & Nutraceutyki\n• Piekarnictwo & Cukiernictwo\n• Nabiał & Lody\n• Mieszanki Błyskawiczne\n• Desery Owocowe\n• Płatki Śniadaniowe\n• Przemysł Spożywczy"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Indie (Kerala, Assam, Bengal Zachodni i Tripura)",
-          "packaging": "Wielowarstwowe torby papierowe o pojemności 25 kg z wkładką polietylenową do kontaktu z żywnością • Opakowania próżniowe z folii aluminiowej do eksportu masowego • Niestandardowe opakowania luzem i sprzedaż detaliczna",
-          "purity": "100% czysty proszek z owoców ananasa • Bez sztucznych barwników • Bez konserwantów • Bez dodatku cukru",
-          "grade": "Napoje i koktajle • Suplementy zdrowotne • Piekarnia i słodycze • Produkty mleczne i lody • Mieszanki żywności instant",
-          "minOrder": "500 kilogramów"
+          "origin": "Kerala & Północno-Wschodnie Indie",
+          "availableForms": ["Drobny Proszek Spray-Dried", "Liofilizowany Freeze-Dried (na życzenie)", "Niestandardowy Rozmiar Mesh"],
+          "packaging": "Wielowarstwowe worki Kraft 25 kg z wkładką PE • Hermetyczne worki aluminiowe dla eksportu • Opakowania na zamówienie",
+          "purity": "100% Czysty Proszek Ananasowy • Bez Barwników • Bez Konserwantów • Bez Dodatku Cukru",
+          "grade": "Food & Beverage Grade Premium",
+          "minOrder": "100 Kilogramów"
         }
       },
       "fp-papaya": {
-        "name": "Proszek z papai",
-        "desc": "Najwyższej jakości suszony proszek z papai, wyprodukowany ze starannie wyselekcjonowanej, dojrzałej papai. Owoce są higienicznie przetwarzane i drobno sproszkowane, aby zachować naturalny kolor, smak, aromat i właściwości odżywcze.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Proszek z Papai (Papaya Powder)",
+        "desc": "Odwodniony proszek z papai najwyższej jakości, wytwarzany z dojrzałych owoców. Zachowuje naturalną pomarańczową barwę, łagodną słodycz, przyjemny aromat i właściwości enzymatyczne papainy.",
+        "details": {
+          "applications": "• Formuły Spożywcze & Napoje\n• Smoothie, Shake'i Mleczne & Koktajle\n• Piekarnictwo & Cukiernictwo\n• Desery & Kremy Błyskawiczne\n• Sosy, Marynaty & Mieszanki Przypraw\n• Żywność Funkcjonalna & Nutraceutyki\n• Przemysłowe Składniki Spożywcze"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
           "origin": "Indie",
-          "packaging": "100 g / 250 g / 500 g / 1 kg torebki detaliczne • 5 kg / 10 kg / 20 kg / 25 kg opakowania zbiorcze • Woreczki laminowane do kontaktu z żywnością • Torby z papieru kraftowego z wewnętrzną wyściółką do kontaktu z żywnością",
-          "purity": "100% proszku z papai – bez sztucznych barwników, aromatów i konserwantów",
-          "grade": "Klasa spożywcza / klasa eksportowa (dostępne niestandardowe specyfikacje)",
-          "minOrder": "500 kilogramów"
+          "availableForms": ["Drobny Proszek", "Niestandardowe Wielkości Cząstek", "Dostawy Masowe / Private Label"],
+          "packaging": "• Opakowania detaliczne 100 g / 250 g / 500 g / 1 kg • Opakowania masowe 5 kg / 10 kg / 20 kg / 25 kg • Worki laminowane spożywcze",
+          "purity": "100% Czysty Proszek z Papai • Bez Sztucznych Barwników i Konserwantów",
+          "grade": "Food Grade / Jakość Eksportowa",
+          "minOrder": "100 Kilogramów"
         }
       },
-      "fp-apple": {
-        "name": "Proszek jabłkowy",
-        "desc": "Najwyższej jakości suszony proszek jabłkowy wykonany ze starannie wyselekcjonowanych świeżych jabłek. Jabłka są higienicznie przetwarzane i drobno sproszkowane, aby zachować naturalny owocowy smak, aromat i charakterystyczny jabłkowy smak. Nadaje się do zastosowań w żywności, napojach, piekarnictwie i nutraceutykach.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+      "fp-guava": {
+        "name": "Proszek z Guawy (Guava Powder)",
+        "desc": "Proszek z guawy produkowany z dojrzałych owoców suszonych rozpyłowo. Zachowuje charakterystyczny tropikalny bukiet, urzekający zapach i wartości odżywcze. Wyjątkowo bogaty w naturalną witaminę C i błonnik.",
+        "details": {
+          "applications": "• Napoje Owocowe & Smoothie\n• Suplementy Diety & Nutraceutyki\n• Piekarnictwo & Cukiernictwo\n• Nabiał & Lody\n• Mieszanki Błyskawiczne\n• Desery Owocowe\n• Płatki Śniadaniowe\n• Żywność Funkcjonalna"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Indie",
-          "packaging": "100 g / 250 g / 500 g / 1 kg torebki detaliczne • 5 kg / 10 kg / 20 kg / 25 kg opakowania zbiorcze • Woreczki laminowane do kontaktu z żywnością • Torby z papieru kraftowego z wewnętrzną wyściółką do kontaktu z żywnością",
-          "purity": "100% proszek jabłkowy – bez sztucznych barwników, aromatów i konserwantów",
-          "grade": "Klasa spożywcza / klasa eksportowa (dostępne niestandardowe specyfikacje)",
-          "minOrder": "500 kilogramów"
+          "origin": "Indie (Maharashtra & Andhra Pradesh)",
+          "availableForms": ["Drobny Proszek Spray-Dried", "Liofilizowany Freeze-Dried (na życzenie)", "Niestandardowy Rozmiar Mesh"],
+          "packaging": "Wielowarstwowe worki Kraft 25 kg z wkładką PE • Hermetyczne worki aluminiowe • Opakowania masowe i detaliczne",
+          "purity": "100% Czysty Proszek z Guawy • Bez Barwników • Bez Konserwantów • Bez Cukru",
+          "grade": "Food & Beverage Grade Premium",
+          "minOrder": "500 Kilogramów"
         }
       },
-      "fp-orange": {
-        "name": "Pomarańczowy proszek",
-        "desc": "Najwyższej jakości suszony proszek pomarańczowy wykonany ze starannie wyselekcjonowanych świeżych pomarańczy. Owoce są higienicznie przetwarzane i drobno sproszkowane, aby zachować naturalny cytrusowy smak, aromat i charakterystyczny pomarańczowy smak. Nadaje się do zastosowań w żywności, napojach, piekarnictwie, słodyczach i nutraceutykach.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+      "fp-pomegranate": {
+        "name": "Proszek z Granatu (Pomegranate Powder)",
+        "desc": "Wytwarzany z dojrzałych owoców granatu, suszony rozpyłowo w celu zachowania rubinowej barwy, orzeźwiającej słodko-cierpkiej nuty i bogactwa polifenoli, przeciwutleniaczy oraz witaminy C.",
+        "details": {
+          "applications": "• Napoje Owocowe & Smoothie\n• Suplementy Diety & Nutraceutyki\n• Piekarnictwo & Cukiernictwo\n• Przetwory Mleczne & Lody\n• Mieszanki Błyskawiczne\n• Desery na Bazie Owoców\n• Płatki Śniadaniowe\n• Przemysł Przetwórczy"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Indie",
-          "packaging": "100 g / 250 g / 500 g / 1 kg torebki detaliczne • 5 kg / 10 kg / 20 kg / 25 kg opakowania zbiorcze • Woreczki laminowane do kontaktu z żywnością • Torby z papieru kraftowego z wewnętrzną wyściółką do kontaktu z żywnością",
-          "purity": "100% proszek pomarańczowy – wolny od sztucznych barwników, aromatów i konserwantów",
-          "grade": "Klasa spożywcza / klasa eksportowa (dostępne niestandardowe specyfikacje)",
-          "minOrder": "500 kilogramów"
-        }
-      },
-      "fp-lemon": {
-        "name": "Proszek cytrynowy",
-        "desc": "Najwyższej jakości suszony proszek cytrynowy wykonany ze starannie wyselekcjonowanych świeżych cytryn. Cytryny są przetwarzane higienicznie i drobno sproszkowane, aby zachować charakterystyczny cytrusowy smak, aromat i naturalną cierpkość. Nadaje się do zastosowań związanych z żywnością, napojami, pieczywem, przyprawami i nutraceutykami.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
-        "spec": {
-          "origin": "Indie",
-          "packaging": "100 g / 250 g / 500 g / 1 kg torebki detaliczne • 5 kg / 10 kg / 20 kg / 25 kg opakowania zbiorcze • Woreczki laminowane do kontaktu z żywnością • Torby z papieru kraftowego z wewnętrzną wyściółką do kontaktu z żywnością",
-          "purity": "100% proszek cytrynowy – bez sztucznych barwników, aromatów i konserwantów",
-          "grade": "Klasa spożywcza / klasa eksportowa (dostępne niestandardowe specyfikacje)",
-          "minOrder": "500 kilogramów"
-        }
-      },
-      "fp-strawberry": {
-        "name": "Proszek truskawkowy",
-        "desc": "Najwyższej jakości suszony proszek truskawkowy wykonany ze starannie wyselekcjonowanych świeżych truskawek. Owoce są higienicznie przetwarzane i drobno sproszkowane, aby zachować charakterystyczny truskawkowy smak, aromat, kolor i naturalny owocowy smak.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
-        "spec": {
-          "origin": "Indie",
-          "packaging": "100 g / 250 g / 500 g / 1 kg torebki detaliczne • 5 kg / 10 kg / 20 kg / 25 kg opakowania zbiorcze • Woreczki laminowane do kontaktu z żywnością • Torby z papieru kraftowego z wewnętrzną wyściółką do kontaktu z żywnością",
-          "purity": "100% proszek truskawkowy – bez sztucznych barwników, aromatów i konserwantów",
-          "grade": "Klasa spożywcza / klasa eksportowa (dostępne niestandardowe specyfikacje)",
-          "minOrder": "500 kilogramów"
+          "origin": "Indie (Maharashtra & Gujarat)",
+          "availableForms": ["Drobny Proszek Spray-Dried", "Liofilizowany Freeze-Dried (na życzenie)", "Niestandardowy Rozmiar Mesh"],
+          "packaging": "Wielowarstwowe worki Kraft 25 kg z wkładką PE • Hermetyczne worki aluminiowe • Opakowania masowe i detaliczne",
+          "purity": "100% Czysty Proszek z Granatu • Bez Barwników • Bez Konserwantów • Bez Dodatku Cukru",
+          "grade": "Food & Beverage Grade Premium",
+          "minOrder": "100 Kilogramów"
         }
       },
       "fp-amla": {
-        "name": "Amla w proszku",
-        "desc": "Najwyższej jakości suszony proszek Amla (proszek z indyjskiego agrestu) wykonany ze starannie wyselekcjonowanych świeżych owoców amli. Owoce są higienicznie przetwarzane i drobno sproszkowane, aby zachować naturalny kolor, charakterystyczny pikantny smak, aromat i cenne właściwości odżywcze.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Proszek z Amli (Amla / Indian Gooseberry Powder)",
+        "desc": "Proszek z agrestu indyjskiego (Amla) najwyższej jakości. Starannie wysuszony i zmielony, zachowuje naturalną barwę, cierpki smak i rekordową zawartość stabilnej witaminy C i polifenoli.",
+        "details": {
+          "applications": "• Napoje Prozdrowotne & Funkcjonalne\n• Smoothie & Koktajle Odżywcze\n• Formuły Ziołowe & Receptury Ajurwedyjskie\n• Produkty Nutraceutyczne\n• Suplementy Diety\n• Wzbogacanie Żywności\n• Herbaty Ziołowe & Mieszanki\n• Kosmetyki & Pielęgnacja Ciała"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
           "origin": "Indie",
-          "packaging": "100 g / 250 g / 500 g / 1 kg torebki detaliczne • 5 kg / 10 kg / 20 kg / 25 kg opakowania zbiorcze • Woreczki laminowane do kontaktu z żywnością • Torby z papieru kraftowego z wewnętrzną wyściółką do kontaktu z żywnością",
-          "purity": "100% proszek Amla – wolny od sztucznych barwników, aromatów i konserwantów",
-          "grade": "Klasa spożywcza / klasa eksportowa (dostępne niestandardowe specyfikacje)",
-          "minOrder": "500 kilogramów"
+          "availableForms": ["Drobny Proszek z Amli", "Niestandardowe Wielkości Cząstek", "Dostawy Masowe i Private Label"],
+          "packaging": "Opakowania detaliczne 100 g / 250 g / 500 g / 1 kg • Opakowania hurtowe 5 kg / 10 kg / 20 kg / 25 kg • Worki laminowane spożywcze • Worki Kraft z wkładką",
+          "purity": "100% Czysty Proszek z Amli — Bez barwników, aromatów i konserwantów",
+          "grade": "Food Grade / Jakość Eksportowa (Dostępne specyfikacje niestandardowe)",
+          "minOrder": "100 Kilogramów"
         }
       },
-      "m-leaf-powder": {
-        "name": "Proszek z liści Moringi",
-        "desc": "Drobno przetworzony proszek ze starannie wyselekcjonowanych liści moringi. Nadaje się do zastosowań spożywczych, wellness, nutraceutycznych i ziołowych.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+      "fp-strawberry": {
+        "name": "Proszek Truskawkowy (Strawberry Powder)",
+        "desc": "Wytwarzany z dojrzałych truskawek, suszony i mielony w celu zachowania słodko-owocowego smaku, kuszącego zapachu i intensywnej czerwonej barwy. Doskonały do kremów, lodów i wyrobów piekarniczych.",
+        "details": {
+          "applications": "• Smoothie, Koktajle Mleczne & Napoje\n• Błyskawiczne Napoje Owocowe\n• Cukiernictwo & Piekarnictwo\n• Ciasta, Herbatniki & Desery\n• Lody, Jogurty & Nabiał\n• Czekolady & Polewy Owocowe\n• Płatki Śniadaniowe, Granola & Przekąski\n• Sosy, Nadzienia & Polewy\n• Nutraceutyki & Żywność Funkcjonalna"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
+        "spec": {
+          "origin": "Indie (Plantacje w Mahabaleshwar)",
+          "availableForms": ["Drobny Proszek Truskawkowy", "Niestandardowe Wielkości Cząstek", "Dostawy Masowe & Private Label"],
+          "packaging": "Opakowania detaliczne 100 g / 250 g / 500 g / 1 kg • Opakowania masowe 5 kg / 10 kg / 20 kg / 25 kg • Worki barierowe spożywcze",
+          "purity": "100% Czysty Proszek Truskawkowy — Bez barwników, aromatów i konserwantów",
+          "grade": "Food Grade / Jakość Eksportowa",
+          "minOrder": "100 Kilogramów"
+        }
+      },
+      "fp-apple": {
+        "name": "Proszek Jabłkowy (Apple Powder)",
+        "desc": "Wyprodukowany ze świeżych jabłek, drobno zmielony, zachowujący łagodną słodycz, naturalny zapach jabłek i cenny błonnik pokarmowy (pektyny).",
+        "details": {
+          "applications": "• Smoothie, Koktajle Mleczne & Napoje\n• Piekarnictwo & Cukiernictwo\n• Desery, Lody & Jogurty\n• Napoje Błyskawiczne\n• Płatki Śniadaniowe, Granola & Żywność Funkcjonalna\n• Nutraceutyki & Suplementy\n• Składniki Smakowe & Aromatyzujące • Sosy, Nadzienia & Musy"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
+        "spec": {
+          "origin": "Indie (Himachal Pradesh & Kaszmir)",
+          "availableForms": ["Drobny Proszek Jabłkowy", "Niestandardowe Wielkości Cząstek", "Dostawy Masowe & Private Label"],
+          "packaging": "Opakowania detaliczne 100 g / 250 g / 500 g / 1 kg • Opakowania masowe 5 kg / 10 kg / 20 kg / 25 kg • Worki laminowane spożywcze",
+          "purity": "100% Czysty Proszek z Owoców Jabłka",
+          "grade": "Food Grade / Jakość Eksportowa (Specyfikacje dostosowane do potrzeb kupującego)",
+          "minOrder": "100 Kilogramów"
+        }
+      },
+      "fp-orange": {
+        "name": "Proszek Pomarańczowy (Orange Powder)",
+        "desc": "Odwodniony proszek ze świeżych pomarańczy. Zachowuje żywy cytrusowy aromat, słodko-kwaśny orzeźwiający smak i bogactwo witaminy C.",
+        "details": {
+          "applications": "• Smoothie, Koktajle Mleczne & Napoje\n• Cukiernictwo & Piekarnictwo\n• Błyskawiczne Napoje w Proszku\n• Ciasta, Ciastka & Desery\n• Lody, Jogurty & Nabiał\n• Sosy, Polewy & Glazury\n• Mieszanki Przyprawowe & Aromatyzujące\n• Nutraceutyki & Żywność Funkcjonalna"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
+        "spec": {
+          "origin": "Indie (Zagłębie Pomarańczowe w Nagpur)",
+          "availableForms": ["Drobny Proszek Pomarańczowy", "Niestandardowe Wielkości Cząstek", "Dostawy Masowe & Private Label"],
+          "packaging": "Opakowania detaliczne 100 g / 250 g / 500 g / 1 kg • Opakowania masowe 5 kg / 10 kg / 20 kg / 25 kg • Worki barierowe spożywcze",
+          "purity": "100% Proszek Pomarańczowy — Bez barwników, aromatów i konserwantów",
+          "grade": "Food Grade / Jakość Eksportowa",
+          "minOrder": "100 Kilogramów"
+        }
+      },
+      "fp-lemon": {
+        "name": "Proszek Cytrynowy (Lemon Powder)",
+        "desc": "Wytwarzany z soczystych cytryn, delikatnie suszony i mielony w celu zachowania orzeźwiającej kwasowości, intensywnego zapachu skórki cytrynowej i czystego smaku.",
+        "details": {
+          "applications": "• Błyskawiczne Napoje, Soki & Koncentraty\n• Lemoniady & Napoje Izotoniczne\n• Desery, Lody & Jogurty\n• Sosy, Marynaty & Dressingi\n• Mieszanki Przypraw & Panierki\n• Wytrawne Przekąski\n• Cukiernictwo & Piekarnictwo"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
           "origin": "Indie",
-          "packaging": "100 g, 250 g, 500 g, 1 kg, 5 kg, 10 kg, 20 kg i 25 kg",
-          "purity": "100% proszek z liści Moringi",
-          "grade": "Klasa spożywcza / klasa eksportowa",
-          "minOrder": "200 kilogramów"
+          "availableForms": ["Drobny Proszek Cytrynowy", "Niestandardowe Wielkości Cząstek", "Dostawy Masowe & Private Label"],
+          "packaging": "Opakowania detaliczne 100 g / 250 g / 500 g / 1 kg • Opakowania masowe 5 kg / 10 kg / 20 kg / 25 kg • Worki laminowane spożywcze",
+          "purity": "100% Czysty Proszek Cytrynowy — Bez barwników, aromatów i konserwantów",
+          "grade": "Food Grade / Jakość Eksportowa",
+          "minOrder": "100 Kilogramów"
+        }
+      },
+      "fp-dragonfruit": {
+        "name": "Proszek ze Smoczego Owocu / Pitai (Dragon Fruit Powder)",
+        "desc": "Proszek z czerwonego smoczego owocu o oszałamiającym, naturalnym purpurowo-różowym zabarwieniu, łagodnym smaku i bogactwie antyoksydantów (betacyjanin). Niezastąpiony naturalny superfood i barwnik.",
+        "details": {
+          "applications": "• Smoothie & Koktajle\n• Napoje Orzeźwiające\n• Żywność Funkcjonalna\n• Piekarnictwo & Cukiernictwo\n• Desery & Puddingi\n• Lody & Sorbet\n• Cukiernictwo\n• Formuły Nutraceutyczne\n• Naturalny Barwnik Spożywczy"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
+        "spec": {
+          "origin": "Indie",
+          "availableForms": ["Drobny Proszek", "Proszek Liofilizowany Freeze-Dried"],
+          "packaging": "Atestowane opakowania spożywcze 1 kg • 5 kg • 10 kg • 25 kg • Dostępne opcje niestandardowe dla eksportu",
+          "purity": "100% Czysty Proszek ze Smoczego Owocu – Bez Barwników, Aromatów i Konserwantów",
+          "grade": "Food Grade / Jakość Eksportowa",
+          "minOrder": "100 Kilogramów"
+        }
+      },
+      "fp-jackfruit": {
+        "name": "Proszek z Chlebowca / Jackfruita (Jackfruit Powder)",
+        "desc": "Wytwarzany z dojrzałego, aromatycznego miąższu jackfruita. Starannie suszony, zachowuje słodki tropikalny aromat, żółtą barwę i cenne składniki odżywcze.",
+        "details": {
+          "applications": "• Cukiernictwo & Piekarnictwo\n• Smoothie, Shake'i & Napoje\n• Desery, Lody & Pudingi\n• Mieszanki Odżywcze\n• Przetwórstwo Spożywcze"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
+        "spec": {
+          "origin": "Indie – wyselekcjonowane plantacje chlebowca, higieniczny proces przetwórczy",
+          "availableForms": ["Drobny Proszek", "Proszek Liofilizowany Freeze-Dried"],
+          "packaging": "500 g • 1 kg • 5 kg • 25 kg • Opakowania masowe na zamówienie w barierowych workach chroniących przed wilgocią",
+          "purity": "100% Czysty Proszek z Jackfruita • Bez barwników • Bez konserwantów • Bez dodatków",
+          "grade": "Food Grade • Jakość Eksportowa • Drobny Proszek • Dedykowany dla sektora B2B i przetwórstwa",
+          "minOrder": "100 Kilogramów"
+        }
+      },
+      "fp-chikoo": {
+        "name": "Proszek z Pigwicy / Sawo (Chikoo / Sapota Powder)",
+        "desc": "Proszek z owoców sawo (sapodilla / chikoo) o naturalnie karmelowo-miodowym smaku, słodkim aromacie i bogactwie składników mineralnych. Bardzo wygodny w dozowaniu.",
+        "details": {
+          "applications": "• Smoothie\n• Shake'i Mleczne\n• Napoje Orzeźwiające\n• Desery & Kremy\n• Lody\n• Wyroby Cukiernicze i Piekarnicze\n• Cukiernictwo\n• Mieszanki Odżywcze\n• Żywność Błyskawiczna\n• Naturalny Aromat Karmelowo-Owocowy"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
+        "spec": {
+          "origin": "Indie — wiodące plantacje sawo, higieniczny proces produkcji",
+          "availableForms": ["Drobny Proszek", "Proszek Liofilizowany Freeze-Dried"],
+          "packaging": "500 g • 1 kg • 5 kg • 10 kg • 25 kg • Opakowania na zamówienie",
+          "purity": "100% Czysty Proszek z Sawo • Bez sztucznych barwników i aromatów",
+          "grade": "Food Grade • Jakość Premium • Klasa Eksportowa",
+          "minOrder": "100 Kilogramów"
+        }
+      },
+      "fp-coconut": {
+        "name": "Proszek Kokosowy (Coconut Powder)",
+        "desc": "Proszek kokosowy z dojrzałych orzechów kokosowych o bogatym kremowym smaku, aksamitnej konsystencji i głębokim zapachu kokosa. Znakomity do deserów, cukiernictwa i potraw curry.",
+        "details": {
+          "applications": "• Piekarnictwo & Cukiernictwo\n• Wyroby Cukiernicze\n• Tradycyjne Słodycze & Praliny\n• Desery\n• Czekolada & Polewy\n• Przekąski\n• Pikantne Sosy Curry\n• Zagęszczanie Potraw i Zup\n• Napoje Kokosowe\n• Mieszanki Błyskawiczne"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
+        "spec": {
+          "origin": "Indie – certyfikowane plantacje palm kokosowych",
+          "availableForms": ["Drobny Proszek", "Niestandardowe frakcje cząstek na życzenie"],
+          "packaging": "Atestowane worki PP 25 kg z wkładką polietylenową • Opakowania Private Label • Dostawy masowe",
+          "purity": "100% Czysty Kokos • Bez sztucznych barwników • Bez konserwantów • Higienicznie przetwarzany",
+          "grade": "Food Grade • Jakość Eksportowa • Drobne Mielenie",
+          "minOrder": "100 Kilogramów"
+        }
+      },
+      "fp-fig": {
+        "name": "Proszek Figowy (Fig Powder)",
+        "desc": "Wytwarzany ze starannie wyselekcjonowanych suszonych fig. Charakteryzuje się naturalną słodyczą, wysoką zawartością błonnika pokarmowego i charakterystycznym aromatem w wygodnej sproszkowanej postaci.",
+        "details": {
+          "applications": "• Smoothie\n• Shake'i Mleczne\n• Piekarnictwo & Ciastka\n• Cukiernictwo\n• Desery\n• Napoje Prozdrowotne\n• Mieszanki Odżywcze\n• Żywność dla Dzieci\n• Produkty Wellness"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
+        "spec": {
+          "origin": "Indie – ekologiczne uprawy fig, higieniczny proces przetwórczy",
+          "availableForms": ["Drobny Proszek", "Proszek Liofilizowany Freeze-Dried"],
+          "packaging": "• Atestowane worki PP/HDPE 25 kg z wkładką ochronną dla dostaw masowych • Opakowania na zamówienie",
+          "purity": "• 100% Czysty Proszek Figowy • Bez Dodatku Cukru • Bez Barwników • Bez Aromatów • Bez Konserwantów",
+          "grade": "Food Grade • Jakość Eksportowa • Zastosowanie Przemysłowe i Detaliczne",
+          "minOrder": "100 Kilogramów"
+        }
+      },
+      "fp-watermelon": {
+        "name": "Proszek Arbuzowy (Watermelon Powder)",
+        "desc": "W 100% naturalny proszek z dojrzałych arbuzów, suszony w kontrolowanych warunkach dla zachowania orzeźwiającego aromatu, różowej barwy i składników odżywczych. Do żywności, napojów, wellness i kosmetyków.",
+        "details": {
+          "applications": "• Smoothie\n• Napoje Orzeźwiające\n• Błyskawiczne Napoje w Proszku\n• Desery & Galaretki\n• Piekarnictwo\n• Suplementy Diety\n• Kompozycje Aromatyczne\n• Pielęgnacja Skóry & Kosmetyki"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
+        "spec": {
+          "origin": "Indie – selekcjonowane uprawy arbuzów, sterylne przetwarzanie",
+          "availableForms": ["Drobny Proszek", "Proszek Liofilizowany Freeze-Dried"],
+          "packaging": "Atestowane opakowania spożywcze 500 g • 1 kg • 5 kg • 10 kg • 20 kg • 25 kg • Opakowania na zamówienie",
+          "purity": "100% proszek arbuzowy, bez barwników i sztucznych dodatków • Czystość ≥99% potwierdzona analizą partii",
+          "grade": "Food Grade • Jakość Eksportowa • Zastosowanie Przemysłowe i Gastronomiczne",
+          "minOrder": "100 Kilogramów"
+        }
+      },
+
+      /* ==================== 4. MORINGA PRODUCTS ==================== */
+      "m-leaf-powder": {
+        "name": "Proszek z Liści Moringi (Moringa Leaf Powder)",
+        "desc": "Drobny proszek wysokiej jakości produkowany ze świeżo zebranych liści moringi. Idealny do żywności funkcjonalnej, suplementów, nutraceutyków i formulacji ziołowych.",
+        "details": {
+          "applications": "• Smoothie & Napoje Prozdrowotne\n• Koktajle Odżywcze\n• Suplementy Diety\n• Żywność Funkcjonalna\n• Zupy, Sosy & Posypki\n• Nutraceutyki\n• Receptury Ziołowe"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
+        "spec": {
+          "origin": "Indie",
+          "availableForms": ["Drobny Proszek", "Niestandardowy Rozmiar Mesh", "Dostawy Masowe"],
+          "packaging": "100 g, 250 g, 500 g, 1 kg, 5 kg, 10 kg, 20 kg & 25 kg",
+          "purity": "100% Czysty Proszek z Liści Moringi",
+          "grade": "Food Grade / Jakość Eksportowa",
+          "minOrder": "200 Kilogramów"
         }
       },
       "m-leaf-flakes": {
-        "name": "Płatki liści Moringi",
-        "desc": "Starannie suszone liście moringi rozdrobnione na płatki zachowujące naturalny zielony kolor i charakterystyczny aromat.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Płatki z Liści Moringi (Moringa Leaf Flakes)",
+        "desc": "Wyselekcjonowane suszone liście moringi pocięte na płatki (flakes), zachowujące naturalny zielony kolor i świeży aromat ziół.",
+        "details": {
+          "applications": "• Herbaty Ziołowe\n• Zupy & Wywary\n• Przyprawy i Posypki\n• Żywność Ekologiczna\n• Suplementy Odżywcze\n• Nutraceutyki\n• Mieszanki Surowcowe"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
           "origin": "Indie",
-          "packaging": "100 g–25 kg",
-          "purity": "100% czystej Moringi",
-          "grade": "Klasa spożywcza / klasa eksportowa",
-          "minOrder": "200 kilogramów"
+          "availableForms": ["Suszone Płatki", "Niestandardowe Frakcje Cięcia"],
+          "packaging": "100 g – 25 kg",
+          "purity": "100% Czysta Moringa",
+          "grade": "Food Grade / Jakość Eksportowa",
+          "minOrder": "200 Kilogramów"
         }
       },
       "m-tea": {
-        "name": "Herbata Moringa",
-        "desc": "Wysokiej jakości suszone liście moringi wyselekcjonowane i przetworzone do stosowania jako naturalny składnik herbat ziołowych.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Ziołowa Herbata z Moringi (Moringa Tea)",
+        "desc": "Suszone liście moringi jakości premium, przygotowane i pocięte specjalnie do parzenia aromatycznych naparów ziołowych bogatych w antyoksydanty.",
+        "details": {
+          "applications": "• Mieszanki Herbat Ziołowych\n• Napoje Wellness\n• Saszetki Herbaty (Teabags)\n• Herbata Sypana Liściasta (Loose-Leaf)\n• Napary Funkcjonalne"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
           "origin": "Indie",
-          "packaging": "Torebki detaliczne, torebki na herbatę i opakowania zbiorcze",
-          "purity": "100% czystej Moringi",
-          "grade": "Klasa spożywcza / klasa eksportowa",
-          "minOrder": "200 kilogramów"
+          "availableForms": ["Liście Sypane", "Cięte i Przesiewane (Cut & Sifted)", "Frakcja do Torebek Ekspresowych (Tea-Bag Grade)"],
+          "packaging": "Opakowania detaliczne, torebki ekspresowe & opakowania hurtowe",
+          "purity": "100% Czysta Moringa",
+          "grade": "Food Grade / Jakość Eksportowa",
+          "minOrder": "200 Kilogramów"
         }
       },
       "m-seed-powder": {
-        "name": "Proszek z nasion Moringa / Proszek Murungai Vidhai l Proszek z nasion podudzia",
-        "desc": "Drobno przetworzony proszek z nasion moringi odpowiedni do wybranych zastosowań spożywczych, nutraceutycznych i przemysłowych, zgodnie ze specyfikacjami kupującego.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Proszek z Nasion Moringi (Moringa Seed Powder)",
+        "desc": "Drobno zmielony proszek z nasion moringi przeznaczony do specjalistycznych zastosowań w żywności funkcjonalnej, nutraceutykach i przemyśle.",
+        "details": {
+          "applications": "• Formuły Nutraceutyczne\n• Żywność Funkcjonalna\n• Badania & Surowce Farmaceutyczne\n• Wyselekcjonowane Receptury Ziołowe"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
           "origin": "Indie",
-          "packaging": "1 kg, 5 kg, 10 kg i 25 kg",
-          "purity": "100% czystej Moringi",
-          "grade": "Klasa spożywcza/przemysłowa w zależności od zastosowania",
-          "minOrder": "200 kilogramów"
+          "availableForms": ["Drobny Proszek", "Specyfikacje na Zamówienie"],
+          "packaging": "1 kg, 5 kg, 10 kg & 25 kg",
+          "purity": "100% Czysta Moringa",
+          "grade": "Klasa Spożywcza / Przemysłowa zależnie od zastosowania",
+          "minOrder": "200 Kilogramów"
         }
       },
       "m-seeds": {
-        "name": "Nasiona Moringi",
-        "desc": "Starannie wyselekcjonowane i oczyszczone nasiona moringi pochodzące z Indii do celów spożywczych, rolniczych, przetwórczych i innych określonych zastosowań.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Nasiona Moringi (Moringa Seeds)",
+        "desc": "Wyselekcjonowane nasiona moringi, dokładnie oczyszczone i posortowane. Zastosowanie w rolnictwie, siewie, tłoczeniu oleju oraz przetwórstwie przemysłowym.",
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
           "origin": "Indie",
-          "packaging": "1 kg, 5 kg, 10 kg, 25 kg i niestandardowe opakowanie zbiorcze",
-          "purity": "100% czystej Moringi",
-          "grade": "Stopień eksportu",
-          "minOrder": "200 kilogramów"
+          "availableForms": ["Całe Nasiona", "Nasiona Oczyszczone i Sortowane"],
+          "packaging": "1 kg, 5 kg, 10 kg, 25 kg & opakowania masowe",
+          "purity": "100% Czysta Moringa",
+          "grade": "Klasa Eksportowa",
+          "minOrder": "200 Kilogramów"
         }
       },
       "m-seed-oil": {
-        "name": "Olej z nasion Moringi",
-        "desc": "Olej premium otrzymywany z nasion moringi, odpowiedni do zastosowań kosmetycznych, pielęgnacyjnych, wellness i przemysłowych w zależności od specyfikacji.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Olej z Nasion Moringi (Moringa Seed Oil / Ben Oil)",
+        "desc": "Czysty, tłoczony olej z nasion moringi o wyjątkowej stabilności oksydacyjnej. Ceniony w kosmetykach przeciwstarzeniowych, pielęgnacji skóry i włosów.",
+        "details": {
+          "applications": "• Kosmetyki & Uroda\n• Formuły Pielęgnacji Skóry\n• Pielęgnacja Włosów\n• Kosmetyka Osobista\n• Naturalne Mieszanki Olejowe"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
           "origin": "Indie",
-          "packaging": "100 ml, 250 ml, 500 ml, 1 L, 5 L i luzem",
-          "purity": "100% czystej Moringi",
-          "grade": "Klasa kosmetyczna/przemysłowa",
-          "minOrder": "200 kilogramów"
+          "availableForms": ["Olej Filtrowany", "Klasa Rafinowana / Kosmetyczna"],
+          "packaging": "100 ml, 250 ml, 500 ml, 1 L, 5 L & beczki przemysłowe",
+          "purity": "100% Czysty Olej z Moringi",
+          "grade": "Klasa Kosmetyczna / Przemysłowa",
+          "minOrder": "200 Kilogramów"
         }
       },
       "m-leaf-extract": {
-        "name": "Ekstrakt z liści Moringi",
-        "desc": "Skoncentrowany ekstrakt z liści moringi przeznaczony do stosowania jako składnik preparatów nutraceutycznych, ziołowych i żywności funkcjonalnej.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Ekstrakt z Liści Moringi (Moringa Leaf Extract)",
+        "desc": "Skoncentrowany ekstrakt z liści moringi standaryzowany na zawartość bioaktywnych związków do zastosowań w nutraceutykach, suplementach i żywności funkcjonalnej.",
+        "details": {
+          "applications": "• Nutraceutyki\n• Suplementy Diety\n• Żywność Funkcjonalna\n• Receptury Ziołowe\n• Napoje Prozdrowotne"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
           "origin": "Indie",
-          "packaging": "1 kg, 5 kg, 10 kg i 25 kg",
-          "purity": "100% czystej Moringi",
-          "grade": "Klasa spożywcza/nutraceutyczna zgodnie z opisem",
-          "minOrder": "200 kilogramów"
+          "availableForms": ["Ekstrakt w Proszku", "Specyfikacje Standaryzowane na Życzenie"],
+          "packaging": "1 kg, 5 kg, 10 kg & 25 kg",
+          "purity": "100% Czysta Moringa",
+          "grade": "Klasa Spożywcza / Nutraceutyczna",
+          "minOrder": "200 Kilogramów"
         }
       },
       "m-capsules": {
-        "name": "Kapsułki/tabletki Moringa",
-        "desc": "Suplementy diety na bazie Moringi wyprodukowane zgodnie z obowiązującymi specyfikacjami i wymogami regulacyjnymi.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Kapsułki / Tabletki z Moringi (Moringa Capsules / Tablets)",
+        "desc": "Suplementy diety na bazie czystych liści moringi produkowane zgodnie z międzynarodowymi normami farmaceutycznymi i regulacjami prawnymi.",
+        "details": {
+          "applications": "• Suplementy Diety\n• Produkty Wellness\n• Marki Własne Nutraceutyczne (Private Label)"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
           "origin": "Indie",
-          "packaging": "Butelki, słoiki, kartony",
-          "purity": "100% czystej Moringi",
-          "grade": "Stopień suplementu diety",
-          "minOrder": "200 kilogramów"
+          "availableForms": ["Kapsułki", "Tabletki"],
+          "packaging": "Butelki, słoiczki, kartony zbiorcze",
+          "purity": "100% Czysta Moringa",
+          "grade": "Klasa Suplementów Diety",
+          "minOrder": "100 Kilogramów"
         }
       },
+
+      /* ==================== 5. SEEDS CATEGORY ==================== */
       "sd-flax": {
-        "name": "Nasiona lnu",
-        "desc": "Ciemnobrązowe organiczne nasiona lnu zawierające kwasy tłuszczowe Omega-3, przetwarzane przy użyciu zaawansowanych sortowników optycznych, aby zagwarantować czystość.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Siemię Lniane / Flax Seeds (Alsi)",
+        "desc": "Siemię lniane (Linum usitatissimum), znane powszechnie jako Alsi, to nasiona oleiste o wyjątkowych wartościach odżywczych. Bogate w kwasy Omega-3 (ALA), błonnik pokarmowy, białko i minerały. Stosowane w piekarstwie, nutraceutykach, tłoczeniu oleju na zimno i przemyśle spożywczym. Oczyszczone i pakowane zgodnie z normami eksportowymi.",
+        "details": {
+          "applications": "• Piekarnictwo & Cukiernictwo\n• Płatki Śniadaniowe & Granola\n• Zdrowa Żywność & Suplementy Diety\n• Smoothie & Napoje Funkcjonalne\n• Tłoczenie Oleju na Zimno (Cold-Pressed)\n• Pasze dla Zwierząt & Drobiu\n• Przemysł Spożywczy"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Suche tereny Gujarat, Indie",
-          "packaging": "Worki papierowe wielowarstwowe Kraft (25 kg)",
-          "purity": "99,9% czyszczone maszynowo / czyszczone Sortex",
-          "grade": "Odważne nasiona klasy eksportowej AAA",
-          "minOrder": "500 kilogramów"
+          "origin": "Indie",
+          "availableForms": ["Całe Nasiona Lnu", "Siemię Lniane Brązowe", "Siemię Lniane Złote", "Mielone Siemię Lniane", "Olej Lniany Tłoczony na Zimno"],
+          "packaging": "Worki PP 25 kg • Worki PP 50 kg • Worki laminowane HDPE • Worki papierowe spożywcze • Big Bag (500–1000 kg) • Opakowania Private Label",
+          "purity": "• 99% – 99,99% • Wilgotność: Maksymalnie 8%",
+          "grade": "Czyszczone Maszynowo • Sortex Cleaned • Jakość Eksportowa",
+          "minOrder": "500 Kilogramów"
         }
       },
       "sd-pumpkin": {
-        "name": "Nasiona Dyni",
-        "desc": "Gotowe do eksportu nasiona dyni premium, starannie oczyszczone i sklasyfikowane pod kątem nasion dietetycznych, zbóż i ekstrakcji oleju przemysłowego.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Pestki Dyni / Pumpkin Seeds (Pepitas)",
+        "desc": "Pestki dyni (Pepitas) to pożywne nasiona pozyskiwane z dyni najwyższej jakości. Obfitują w białko roślinne, zdrowe tłuszcze, magnez, cynk, żelazo i antyoksydanty. Zastosowanie w piekarnictwie, nutraceutykach, zdrowych przekąskach i sałatkach.",
+        "details": {
+          "applications": "• Zdrowe Przekąski\n• Piekarnictwo & Cukiernictwo\n• Płatki Śniadaniowe & Granola\n• Mieszanki Bakaliowe & Batony Energetyczne\n• Suplementy Nutraceutyczne\n• Sałatki & Posypki\n• Tłoczenie Oleju\n• Przemysł Spożywczy",
+          "keyFeatures": "• Bogactwo Białka & Zdrowych Tłuszczów\n• Doskonałe Źródło Magnezu & Cynku\n• Wysoka Czystość i Jednolity Rozmiar\n• Higieniczny Proces Przetwórczy\n• Standardy Jakości Eksportowej\n• Dostawy Masowe w Opakowaniach na Zamówienie"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Suche tereny Gujarat, Indie",
-          "packaging": "Worki papierowe wielowarstwowe Kraft (25 kg)",
-          "purity": "99,9% czyszczone maszynowo / czyszczone Sortex",
-          "grade": "Odważne nasiona klasy eksportowej AAA",
-          "minOrder": "500 kilogramów"
+          "origin": "Indie",
+          "availableForms": ["Pestki Dyni w Łupinie", "Pestki Dyni Łuskane (Kernels)", "Pestki Surowe", "Pestki Prażone"],
+          "packaging": "Atestowane worki 10 kg • Worki PP 25 kg • Worki PP 50 kg • Worki laminowane HDPE • Big Bag (500–1000 kg) • Opakowania Private Label",
+          "purity": "• 99% – 99,99% • Wilgotność: Maksymalnie 8%",
+          "grade": "Czyszczone Maszynowo • Sortex Cleaned • Jakość Eksportowa",
+          "minOrder": "100 Kilogramów"
         }
       },
       "sd-sesame": {
-        "name": "Nasiona sezamu",
-        "desc": "Chrupiące, białe nasiona sezamu łuskane, sortowane metodą Auto-Sortex, charakteryzujące się wysoką zawartością oleju i orzechowością, przeznaczone do importu wyrobów piekarniczych na całym świecie.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Nasiona Sezamu (Sesame Seeds)",
+        "desc": "Sezam (Sesamum indicum) to jedna z najstarszych i najbardziej cenionych roślin oleistych świata. Zawiera dużo białka, zdrowych kwasów tłuszczowych, wapnia, żelaza i antyoksydantów. Wykorzystywany w piekarnictwie, produkcji chałwy, pasty tahini, oleju sezamowego i nutraceutykach.",
+        "details": {
+          "applications": "• Piekarnictwo & Cukiernictwo\n• Produkcja Pasty Tahini & Chałwy\n• Tłoczenie Zdrowego Oleju Jadalnego\n• Przekąski & Batony Energetyczne\n• Płatki Śniadaniowe & Musli\n• Posypki Kulinarno-Przyprawowe\n• Żywność Prozdrowotna & Nutraceutyki\n• Przemysł Przetwórstwa Spożywczego"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Suche tereny Gujarat, Indie",
-          "packaging": "Worki papierowe wielowarstwowe Kraft (25 kg)",
-          "purity": "99,9% czyszczone maszynowo / czyszczone Sortex",
-          "grade": "Wysokiej jakości łuskany, automatycznie czyszczony Sortex",
-          "minOrder": "500 kilogramów"
+          "origin": "Indie",
+          "availableForms": ["Biały Sezam Naturalny", "Biały Sezam Łuskany (Hulled)", "Czarny Sezam", "Brązowy Sezam", "Sezam Prażony", "Olej Sezamowy"],
+          "packaging": "Worki 10 kg • Worki PP 25 kg • Worki PP 50 kg • Worki laminowane HDPE • Worki papierowe Kraft • Big Bag (500–1000 kg) • Opakowania Private Label",
+          "purity": "• 99% – 99,99% • Wilgotność: Maksymalnie 8% • Domieszki: Maksymalnie 1%",
+          "grade": "Czyszczone Maszynowo • Sortex Cleaned • Jakość Eksportowa",
+          "minOrder": "500 Kilogramów"
         }
       },
       "sd-sunflower": {
-        "name": "Nasiona Słonecznika",
-        "desc": "Gotowe do eksportu nasiona słonecznika premium, starannie oczyszczone i sklasyfikowane pod kątem nasion dietetycznych, zbóż i ekstrakcji oleju przemysłowego.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Pestki Słonecznika (Sunflower Seeds)",
+        "desc": "Nasiona słonecznika (Helianthus annuus) to wyśmienita przekąska i cenny surowiec spożywczy o orzechowym smaku. Bogate w witaminę E, zdrowe tłuszcze nienasycone, magnez i selen. Szeroko stosowane w piekarnictwie, musli i tłoczeniu oleju.",
+        "details": {
+          "applications": "• Zdrowe Przekąski\n• Piekarnictwo & Cukiernictwo\n• Płatki Śniadaniowe & Granola\n• Mieszanki Bakaliowe & Batony Energetyczne\n• Sałatki & Posypki\n• Tłoczenie Oleju Słonecznikowego\n• Żywność Funkcjonalna\n• Przemysł Spożywczy\n• Karmy dla Ptaków i Zwierząt",
+          "keyFeatures": "• Bogactwo Witaminy E & Zdrowych Tłuszczów\n• Wysoka Zawartość Białka Roślinnego & Błonnika\n• Jednolity Rozmiar Ziaren & Jakość Premium\n• Higienicznie Przetwarzane\n• Standardy Jakości Eksportowej\n• Dostawy Masowe w Opakowaniach Dedykowanych"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Suche tereny Gujarat, Indie",
-          "packaging": "Worki papierowe wielowarstwowe Kraft (25 kg)",
-          "purity": "99,9% czyszczone maszynowo / czyszczone Sortex",
-          "grade": "Odważne nasiona klasy eksportowej AAA",
-          "minOrder": "500 kilogramów"
+          "origin": "Indie",
+          "availableForms": ["Nasiona Słonecznika w Łupinie", "Łuskane Ziarna Słonecznika", "Nasiona Surowe", "Nasiona Prażone", "Nasiona Solone", "Olej Słonecznikowy"],
+          "packaging": "Worki 10 kg • Worki PP 25 kg • Worki PP 50 kg • Worki laminowane HDPE • Worki papierowe Kraft • Big Bag (500–1000 kg) • Opakowania Private Label",
+          "purity": "• 99% – 99,99% • Wilgotność: Maksymalnie 8% • Domieszki: Maksymalnie 1%",
+          "grade": "Czyszczone Maszynowo • Sortex Cleaned • Jakość Eksportowa",
+          "minOrder": "500 Kilogramów"
         }
       },
       "sd-chia": {
-        "name": "Nasiona Chia",
-        "desc": "Silnie pęczniejące organiczne nasiona chia czarno-białe, sortowane w celu usunięcia wszelkich obcych substancji roślinnych, bogate we włókna śluzowe.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Nasiona Chia (Chia Seeds)",
+        "desc": "Nasiona chia (Salvia hispanica) to ceniony superfood słynący z wyjątkowych właściwości odżywczych. Niezwykle bogate w kwasy Omega-3, rozpuszczalny błonnik, białko, wapń i antyoksydanty. Szeroko stosowane w napojach, puddingach, pieczywie i żywności prozdrowotnej.",
+        "details": {
+          "applications": "• Zdrowa Żywność & Superfoods\n• Smoothie & Napoje Funkcjonalne\n• Piekarnictwo & Cukiernictwo\n• Płatki Śniadaniowe & Granola\n• Batony Energetyczne & Przekąski\n• Puddingi & Desery Chia\n• Suplementy Nutraceutyczne\n• Przetwórstwo Spożywcze",
+          "keyFeatures": "• Niezwykłe Bogactwo Kwasów Omega-3\n• Doskonałe Źródło Błonnika & Białka Roślinnego\n• Wysoka Zawartość Wapnia, Magnezu i Antyoksydantów\n• Naturalnie Bezglutenowe\n• Higieniczny Proces Przetwórczy\n• Standardy Jakości Eksportowej\n• Dostawy Hurtowe w Opakowaniach na Zamówienie"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Madhya Pradesh, Indie",
-          "packaging": "Worki papierowe wielowarstwowe Kraft (25 kg)",
-          "purity": "99,9% czyszczone maszynowo / czyszczone Sortex",
-          "grade": "Odważne nasiona klasy eksportowej AAA",
-          "minOrder": "500 kilogramów"
+          "origin": "Indie",
+          "availableForms": ["Całe Czarne Nasiona Chia", "Całe Białe Nasiona Chia", "Organiczne Nasiona Chia", "Mielone Nasiona Chia", "Olej z Nasion Chia"],
+          "packaging": "Worki 10 kg • Worki PP 25 kg • Worki PP 50 kg • Worki laminowane HDPE • Worki papierowe Kraft • Big Bag (500–1000 kg) • Opakowania Private Label",
+          "purity": "• 99% – 99,99% • Wilgotność: Maksymalnie 8% • Domieszki: Maksymalnie 1%",
+          "grade": "Czyszczone Maszynowo • Sortex Cleaned • Jakość Eksportowa",
+          "minOrder": "100 Kilogramów"
         }
       },
       "sd-watermelon": {
-        "name": "Nasiona Arbuza",
-        "desc": "Gotowe do eksportu nasiona arbuza premium, starannie oczyszczone i sklasyfikowane pod kątem nasion dietetycznych, zbóż i ekstrakcji oleju przemysłowego.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Pestki Arbuza (Watermelon Seeds / Magaz)",
+        "desc": "Pestki arbuza (Citrullus lanatus) to cenny surowiec spożywczy obfitujący w białko roślinne, nienasycone kwasy tłuszczowe, cynk, magnez i przeciwutleniacze. Wykorzystywane w piekarnictwie, wyrobach cukierniczych, tradycyjnych słodyczach indyjskich i zdrowych przekąskach.",
+        "details": {
+          "applications": "• Zdrowe Przekąski\n• Piekarnictwo & Cukiernictwo\n• Mieszanki Bakaliowe & Batony Energetyczne\n• Płatki Śniadaniowe & Granola\n• Sałatki & Posypki\n• Tradycyjne Słodycze & Desery\n• Suplementy Nutraceutyczne\n• Przemysł Spożywczy"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Suche tereny Gujarat, Indie",
-          "packaging": "Worki papierowe wielowarstwowe Kraft (25 kg)",
-          "purity": "99,9% czyszczone maszynowo / czyszczone Sortex",
-          "grade": "Odważne nasiona klasy eksportowej AAA",
-          "minOrder": "500 kilogramów"
+          "origin": "Indie",
+          "availableForms": ["Pestki Arbuza w Łupinie", "Łuskane Ziarna Arbuza (Magaz)", "Pestki Surowe", "Pestki Prażone", "Pestki Solone", "Olej z Pestek Arbuza"],
+          "packaging": "Worki 10 kg • Worki PP 25 kg • Worki PP 50 kg • Worki laminowane HDPE • Worki papierowe Kraft • Big Bag (500–1000 kg) • Opakowania Private Label",
+          "purity": "• 99% – 99,99% • Wilgotność: Maksymalnie 8% • Domieszki: Maksymalnie 1%",
+          "grade": "Czyszczone Maszynowo • Sortex Cleaned • Jakość Eksportowa",
+          "minOrder": "100 Kilogramów"
         }
       },
       "sd-basil": {
-        "name": "Nasiona Bazylii",
-        "desc": "Gotowe do eksportu nasiona bazylii premium, starannie oczyszczone i sklasyfikowane pod kątem nasion dietetycznych, zbóż i ekstrakcji oleju przemysłowego.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Nasiona Bazylii / Sabja (Basil Seeds / Sabja)",
+        "desc": "Nasiona słodkiej bazylii (Ocimum basilicum), znane jako Sabja lub Biji Selasih, cenione są za silne właściwości chłodzące organizm oraz bogactwo błonnika pokarmowego, białka, wapnia i żelaza. Pęcznieją w wodzie tworząc żelową otoczkę. Niezbędne w napojach chłodzących, deserach Falooda, smoothie i nutraceutykach.",
+        "details": {
+          "applications": "• Napoje Funkcjonalne & Izotoniki\n• Desery Falooda & Tradycyjne Słodycze\n• Smoothie & Napoje Oczyszczające Detox\n• Dodatki do Lodów & Jogurtów\n• Piekarnictwo & Cukiernictwo\n• Suplementy Nutraceutyczne\n• Produkty Wspomagające Kontrolę Wagi\n• Przetwórstwo Spożywcze"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Suche tereny Gujarat, Indie",
-          "packaging": "Worki papierowe wielowarstwowe Kraft (25 kg)",
-          "purity": "99,9% czyszczone maszynowo / czyszczone Sortex",
-          "grade": "Odważne nasiona klasy eksportowej AAA",
-          "minOrder": "500 kilogramów"
+          "origin": "Indie",
+          "availableForms": ["Całe Nasiona Bazylii (Sabja)", "Czarne Nasiona Słodkiej Bazylii", "Czyszczone Maszynowo", "Sortex Cleaned", "Nasiona Organiczne", "Mielone Nasiona Bazylii"],
+          "packaging": "Worki 10 kg • Worki PP 25 kg • Worki PP 50 kg • Worki laminowane HDPE • Worki papierowe Kraft • Big Bag (500–1000 kg) • Opakowania Private Label",
+          "purity": "• 99% – 99,99% • Wilgotność: Maksymalnie 8% • Domieszki: Maksymalnie 1%",
+          "grade": "Czyszczone Maszynowo • Sortex Cleaned • Jakość Eksportowa",
+          "minOrder": "100 Kilogramów"
         }
       },
+      /* ==================== 6. DEHYDRATED VEGETABLES ==================== */
       "dv-onion": {
-        "name": "Dehydrated Onion",
-        "desc": "Premium-quality dehydrated onion processed from fresh, carefully selected onions. Dehydration helps retain the natural onion flavour and aroma while providing longer shelf life and easy storage.\n\nApplications:\n• Used extensively in food processing, instant foods, soups, sauces, gravies, seasoning blends, snacks, ready-to-eat meals, spice mixes, hotels, restaurants and industrial food manufacturing.\n\nAvailable Forms:\n• Dehydrated Onion Flakes\n• Dehydrated Onion Chopped\n• Dehydrated Onion Minced\n• Dehydrated Onion Granules\n• Dehydrated Onion Powder",
-        "pricing": "Contact Trade Desk",
+        "name": "Suszona Cebula (Dehydrated Onion)",
+        "desc": "Suszona cebula najwyższej jakości, przygotowywana z wyselekcjonowanych świeżych cebul. Proces dehydratacji pozwala zachować naturalny, słodkawy i wyrazisty smak oraz aromat cebuli, zapewniając długi okres przydatności i wygodę magazynowania.",
+        "details": {
+          "applications": "• Powszechnie stosowana w przetwórstwie spożywczym, produktach instant, zupach, sosach, bulionach, mieszankach przyprawowych, przekąskach, daniach gotowych, sektorze HoReCa i produkcji przemysłowej."
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "India – sourced from selected onion-growing regions",
-          "packaging": "5 kg, 10 kg, 20 kg and 25 kg food-grade packaging or customized bulk packaging with inner liner for moisture protection",
-          "purity": "100% Pure Onion • Retains natural flavour & aroma",
-          "grade": "Food-grade, Export Quality • Customized cuts & specifications available",
-          "minOrder": "500 Kilograms"
+          "origin": "Indie – wyselekcjonowane zagłębia upraw cebuli",
+          "availableForms": ["Płatki Cebulowe (Flakes)", "Cebula Siekana (Chopped)", "Cebula Drobno Siekana (Minced)", "Grys Cebulowy (Granules)", "Proszek Cebulowy"],
+          "packaging": "Atestowane opakowania spożywcze 5 kg, 10 kg, 20 kg i 25 kg lub worki zbiorcze z wkładką chroniącą przed wilgocią",
+          "purity": "100% Czysta Cebula • Zachowany naturalny aromat & smak",
+          "grade": "Food Grade, Jakość Eksportowa • Frakcje cięcia i specyfikacje na zamówienie",
+          "minOrder": "100 Kilogramów"
         }
       },
       "dv-garlic": {
-        "name": "Dehydrated Garlic",
-        "desc": "Dehydrated Garlic is produced from fresh, carefully selected garlic cloves that are cleaned, sliced, dried, and processed under hygienic conditions. It retains the characteristic aroma, flavor, and nutritional benefits of fresh garlic while offering a longer shelf life and convenient storage.\n\nApplications:\n• Food Processing Industry\n• Seasoning & Spice Blends\n• Ready-to-Eat & Ready-to-Cook Foods\n• Soups & Sauces\n• Snacks & Namkeen\n• Instant Noodles & Pasta\n• Meat & Poultry Products\n• Pickles & Marinades\n• Restaurant & Catering Services\n\nAvailable Forms:\n• Garlic Flakes\n• Garlic Minced\n• Garlic Granules\n• Garlic Powder\n• Garlic Chopped\n• Garlic Kibbled",
-        "pricing": "Contact Trade Desk",
+        "name": "Suszony Czosnek (Dehydrated Garlic)",
+        "desc": "Suszony czosnek produkowany z wyselekcjonowanych świeżych ząbków czosnku, które są czyszczone, krojone, suszone i przetwarzane w warunkach higienicznych. Zachowuje ostry, wyrazisty zapach, pikantny smak i walory odżywcze świeżego czosnku przy długiej trwałości.",
+        "details": {
+          "applications": "• Przemysł Przetwórstwa Spożywczego\n• Mieszanki Przypraw & Seasoning\n• Dania Gotowe & Produkty do Samodzielnego Przyrządzenia\n• Zupy & Sosy\n• Przekąski & Wytrawne Chrupki\n• Zupki Błyskawiczne & Makarony\n• Przetwórstwo Mięsne & Drobiowe\n• Marynaty i Przetwory\n• Gastronomia & Catering"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "India (Sourced from Gujarat, Madhya Pradesh, and Rajasthan)",
-          "packaging": "10 kg Food Grade Poly Bags • 20 kg Corrugated Boxes • 25 kg HDPE Bags • 25 kg Paper Bags with Inner Liner • Private Label & Bulk Packaging Available",
-          "purity": "100% Pure Garlic • Hygienically Processed",
-          "grade": "Premium Export Grade • A Grade • Standard Grade • Customized Specifications Available",
-          "minOrder": "500 Kilograms"
+          "origin": "Indie (Gudźarat, Madhya Pradesh i Radżastan)",
+          "availableForms": ["Płatki Czosnkowe (Flakes)", "Czosnek Drobno Siekany (Minced)", "Grys Czosnkowy (Granules)", "Proszek Czosnkowy", "Czosnek Siekany (Chopped)", "Czosnek Śrutowany (Kibbled)"],
+          "packaging": "Worki foliowe spożywcze 10 kg • Kartony z tektury falistej 20 kg • Worki HDPE 25 kg • Worki papierowe 25 kg z wkładką PE • Opakowania masowe i Private Label",
+          "purity": "100% Czysty Czosnek • Higienicznie Przetwarzany",
+          "grade": "Jakość Eksportowa Premium • Klasa A • Standard • Specyfikacje na Zamówienie",
+          "minOrder": "100 Kilogramów"
         }
       },
       "dv-ginger": {
-        "name": "Dehydrated Ginger",
-        "desc": "Premium-quality dehydrated ginger prepared from carefully selected fresh ginger. It is hygienically processed and dried to preserve its natural aroma, flavour, colour, and functional properties. Suitable for food manufacturers, spice blenders, seasoning companies, and export markets.\n\nApplications:\n• Spice blends and masala manufacturing\n• Ginger tea and instant beverages\n• Soups, sauces & gravies\n• Bakery & confectionery products\n• Ready-to-eat and ready-to-cook foods\n• Seasonings and snack applications\n• Herbal and wellness formulations\n• Food processing & industrial applications\n\nAvailable Forms:\n• Ginger Powder\n• Ginger Flakes\n• Ginger Granules\n• Ginger Slices\n• Ginger Chopped/Cut",
-        "pricing": "Contact Trade Desk",
+        "name": "Suszony Imbir (Dehydrated Ginger)",
+        "desc": "Suszony imbir jakości premium wytwarzany z dojrzałych kłączy świeżego imbiru. Poddany kontrolowanemu suszeniu w celu zachowania ostrego, rozgrzewającego smaku, cytrusowo-korzennego aromatu i cennych właściwości funkcjonalnych.",
+        "details": {
+          "applications": "• Mieszanki przyprawowe i produkcja masali\n• Herbaty imbirowe i napoje instant\n• Zupy, sosy i wywary\n• Piekarnictwo, pierniki i herbatniki\n• Dania gotowe i zestawy obiadowe\n• Przyprawy stołowe i przekąski\n• Receptury ziołowe i wellness\n• Przemysł spożywczy i zastosowania przemysłowe"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "India — sourced from selected ginger-growing regions and processed under hygienic conditions",
-          "packaging": "1 kg, 5 kg, 10 kg, 20 kg, 25 kg • Customized private-label packaging available",
-          "purity": "Uniform colour, aroma & flavour • Low-moisture dehydrated product",
-          "grade": "Premium Export Grade • Food Grade • Lab testing and export documentation available on request",
-          "minOrder": "500 Kilograms"
+          "origin": "Indie — wyselekcjonowane zagłębia upraw imbiru, higieniczne przetwarzanie",
+          "availableForms": ["Proszek Imbirowy", "Płatki Imbirowe (Flakes)", "Grys Imbirowy (Granules)", "Plastry Imbiru (Slices)", "Kawałki Cięte"],
+          "packaging": "1 kg, 5 kg, 10 kg, 20 kg, 25 kg • Dostępne opakowania Private Label",
+          "purity": "Jednolity kolor, aromat & smak • Niska wilgotność po dehydratacji",
+          "grade": "Jakość Eksportowa Premium • Food Grade • Certyfikaty laboratoryjne i dokumentacja eksportowa na życzenie",
+          "minOrder": "100 Kilogramów"
         }
       },
       "dv-tomato": {
-        "name": "Dehydrated Tomato",
-        "desc": "Premium-quality tomatoes carefully selected, washed, sliced, and dehydrated under controlled conditions to retain their natural colour, flavour, aroma, and nutritional value.\n\nApplications:\n• Used in soups, sauces, gravies, instant foods, pizza toppings, pasta, seasoning blends, ready-to-eat meals, snacks, spice mixes, and food-processing applications.\n\nAvailable Forms:\n• Tomato Flakes\n• Tomato Slices\n• Tomato Granules\n• Tomato Powder\n• Tomato Chunks\n\nShelf Life & Storage:\n• Shelf Life: Typically 12–18 months when stored in a cool, dry place in sealed packaging.\n• Storage: Store in a cool, dry place away from direct sunlight and moisture.",
-        "pricing": "Contact Trade Desk",
+        "name": "Suszone Pomidory (Dehydrated Tomato)",
+        "desc": "Starannie wyselekcjonowane pomidory, myte, krojone i suszone w ściśle kontrolowanych warunkach dla zachowania naturalnej czerwieni, głębokiego smaku umami i likopenu.",
+        "details": {
+          "applications": "• Zupy, sosy, buliony, dania instant, dodatki do pizzy, makaronów, posypki przyprawowe, dania gotowe, przekąski, mieszanki przypraw i przemysłowe przetwórstwo spożywcze.",
+          "shelfLifeStorage": "• Okres Przydatności: Standardowo 12–18 miesięcy w suchym, chłodnym miejscu w szczelnym opakowaniu.\n• Przechowywanie: Przechowywać w suchym i chłodnym miejscu, z dala od bezpośredniego światła słonecznego i wilgoci."
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "India",
-          "packaging": "10 kg / 20 kg / 25 kg bulk food-grade bags or cartons with inner liner • Customized packaging available",
-          "purity": "100% Pure Tomato • Retains natural colour, flavour, aroma & nutrition",
-          "grade": "Food Grade / Export Grade (Customized specifications available as per buyer requirement)",
-          "minOrder": "500 Kilograms"
+          "origin": "Indie",
+          "availableForms": ["Płatki Pomidorowe (Flakes)", "Plasterki Pomidora (Slices)", "Grys Pomidorowy (Granules)", "Proszek Pomidorowy", "Kawałki Pomidorów (Chunks)"],
+          "packaging": "Atestowane worki lub kartony 10 kg / 20 kg / 25 kg z wkładką polietylenową • Opakowania na zamówienie",
+          "purity": "100% Czysty Pomidor • Zachowany naturalny kolor, smak, aromat i składniki odżywcze",
+          "grade": "Food Grade / Jakość Eksportowa (Specyfikacje niestandardowe na życzenie)",
+          "minOrder": "100 Kilogramów"
         }
       },
       "dv-carrot": {
-        "name": "Dehydrated Carrot",
-        "desc": "Dehydrated Carrot is prepared from fresh, carefully selected carrots that are washed, sorted, cut, and gently dehydrated to reduce moisture while preserving their natural color, flavor, and nutritional properties. It offers convenient storage, longer shelf life, and consistent quality for food processing and culinary applications.\n\nApplications:\n• Soups, sauces & gravies\n• Ready-to-eat and instant foods\n• Seasoning & spice blends\n• Noodles, pasta & instant meals\n• Snacks and savory products\n• Bakery & savory bakery products\n• Baby food and nutritional mixes\n• Food-service and industrial food processing\n\nAvailable Forms:\n• Carrot Flakes\n• Carrot Granules\n• Carrot Powder\n• Carrot Slices\n• Carrot Dices",
-        "pricing": "Contact Trade Desk",
+        "name": "Suszona Marchew (Dehydrated Carrot)",
+        "desc": "Wytwarzana ze świeżej marchwi, myta, krojona i delikatnie suszona, aby zachować żywy pomarańczowy odcień, naturalną słodycz i beta-karoten. Oferuje długi termin przydatności i wygodę dozowania.",
+        "details": {
+          "applications": "• Zupy, sosy i buliony\n• Dania gotowe i żywność instant\n• Mieszanki przyprawowe i warzywne\n• Makarony, noodle i dania błyskawiczne\n• Słone przekąski i chrupki\n• Wytrawne wypieki piekarnicze\n• Żywność dla niemowląt i mieszanki odżywcze\n• Catering i przemysł przetwórstwa żywności"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "India",
-          "packaging": "100 g, 250 g, 500 g, 1 kg, 5 kg, 10 kg, 20–25 kg bulk packaging • Customized export packaging available",
-          "purity": "Gently Dehydrated • Preserves Natural Color & Flavor",
-          "grade": "Premium Food Grade • Standard Food Grade • Industrial Food Grade • Customized specifications available",
-          "minOrder": "500 Kilograms"
+          "origin": "Indie",
+          "availableForms": ["Płatki Marchwiowe (Flakes)", "Grys z Marchwi (Granules)", "Proszek z Marchwi", "Plastry Marchwi (Slices)", "Kostka z Marchwi (Dices)"],
+          "packaging": "100 g, 250 g, 500 g, 1 kg, 5 kg, 10 kg, opakowania masowe 20–25 kg • Dostępne opakowania eksportowe na zamówienie",
+          "purity": "Delikatnie Dehydratyzowana • Naturalny Kolor & Smak",
+          "grade": "Food Grade Premium • Food Grade Standard • Klasa Przemysłowa • Dostępne specyfikacje niestandardowe",
+          "minOrder": "100 Kilogramów"
         }
       },
       "dv-beetroot": {
-        "name": "Dehydrated Beetroot",
-        "desc": "Dehydrated Beetroot is prepared from fresh, carefully selected beetroot that is cleaned, sliced, and dehydrated under controlled conditions to reduce moisture while preserving its natural colour, flavour, aroma, and nutritional properties. It offers a convenient, shelf-stable alternative to fresh beetroot.\n\nApplications:\n• Food & beverage manufacturing\n• Soups, sauces & gravies\n• Bakery & confectionery products\n• Smoothies, juices & health drinks\n• Seasoning and spice blends\n• Natural food colouring\n• Instant food preparations\n• Snack and ready-to-eat products\n• Nutraceutical and functional food applications\n\nAvailable Forms:\n• Beetroot Flakes\n• Beetroot Powder\n• Beetroot Granules\n• Beetroot Slices\n• Beetroot Dice",
-        "pricing": "Contact Trade Desk",
+        "name": "Suszony Burak (Dehydrated Beetroot)",
+        "desc": "Wytwarzany z czerwonych buraków ćwikłowych suszonych w kontrolowanych warunkach, aby zredukować wilgoć z zachowaniem głębokiej rubinowej barwy, słodko-ziemistego smaku i właściwości prozdrowotnych.",
+        "details": {
+          "applications": "• Przemysł spożywczy i napojowy\n• Zupy, sosy i wywary\n• Wyroby piekarnicze i cukiernicze\n• Smoothie, soki i napoje prozdrowotne\n• Przyprawy i mieszanki warzywne\n• Naturalny barwnik spożywczy\n• Produkty instant\n• Przekąski i dania gotowe\n• Formuły nutraceutyczne i żywność funkcjonalna"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "India — sourced from selected beetroot-growing regions and processed under controlled hygienic conditions",
-          "packaging": "100 g, 250 g, 500 g, 1 kg, 5 kg, 10 kg, 20 kg, 25 kg • Bulk export packaging: Food-grade inner liner with PP/HDPE outer",
-          "purity": "Controlled Hygienic Processing • Retains Natural Colour & Aroma",
-          "grade": "Food Grade • Export Grade • Premium Grade available on request • Custom specifications available",
-          "minOrder": "500 Kilograms"
+          "origin": "Indie — wyselekcjonowane uprawy buraka, higieniczne przetwarzanie",
+          "availableForms": ["Płatki z Buraka (Flakes)", "Proszek z Buraka", "Grys z Buraka (Granules)", "Plastry z Buraka (Slices)", "Kostka z Buraka (Dices)"],
+          "packaging": "100 g, 250 g, 500 g, 1 kg, 5 kg, 10 kg, 20 kg, 25 kg • Opakowania eksportowe z workiem wewnętrznym food-grade i workiem PP/HDPE",
+          "purity": "Kontrolowany Proces Higieniczny • Zachowana Naturalna Barwa i Aromat",
+          "grade": "Food Grade • Jakość Eksportowa • Klasa Premium na życzenie • Specyfikacje dostosowane do wymagań",
+          "minOrder": "100 Kilogramów"
         }
       },
       "dv-spinach": {
-        "name": "Dehydrated Spinach",
-        "desc": "Dehydrated Spinach is fresh spinach that is carefully washed, sorted, processed, and dehydrated to remove moisture while preserving its characteristic green colour, flavour, aroma, and nutritional value. It offers a convenient, shelf-stable alternative to fresh spinach and is suitable for food manufacturing and commercial applications.\n\nAvailable Forms & Applications:\n• Spinach Flakes\n• Spinach Granules\n• Spinach Powder\n• Spinach Chopped\n• Spinach Crushed\n\nStorage:\n• Store in a cool, dry place away from direct sunlight and moisture.",
-        "pricing": "Contact Trade Desk",
+        "name": "Suszony Szpinak (Dehydrated Spinach)",
+        "desc": "Starannie umyty, poselekcjonowany i wysuszony świeży szpinak. Zachowuje charakterystyczny zielony kolor, smak świeżych liści, aromat oraz cenne żelazo i chlorofil.",
+        "details": {
+          "applications": "• Płatki Szpinakowe (Spinach Flakes)\n• Grys Szpinakowy (Spinach Granules)\n• Proszek Szpinakowy (Spinach Powder)\n• Szpinak Siekany (Spinach Chopped)\n• Szpinak Kruszony (Spinach Crushed)",
+          "storage": "• Przechowywać w suchym i chłodnym miejscu, z dala od bezpośredniego światła słonecznego i wilgoci."
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "India — sourced from selected spinach-growing regions and processed under controlled hygienic conditions",
-          "packaging": "100 g, 250 g, 500 g, 1 kg, 5 kg, 10 kg, 20 kg, 25 kg • Custom bulk packaging as per buyer requirement",
-          "purity": "Characteristic Green Colour & Natural Flavor Preserved",
-          "grade": "Food Grade • Export Grade • Industrial/Commercial Grade • Customized specifications available",
-          "minOrder": "500 Kilograms"
+          "origin": "Indie — wyselekcjonowane plantacje szpinaku, kontrolowany proces higieniczny",
+          "availableForms": ["Płatki Szpinakowe (Flakes)", "Grys Szpinakowy (Granules)", "Proszek Szpinakowy", "Szpinak Siekany (Chopped)", "Szpinak Kruszony (Crushed)"],
+          "packaging": "100 g, 250 g, 500 g, 1 kg, 5 kg, 10 kg, 20 kg, 25 kg • Opakowania masowe według wymagań zamawiającego",
+          "purity": "Naturalny Zielony Kolor i Pełnia Świeżego Smaku",
+          "grade": "Food Grade • Jakość Eksportowa • Zastosowanie Przemysłowe/Handlowe • Specyfikacje na Zamówienie",
+          "minOrder": "100 Kilogramów"
         }
       },
       "dv-cabbage": {
-        "name": "Dehydrated Cabbage",
-        "desc": "Dehydrated Cabbage is made from fresh, quality cabbage that is carefully cleaned, cut, and dehydrated to remove moisture while preserving its natural flavour, colour, and nutritional properties. It offers longer shelf life, easy storage, and convenient usage without refrigeration.\n\nApplications:\n• Instant soups & soup mixes\n• Noodles, pasta & ready-to-eat meals\n• Pickles and chutneys\n• Spice & seasoning blends\n• Snack seasonings\n• Sauces, gravies & curry mixes\n• Instant food products\n• Bakery & savoury products\n• Food-service and industrial food processing\n\nAvailable Forms:\n• Flakes\n• Granules\n• Powder\n• Slices\n• Dices\n\nStorage:\n• Store in a cool, dry place away from direct sunlight and moisture.",
-        "pricing": "Contact Trade Desk",
+        "name": "Suszona Kapusta (Dehydrated Cabbage)",
+        "desc": "Suszona kapusta biała wyprodukowana z dojrzałych główek kapusty poddanych higienicznej obróbce. Zachowuje naturalną chrupkość po rehydratacji, słodkawy smak i właściwości odżywcze bez konieczności chłodzenia.",
+        "details": {
+          "applications": "• Zupy błyskawiczne i mieszanki zupowe\n• Noodle, makarony i dania gotowe\n• Kwaszonki, pikle i chutney\n• Mieszanki przyprawowe i warzywne\n• Przyprawy do przekąsek\n• Sosy, buliony i bazy curry\n• Produkty spożywcze instant\n• Wytrawne wypieki i farsze\n• Przemysł spożywczy i gastronomia"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "India – sourced from selected cabbage-growing regions and processed under controlled hygienic conditions",
-          "packaging": "5 kg, 10 kg, 20 kg, 25 kg, 50 kg • Customized packaging available on request",
-          "purity": "Cleaned, Cut & Dehydrated • Preserves Natural Flavour & Colour",
-          "grade": "Food Grade • Export Grade • Premium Grade • Industrial / Bulk Grade • Customized specifications available",
-          "minOrder": "500 Kilograms"
+          "origin": "Indie – wyselekcjonowane regiony rolnicze, higieniczne suszenie",
+          "availableForms": ["Płatki (Flakes)", "Grys (Granules)", "Proszek", "Plasterki (Slices)", "Kostka (Dices)"],
+          "packaging": "5 kg, 10 kg, 20 kg, 25 kg, 50 kg • Dostępne opakowania niestandardowe",
+          "purity": "Oczyszczona, Krojona & Suszona • Naturalny Smak i Barwa",
+          "grade": "Food Grade • Jakość Eksportowa • Klasa Premium • Dostawy Hurtowe i Przemysłowe • Specyfikacje na Zamówienie",
+          "minOrder": "100 Kilogramów"
         }
       },
+
+      /* ==================== 7. DEHYDRATED FRUITS ==================== */
       "df-banana": {
-        "name": "Plasterki Banana",
-        "desc": "Słodkie banany Cavendish, suszone naturalnie, bez chemicznych konserwantów, idealne do organicznych mieszanek przekąsek.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Suszone Plastry Banana (Banana Slices)",
+        "desc": "Przygotowane z dojrzałych bananów, łagodnie suszone dla zachowania naturalnej słodyczy, aromatu, jasnej barwy i wartości odżywczych. Wygodne w użyciu i trwałe.",
+        "details": {
+          "applications": "• Płatki śniadaniowe\n• Granola & musli\n• Mieszanki studenckie & trail mix\n• Piekarnictwo & cukiernictwo\n• Wyroby cukiernicze\n• Zdrowe przekąski\n• Smoothie\n• Desery\n• Żywność dla dzieci\n• Przetwórstwo spożywcze"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Wyżyny Wayanad w Indiach",
-          "packaging": "Worki foliowe zgrzewane próżniowo w kartonach zbiorczych (10kg)",
-          "purity": "Bez dodatku cukru, siarczynów i barwników",
-          "grade": "Wysokiej jakości plastry o długim kroju",
-          "minOrder": "500 kilogramów"
+          "origin": "Indie – wyselekcjonowane plantacje bananów.",
+          "availableForms": ["Plastry (Slices)", "Chipsy (Chips)", "Kostka (Dices)", "Kawałki (Pieces)", "Płatki (Flakes)", "Proszek"],
+          "packaging": "100 g • 250 g • 500 g • 1 kg • 5 kg • 10 kg • 20 kg • 25 kg • Opakowania masowe na zamówienie",
+          "purity": "Bez Dodatku Cukru, Siarczynów i Barwników",
+          "grade": "Food Grade • Jakość Eksportowa • Klasa Przemysłowa / Handlowa",
+          "minOrder": "100 Kilogramów"
         }
       },
       "df-mango": {
-        "name": "Plasterki Mango",
-        "desc": "Ręcznie krojone paski mango Alphonso i Kesar, suszone na powietrzu, aby zachować słodki tropikalny zapach i miękką, ciągnącą się, wyśmienitą konsystencję.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Suszone Plastry Mango (Mango Slices)",
+        "desc": "Wytwarzane z dojrzałych indyjskich owoców mango. Zachowują słodki, tropikalny smak, intensywny aromat i słoneczny złocisty kolor.",
+        "details": {
+          "applications": "• Zdrowe przekąski\n• Mieszanki studenckie\n• Płatki śniadaniowe\n• Cukiernictwo & ciasta\n• Słodycze & żelki\n• Desery\n• Smoothie\n• Napoje\n• Przetwory owocowe\n• Przetwórstwo spożywcze"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Sady Ratnagiri, Indie",
-          "packaging": "Worki foliowe zgrzewane próżniowo w kartonach zbiorczych (10kg)",
-          "purity": "Bez dodatku cukru, siarczynów i barwników",
-          "grade": "Wysokiej jakości plastry o długim kroju",
-          "minOrder": "500 kilogramów"
+          "origin": "Indie – wiodące plantacje mango.",
+          "availableForms": ["Płatki (Flakes)", "Kawałki (Pieces)", "Proszek", "Plastry (Slices)", "Kostka (Dices)", "Grube Kawałki (Chunks)"],
+          "packaging": "100 g • 250 g • 500 g • 1 kg • 5 kg • 10 kg • 20 kg • 25 kg • Opakowania masowe na zamówienie",
+          "purity": "Bez Dodatku Cukru, Siarczynów i Barwników",
+          "grade": "Food Grade • Jakość Eksportowa • Klasa Przemysłowa / Handlowa",
+          "minOrder": "100 Kilogramów"
         }
       },
       "df-pineapple": {
-        "name": "Plasterki Ananasa",
-        "desc": "Wysokiej jakości suszone plastry dojrzewającego w słońcu organicznego ananasa, przeznaczone do torebek z żywnością dla smakoszy i dodatków zbożowych.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Suszone Plastry Ananasa (Pineapple Slices)",
+        "desc": "Wyprodukowane z soczystych ananasów, suszone w kontrolowanych warunkach, zachowujące słodko-kwaśną tropikalną nutę i naturalny aromat.",
+        "details": {
+          "applications": "• Piekarnictwo & ciasta\n• Wyroby cukiernicze\n• Płatki śniadaniowe\n• Granola\n• Mieszanki bakaliowe\n• Desery\n• Przekąski owocowe\n• Napoje orzeźwiające\n• Mieszanki suszonych owoców\n• Wyroby jogurtowe\n• Przetwórstwo spożywcze"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Maharasztra, Indie",
-          "packaging": "Worki foliowe zgrzewane próżniowo w kartonach zbiorczych (10kg)",
-          "purity": "Bez dodatku cukru, siarczynów i barwników",
-          "grade": "Wysokiej jakości plastry o długim kroju",
-          "minOrder": "500 kilogramów"
+          "origin": "Indie – plantacje ananasów.",
+          "availableForms": ["Płatki (Flakes)", "Grube Kawałki (Chunks)", "Proszek", "Plastry (Slices)", "Kostka (Dices)", "Kawałki (Pieces)"],
+          "packaging": "100 g • 250 g • 500 g • 1 kg • 5 kg • 10 kg • 20 kg • 25 kg • Opakowania masowe na zamówienie",
+          "purity": "Bez Dodatku Cukru, Siarczynów i Barwników",
+          "grade": "Food Grade • Jakość Eksportowa • Klasa Przemysłowa / Handlowa",
+          "minOrder": "100 Kilogramów"
         }
       },
       "df-apple": {
-        "name": "Plasterki Jabłka",
-        "desc": "Wysokiej jakości suszone plastry dojrzewających w słońcu organicznych plasterków jabłek, przeznaczone do torebek z żywnością dla smakoszy i dodatków zbożowych.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Suszone Plastry Jabłka (Apple Slices)",
+        "desc": "Wytwarzane ze świeżych jabłek, krojone i suszone z zachowaniem chrupkości, naturalnego aromatu oraz witamin.",
+        "details": {
+          "applications": "• Płatki śniadaniowe\n• Granola\n• Ciasta & piekarnictwo\n• Cukiernictwo\n• Mieszanki przekąskowe\n• Mieszanki herbat owocowych\n• Desery\n• Mieszanki owocowe\n• Musy & nadzienia jabłkowe\n• Przetwórstwo żywności"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Maharasztra, Indie",
-          "packaging": "Worki foliowe zgrzewane próżniowo w kartonach zbiorczych (10kg)",
-          "purity": "Bez dodatku cukru, siarczynów i barwników",
-          "grade": "Wysokiej jakości plastry o długim kroju",
-          "minOrder": "500 kilogramów"
+          "origin": "Indie – wyselekcjonowane sady jabłkowe.",
+          "availableForms": ["Płatki (Flakes)", "Grube Kawałki (Chunks)", "Proszek", "Plastry (Slices)", "Kostka (Dices)", "Kawałki (Pieces)"],
+          "packaging": "100 g • 250 g • 500 g • 1 kg • 5 kg • 10 kg • 20 kg • 25 kg • Opakowania masowe na zamówienie",
+          "purity": "Bez Dodatku Cukru, Siarczynów i Barwników",
+          "grade": "Food Grade • Jakość Eksportowa • Klasa Przemysłowa / Handlowa",
+          "minOrder": "100 Kilogramów"
         }
       },
       "df-papaya": {
-        "name": "Plasterki Papai",
-        "desc": "Wysokiej jakości suszone plastry dojrzewającej w słońcu organicznej papai, przeznaczone do torebek z żywnością dla smakoszy i dodatków zbożowych.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Suszone Plastry Papai (Papaya Slices)",
+        "desc": "Suszona papaja powstaje z dojrzałych owoców, dając słodkie, mięsiste i trwałe plastry owocowe.",
+        "details": {
+          "applications": "• Piekarnictwo & ciasta\n• Wyroby cukiernicze\n• Mieszanki suszonych owoców\n• Płatki śniadaniowe\n• Granola & musli\n• Trail mix\n• Desery\n• Zdrowe przekąski\n• Napoje\n• Produkcja żywności"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Maharasztra, Indie",
-          "packaging": "Worki foliowe zgrzewane próżniowo w kartonach zbiorczych (10kg)",
-          "purity": "Bez dodatku cukru, siarczynów i barwników",
-          "grade": "Wysokiej jakości plastry o długim kroju",
-          "minOrder": "500 kilogramów"
+          "origin": "Indie – wyselekcjonowane uprawy papai.",
+          "availableForms": ["Płatki (Flakes)", "Grube Kawałki (Chunks)", "Proszek", "Plastry (Slices)", "Kostka (Dices)", "Kawałki (Pieces)", "Sześciany (Cubes)"],
+          "packaging": "100 g • 250 g • 500 g • 1 kg • 5 kg • 10 kg • 20 kg • 25 kg • Opakowania masowe na zamówienie",
+          "purity": "Bez Dodatku Cukru, Siarczynów i Barwników",
+          "grade": "Food Grade • Jakość Eksportowa • Klasa Przemysłowa / Handlowa",
+          "minOrder": "100 Kilogramów"
         }
       },
       "df-strawberry": {
-        "name": "Plasterki Truskawek",
-        "desc": "Wysokiej jakości suszone plastry dojrzewających w słońcu organicznych truskawek, przeznaczone do torebek z żywnością dla smakoszy i dodatków zbożowych.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Suszone Plastry Truskawki (Strawberry Slices)",
+        "desc": "Suszone truskawki przygotowywane z aromatycznych owoców truskawki, zachowujące głęboki czerwony kolor, słodko-kwaśny smak i urzekający zapach.",
+        "details": {
+          "applications": "• Płatki śniadaniowe\n• Granola\n• Ciasta & wyroby piekarnicze\n• Cukiernictwo\n• Czekolady & praliny\n• Desery\n• Jogurty\n• Lody\n• Smoothie\n• Mieszanki przekąskowe\n• Zastosowania w napojach"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Maharasztra, Indie",
-          "packaging": "Worki foliowe zgrzewane próżniowo w kartonach zbiorczych (10kg)",
-          "purity": "Bez dodatku cukru, siarczynów i barwników",
-          "grade": "Wysokiej jakości plastry o długim kroju",
-          "minOrder": "500 kilogramów"
+          "origin": "Indie – plantacje truskawek.",
+          "availableForms": ["Płatki (Flakes)", "Połówki (Halves)", "Proszek", "Plastry (Slices)", "Kostka (Dices)", "Kawałki (Pieces)", "Kruszone (Crushed)"],
+          "packaging": "100 g • 250 g • 500 g • 1 kg • 5 kg • 10 kg • 20 kg • 25 kg • Opakowania masowe na zamówienie",
+          "purity": "Bez Dodatku Cukru, Siarczynów i Barwników",
+          "grade": "Food Grade • Jakość Eksportowa • Klasa Przemysłowa / Handlowa",
+          "minOrder": "100 Kilogramów"
         }
       },
       "df-guava": {
-        "name": "Plasterki Gujawy",
-        "desc": "Wysokiej jakości suszone plastry dojrzewających w słońcu organicznych plastrów gujawy, przeznaczone do torebek z żywnością dla smakoszy i dodatków zbożowych.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+        "name": "Suszone Plastry Guawy (Guava Slices)",
+        "desc": "Przygotowane z wyselekcjonowanych owoców guawy, suszone higienicznie, dające mięsiste plastry o urzekającym zapachu i słodkim smaku.",
+        "details": {
+          "applications": "• Przekąski owocowe\n• Mieszanki suszonych owoców\n• Płatki śniadaniowe\n• Granola\n• Piekarnictwo & ciasta\n• Cukiernictwo\n• Napoje owocowe\n• Desery\n• Smoothie\n• Przetwórstwo żywności"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Maharasztra, Indie",
-          "packaging": "Worki foliowe zgrzewane próżniowo w kartonach zbiorczych (10kg)",
-          "purity": "Bez dodatku cukru, siarczynów i barwników",
-          "grade": "Wysokiej jakości plastry o długim kroju",
-          "minOrder": "500 kilogramów"
+          "origin": "Indie – plantacje guawy.",
+          "availableForms": ["Płatki (Flakes)", "Grube Kawałki (Chunks)", "Proszek", "Plastry (Slices)", "Kostka (Dices)", "Kawałki (Pieces)"],
+          "packaging": "100 g • 250 g • 500 g • 1 kg • 5 kg • 10 kg • 20 kg • 25 kg • Opakowania masowe na zamówienie",
+          "purity": "Bez Dodatku Cukru, Siarczynów i Barwników",
+          "grade": "Food Grade • Jakość Eksportowa • Klasa Przemysłowa / Handlowa",
+          "minOrder": "100 Kilogramów"
         }
       },
-      "fl-onion": {
-        "name": "Płatki Cebulowe",
-        "desc": "Idealnie pokrojone 10mm płatki cebuli czerwonej i białej, systematycznie suszone na powietrzu w celu zachowania naturalnej słodkiej allicyny, idealne do makaronów typu fast food i sosów.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+      "df-Orange": {
+        "name": "Suszone Plastry Pomarańczy (Orange Slices)",
+        "desc": "Wytwarzane ze świeżych pomarańczy. Zachowują naturalny, rześki aromat cytrusowy i wyrazisty smak. Znakomite do herbat, koktajli i dekoracji.",
+        "details": {
+          "applications": "• Mieszanki herbat owocowych & ziołowych\n• Napoje orzeźwiające\n• Piekarnictwo & wyroby cukiernicze\n• Cukiernictwo\n• Desery\n• Płatki śniadaniowe\n• Mieszanki przekąskowe\n• Garnish do koktajli i potraw\n• Sosy i dressingi\n• Przyprawy\n• Przetwórstwo spożywcze"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Dolina Nashik, Indie",
-          "packaging": "Pudła z podwójnej tektury falistej ze zgrzewaną wkładką",
-          "purity": "Gwarantowana wilgotność < 5%, zero pyłu",
-          "grade": "Wyśmienity płatek cięty (10-12mm)",
-          "minOrder": "500 kilogramów"
+          "origin": "Indie – wiodące plantacje pomarańczy.",
+          "availableForms": ["Płatki (Flakes)", "Plastry Całe Koła (Wheels)", "Proszek", "Plastry (Slices)", "Skórka Otarte Zest (Zest)", "Kawałki (Pieces)", "Skórka Pomarańczowa (Peel)"],
+          "packaging": "100 g • 250 g • 500 g • 1 kg • 5 kg • 10 kg • 20 kg • 25 kg • Opakowania masowe na zamówienie",
+          "purity": "Bez Dodatku Cukru, Siarczynów i Barwników",
+          "grade": "Food Grade • Jakość Eksportowa • Klasa Przemysłowa / Handlowa",
+          "minOrder": "100 Kilogramów"
         }
       },
-      "fl-garlic": {
-        "name": "Płatki Czosnku",
-        "desc": "Suszone płatki czosnku dzielą się czysto, zapewniając ostrą skórkę allium i szybkie nawodnienie w opakowaniach gotowych posiłków.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+      "df-Lemon": {
+        "name": "Suszone Plastry Cytryny (Lemon Slices)",
+        "desc": "Starannie suszone plastry cytryn, idealne jako dodatek do herbat, wód smakowych i dekoracji kulinarnych o intensywnym zapachu i kwaskowatym smaku.",
+        "details": {
+          "applications": "• Herbaty i napary ziołowe\n• Napoje orzeźwiające & woda smakowa\n• Piekarnictwo & ciasta\n• Cukiernictwo\n• Mieszanki przyprawowe\n• Sosy & dressingi\n• Marynaty do mięs i ryb\n• Desery\n• Dekoracja napojów (Garnish)\n• Przetwórstwo spożywcze"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Płaskowyż Malwa, Indie",
-          "packaging": "Pudła z podwójnej tektury falistej ze zgrzewaną wkładką",
-          "purity": "Gwarantowana wilgotność < 5%, zero pyłu",
-          "grade": "Wyśmienity płatek cięty (10-12mm)",
-          "minOrder": "500 kilogramów"
+          "origin": "Indie – plantacje cytryn.",
+          "availableForms": ["Plastry (Slices)", "Plastry Koła (Wheels)", "Kawałki (Pieces)", "Skórka Otarte Zest (Zest)", "Skórka Cytrynowa (Peel)", "Płatki (Flakes)", "Proszek"],
+          "packaging": "100 g • 250 g • 500 g • 1 kg • 5 kg • 10 kg • 20 kg • 25 kg • Opakowania masowe na zamówienie",
+          "purity": "Bez Dodatku Cukru, Siarczynów i Barwników",
+          "grade": "Food Grade • Jakość Eksportowa • Klasa Przemysłowa / Handlowa",
+          "minOrder": "100 Kilogramów"
         }
       },
-      "fl-potato": {
-        "name": "Płatki Ziemniaczane",
-        "desc": "Premium suszone płatki ziemniaczane Płatki suszone, aby zachować intensywność koloru i teksturę komórkową, przeznaczone do szybkich, wykwintnych posiłków.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+      "df-Watermelon": {
+        "name": "Suszone Plastry Arbuza (Watermelon Slices)",
+        "desc": "Plastry arbuza poddane kontrolowanej dehydratacji, tworzące oryginalną przekąskę owocową o słodkim smaku i atrakcyjnym wyglądzie.",
+        "details": {
+          "applications": "• Zdrowe przekąski owocowe\n• Trail mix\n• Płatki śniadaniowe\n• Granola\n• Wyroby cukiernicze\n• Piekarnictwo & ciastka\n• Desery\n• Napoje owocowe\n• Mieszanki owocowe\n• Przemysł spożywczy"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Maharasztra, Indie",
-          "packaging": "Pudła z podwójnej tektury falistej ze zgrzewaną wkładką",
-          "purity": "Gwarantowana wilgotność < 5%, zero pyłu",
-          "grade": "Wyśmienity płatek cięty (10-12mm)",
-          "minOrder": "500 kilogramów"
+          "origin": "Indie – wyselekcjonowane uprawy arbuzów.",
+          "availableForms": ["Plastry (Slices)", "Kostka (Dices)", "Sześciany (Cubes)", "Kawałki (Pieces)", "Płatki (Flakes)", "Proszek"],
+          "packaging": "100 g • 250 g • 500 g • 1 kg • 5 kg • 10 kg • 20 kg • 25 kg • Opakowania masowe na zamówienie",
+          "purity": "Bez Dodatku Cukru, Siarczynów i Barwników",
+          "grade": "Food Grade • Jakość Eksportowa • Klasa Przemysłowa / Handlowa",
+          "minOrder": "100 Kilogramów"
         }
       },
-      "fl-tomato": {
-        "name": "Płatki Pomidorowe",
-        "desc": "Premium suszone płatki pomidorowe Płatki suszone w celu zachowania intensywności koloru i tekstury komórkowej do szybkich, wykwintnych posiłków.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+      "df-Jackfruit": {
+        "name": "Suszone Kawałki Jackfruita (Jackfruit Slices)",
+        "desc": "Kawałki dojrzałego jackfruita suszone powoli, zachowujące tropikalny aromat, intensywną słodycz i charakterystyczną mięsistą strukturę.",
+        "details": {
+          "applications": "• Przekąski owocowe\n• Trail mix\n• Płatki śniadaniowe\n• Granola\n• Piekarnictwo\n• Wyroby cukiernicze\n• Desery\n• Mieszanki bakalii\n• Napoje\n• Przemysł spożywczy"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Maharasztra, Indie",
-          "packaging": "Pudła z podwójnej tektury falistej ze zgrzewaną wkładką",
-          "purity": "Gwarantowana wilgotność < 5%, zero pyłu",
-          "grade": "Wyśmienity płatek cięty (10-12mm)",
-          "minOrder": "500 kilogramów"
+          "origin": "Indie – wiodące plantacje chlebowca.",
+          "availableForms": ["Plastry (Slices)", "Grube Kawałki (Chunks)", "Kawałki (Pieces)", "Kostka (Dices)", "Płatki (Flakes)", "Kruszone (Crushed)", "Proszek"],
+          "packaging": "100 g • 250 g • 500 g • 1 kg • 5 kg • 10 kg • 20 kg • 25 kg • Opakowania masowe na zamówienie",
+          "purity": "Bez Dodatku Cukru, Siarczynów i Barwników",
+          "grade": "Food Grade • Jakość Eksportowa • Klasa Przemysłowa / Handlowa",
+          "minOrder": "100 Kilogramów"
         }
       },
-      "fl-beetroot": {
-        "name": "Płatki Buraczane",
-        "desc": "Premium suszone płatki buraczane, suszone w celu zachowania intensywności koloru i tekstury komórkowej, umożliwiające szybkie posiłki dla smakoszy.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+      "df-Amla": {
+        "name": "Suszone Plastry Amli (Amla Slices)",
+        "desc": "Plastry owoców amli (agrestu indyjskiego), naturalnie bogate w witaminę C i polifenole, o cierpko-orzeźwiającym smaku. Ceniony składnik fitoterapii.",
+        "details": {
+          "applications": "• Produkty ziołowe\n• Żywność funkcjonalna\n• Zdrowe przekąski\n• Cukierki ziołowe\n• Napoje prozdrowotne\n• Herbaty ziołowe\n• Produkty dietetyczne\n• Mieszanki owocowe\n• Przetwórstwo spożywcze"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Maharasztra, Indie",
-          "packaging": "Pudła z podwójnej tektury falistej ze zgrzewaną wkładką",
-          "purity": "Gwarantowana wilgotność < 5%, zero pyłu",
-          "grade": "Wyśmienity płatek cięty (10-12mm)",
-          "minOrder": "500 kilogramów"
+          "origin": "Indie – wyselekcjonowane sady amli.",
+          "availableForms": ["Plastry (Slices)", "Kawałki (Pieces)", "Kostka (Dices)", "Płatki (Flakes)", "Kruszone (Crushed)", "Proszek"],
+          "packaging": "100 g • 250 g • 500 g • 1 kg • 5 kg • 10 kg • 20 kg • 25 kg • Opakowania masowe na zamówienie",
+          "purity": "Bez Dodatku Cukru, Siarczynów i Barwników",
+          "grade": "Food Grade • Jakość Eksportowa • Klasa Przemysłowa / Handlowa",
+          "minOrder": "100 Kilogramów"
         }
       },
-      "fl-carrot": {
-        "name": "Płatki Marchewkowe",
-        "desc": "Premium suszone płatki marchewkowe, suszone w celu zachowania intensywności koloru i tekstury komórkowej, przeznaczone do szybkich, wykwintnych posiłków.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+      "df-Coconut": {
+        "name": "Suszony Kokos (Dehydrated Coconut)",
+        "desc": "Suszony miąższ z dojrzałych orzechów kokosowych o bogatym smaku i urzekającym zapachu. Niezastąpiony w cukiernictwie i daniach orientalnych.",
+        "details": {
+          "applications": "• Piekarnictwo & ciasta\n• Wyroby cukiernicze\n• Czekolada & praliny\n• Płatki śniadaniowe\n• Granola\n• Desery\n• Curry & dania wytrawne\n• Przekąski\n• Wyroby kokosowe\n• Przemysł spożywczy"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Maharasztra, Indie",
-          "packaging": "Pudła z podwójnej tektury falistej ze zgrzewaną wkładką",
-          "purity": "Gwarantowana wilgotność < 5%, zero pyłu",
-          "grade": "Wyśmienity płatek cięty (10-12mm)",
-          "minOrder": "500 kilogramów"
+          "origin": "Indie – certyfikowane plantacje kokosowe.",
+          "availableForms": ["Wiórki Kokosowe (Desiccated)", "Płatki (Flakes)", "Chipsy (Chips)", "Wiórki Grube (Shreds)", "Plastry (Slices)", "Kostka (Dices)", "Proszek"],
+          "packaging": "100 g • 250 g • 500 g • 1 kg • 5 kg • 10 kg • 20 kg • 25 kg • Opakowania masowe na zamówienie",
+          "purity": "Bez Dodatku Cukru, Siarczynów i Barwników",
+          "grade": "Food Grade • Jakość Eksportowa • Klasa Przemysłowa / Handlowa",
+          "minOrder": "100 Kilogramów"
         }
       },
-      "fl-spinach": {
-        "name": "Płatki Szpinakowe",
-        "desc": "Premium suszone płatki szpinakowe, suszone w celu zachowania intensywności koloru i tekstury komórkowej, przeznaczone do szybkich, wykwintnych posiłków.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+      "df-Kiwi": {
+        "name": "Suszone Plastry Kiwi (Kiwi Slices)",
+        "desc": "Suszone plastry kiwi o żywej zielonej barwie, słodko-kwaśnym smaku i elastycznej konsystencji. Znakomite jako przekąska i do dekoracji ciast.",
+        "details": {
+          "applications": "• Sereal\n• Granola\n• Trail mix\n• Produkty roti & kue\n• Kembang gula\n• Makanan penutup\n• Yoghurt\n• Es krim\n• Smoothie\n• Camilan buah\n• Aplikasi pengolahan makanan"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Maharasztra, Indie",
-          "packaging": "Pudła z podwójnej tektury falistej ze zgrzewaną wkładką",
-          "purity": "Gwarantowana wilgotność < 5%, zero pyłu",
-          "grade": "Wyśmienity płatek cięty (10-12mm)",
-          "minOrder": "500 kilogramów"
+          "origin": "Indie – wyselekcjonowane sady kiwi.",
+          "availableForms": ["Plastry (Slices)", "Kostka (Dices)", "Kawałki (Pieces)", "Grube Kawałki (Chunks)", "Płatki (Flakes)", "Kruszone (Crushed)", "Proszek"],
+          "packaging": "100 g • 250 g • 500 g • 1 kg • 5 kg • 10 kg • 20 kg • 25 kg • Opakowania masowe na zamówienie",
+          "purity": "Bez Dodatku Cukru, Siarczynów i Barwników",
+          "grade": "Food Grade • Jakość Eksportowa • Klasa Przemysłowa / Handlowa",
+          "minOrder": "100 Kilogramów"
         }
       },
-      "fl-mixedveg": {
-        "name": "Mieszane płatki warzywne",
-        "desc": "Wysokiej jakości suszone, mieszane płatki warzywne, suszone w celu zachowania intensywności koloru i tekstury komórkowej, umożliwiające szybkie posiłki dla smakoszy.",
-        "pricing": "Skontaktuj się z Biurem Handlowym",
+      "df-Pomegranate": {
+        "name": "Suszone Ziarna Granatu (Pomegranate Arils)",
+        "desc": "Suszone ziarna granatu (arils) o rubinowym kolorze i wyrazistym słodko-cierpkim smaku. Obfitują w przeciwutleniacze. Doskonałe do musli, sałatek i czekolad.",
+        "details": {
+          "applications": "• Płatki śniadaniowe\n• Granola\n• Mieszanki bakaliowe\n• Piekarnictwo & ciasta\n• Wyroby cukiernicze\n• Desery\n• Napoje orzeźwiające\n• Mieszanki herbat owocowych\n• Przekąski\n• Przetwory owocowe\n• Przemysł spożywczy"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
         "spec": {
-          "origin": "Maharasztra, Indie",
-          "packaging": "Pudła z podwójnej tektury falistej ze zgrzewaną wkładką",
-          "purity": "Gwarantowana wilgotność < 5%, zero pyłu",
-          "grade": "Wyśmienity płatek cięty (10-12mm)",
-          "minOrder": "500 kilogramów"
+          "origin": "Indie – plantacje granatu.",
+          "availableForms": ["Całe Ziarna (Arils)", "Nasiona Suszone", "Kawałki (Pieces)", "Płatki (Flakes)", "Kruszone (Crushed)", "Proszek"],
+          "packaging": "100 g • 250 g • 500 g • 1 kg • 5 kg • 10 kg • 20 kg • 25 kg • Opakowania masowe na zamówienie",
+          "purity": "Bez Dodatku Cukru, Siarczynów i Barwników",
+          "grade": "Food Grade • Jakość Eksportowa • Klasa Przemysłowa / Handlowa",
+          "minOrder": "100 Kilogramów"
+        }
+      },
+
+      /* ==================== 8. PANCHGAVYA & GOMAY PRODUCTS ==================== */
+      "pg-ganesh": {
+        "name": "Rzeźba Gomay Ganesha (Gomay Ganesh)",
+        "desc": "Gomay Ganesha to tradycyjna, ręcznie wykonana figurka Ganeshy z czystego krowiego nawozu (Gomay) i naturalnych spoiw roślinnych. Łączy indyjską sztukę sakralną z ekologicznym świętowaniem.",
+        "details": {
+          "applications": "• Festiwal Ganesh Chaturthi\n• Domowe pudże i modlitwy\n• Ołtarzyki biurowe i gabinety\n• Święta i uroczystości\n• Podarunki duchowe\n• Ekologiczne ceremonie",
+          "benefits": "• Wspiera ekologiczne, bezodpadowe świętowanie\n• Wykonana w 100% z naturalnych surowców\n• Rękodzieło o wysokiej wartości artystycznej\n• Znakomita na święty dar i do devocjonalii\n• Całkowicie biodegradowalna alternatywa dla figur gipsowych"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
+        "spec": {
+          "origin": "Indie",
+          "availableForms": ["Wysokość 2 Cale", "Wysokość 3 Cale", "Wysokość 7 Cali", "Wzory i wymiary na zamówienie"],
+          "packaging": "Indywidualne opakowanie ochronne • Pudełko upominkowe • Opakowania zbiorcze • Eksportowe kartony ochronne",
+          "purity": "Naturalne • Ekologiczne • Rękodzieło",
+          "grade": "Jakość Tradycyjna",
+          "minOrder": "100 Sztuk"
+        }
+      },
+      "pg-shreeyantra": {
+        "name": "Gomay Shree Yantra",
+        "desc": "Gomay Shree Yantra to sakralny element dekoracji duchowej wykonany tradycyjnie z Gomay i naturalnych składników, inspirowany świętą geometrią i wedyjską tradycją Indii.",
+        "details": {
+          "applications": "• Pokoje do pudży i ołtarze\n• Harmonijna dekoracja domu\n• Gabinety & biura\n• Świątynie i miejsca modlitwy\n• Sale do medytacji i jogi\n• Uświęcone dary duchowe",
+          "benefits": "• Tradycyjna dekoracja przynosząca harmonię i pomyślność\n• Uświęcone naturalne rękodzieło\n• Idealna do przestrzeni medytacji i modlitwy\n• Piękny i głęboki podarunek kulturowy\n• Wybór w pełni przyjazny dla środowiska"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
+        "spec": {
+          "origin": "Indie",
+          "availableForms": ["Wymiar standardowy", "Format do powieszenia na ścianie", "Format stojący na biurko", "Wymiary i wzory na zamówienie"],
+          "packaging": "Indywidualne opakowanie ochronne • Pudełko upominkowe • Opakowania masowe • Opakowania eksportowe",
+          "purity": "Naturalne • Ekologiczne • Rękodzieło",
+          "grade": "Jakość Tradycyjna",
+          "minOrder": "100 Sztuk"
+        }
+      },
+      "pg-shubhlabh": {
+        "name": "Gomay Shubh Labh",
+        "desc": "Gomay Shubh Labh to tradycyjna zawieszka ścienna symbolizująca pomyślność, obfitość i szczęście. Wykonywana ręcznie z uświęconego Gomay i naturalnych barwników.",
+        "details": {
+          "applications": "• Dekoracja drzwi wejściowych do domu\n• Ołtarze domowe i przestrzenie pudży\n• Wejścia do sklepów i lokali handlowych\n• Biura i gabinety\n• Dekoracje świąteczne na Diwali\n• Upominki świąteczne",
+          "benefits": "• Tradycyjny symbol pomyślności i błogosławieństwa\n• Idealny na święta i ceremonie powitalne\n• Wykonany z czystych, naturalnych surowców\n• Doskonały jako upominek świąteczny\n• Ekologiczny wystrój domu"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
+        "spec": {
+          "origin": "Indie",
+          "availableForms": ["Komplet Shubh Labh", "Zawieszki ścienne", "Dekoracja futryny drzwi", "Format na biurko", "Wzory niestandardowe"],
+          "packaging": "Opakowanie jednostkowe • Pudełko prezentowe • Pakiety zestawów • Opakowania zbiorcze • Kartony eksportowe",
+          "purity": "Naturalne • Ekologiczne • Rękodzieło",
+          "grade": "Jakość Tradycyjna",
+          "minOrder": "100 Zestawów"
+        }
+      },
+      "pg-mobilestand": {
+        "name": "Ekologiczna Podstawka pod Telefon Gomay (Gomay Mobile Stand)",
+        "desc": "Gomay Mobile Stand to funkcjonalny, przyjazny środowisku gadżet wykonany ręcznie z Gomay i naturalnych spoiw. Łączy tradycyjne rzemiosło z praktycznym zastosowaniem biurowym.",
+        "details": {
+          "applications": "• Podstawka pod smartfon\n• Zastosowanie domowe\n• Biurko w pracy\n• Elegancka dekoracja biurowa\n• Stół do nauki\n• Prezenty korporacyjne i okolicznościowe",
+          "benefits": "• Praktyczny, stabilny produkt do codziennego użytku\n• Ekologiczny surowiec bezpieczny dla natury\n• Unikalny i estetyczny design\n• Wprowadza naturalne ciepło do wnętrza\n• Wspaniały pomysł na prezent w duchu eko"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
+        "spec": {
+          "origin": "Indie",
+          "availableForms": ["Standardowa podstawka", "Układ horyzontalny", "Układ wertykalny", "Kształty i grawerunki na zamówienie"],
+          "packaging": "Jednostkowe opakowanie ochronne • Pudełko upominkowe • Opakowania masowe • Opakowania eksportowe",
+          "purity": "Naturalne • Ekologiczne • Rękodzieło",
+          "grade": "Tradycyjne Rzemiosło Artystyczne",
+          "minOrder": "100 Sztuk"
+        }
+      },
+      "pg-antiradiation": {
+        "name": "Płytka Antyradiacyjna Gomay (Gomay Anti-Radiation Chip)",
+        "desc": "Gomay Anti-Radiation Chip to dyskretny element ochronny wykonany z oczyszczonego Gomay, przeznaczony do umieszczenia w pobliżu urządzeń elektronicznych w duchu tradycyjnego stylu życia.",
+        "details": {
+          "applications": "• Smartfony i telefony komórkowe\n• Laptopy & komputery PC\n• Biurka ze sprzętem elektronicznym\n• Dekoracja domu i biura\n• Drobne podarunki",
+          "benefits": "• Kompaktowy rozmiar i łatwość montażu\n• Tradycyjny produkt na bazie naturalnego Gomay\n• Ciekawy dodatek do zdrowego stylu życia\n• Naturalna koncepcja eko-ochrony\n• Świetny jako upominek"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
+        "spec": {
+          "origin": "Indie",
+          "availableForms": ["Okrągła", "Kwadratowa", "Formy dekoracyjne", "Wzory niestandardowe"],
+          "packaging": "Woreczek jednostkowy • Pudełko indywidualne • Opakowanie prezentowe • Opakowania zbiorcze • Eksport",
+          "purity": "Naturalne • Ekologiczne • Rękodzieło",
+          "grade": "Jakość Tradycyjna",
+          "minOrder": "500 Sztuk"
+        }
+      },
+      "pg-dhoop": {
+        "name": "Kadzidła Dhoop Panchgavya (Panchgavya Dhoop)",
+        "desc": "Panchgavya Dhoop to tradycyjne naturalne kadzidła dhoop wytwarzane z bazy Panchgavya i szlachetnych żywic leśnych. Inspirowane wedyjskimi rytuałami oczyszczania przestrzeni świętym dymem.",
+        "details": {
+          "applications": "• Ceremonie Pudży\n• Medytacja & Joga\n• Ołtarzyki domowe i kapliczki\n• Świątynie i aśramy\n• Naturalna aromaterapia wnętrz\n• Rytuały duchowe\n• Tradycyjne obrzędy wedyjskie",
+          "benefits": "• Głęboki, uziemiający zapach oczyszczający atmosferę\n• Tworzy uświęconą aurę spokoju i skupienia\n• Łatwe i wygodne w rozpalaniu\n• Czysty, w 100% naturalny skład bez syntetycznych aromatów\n• Idealne do codziennej modlitwy i na święta"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
+        "spec": {
+          "origin": "Indie",
+          "availableForms": ["Pałeczki Dhoop (Sticks)", "Stożki Dhoop (Cones)", "Kubeczki Dhoop (Cups)", "Tabliczki Dhoop", "Formy niestandardowe"],
+          "packaging": "10 szt. • 20 szt. • 50 szt. • 100 szt. • 250 g • 500 g • Opakowania zbiorcze • Kartony eksportowe",
+          "purity": "Naturalne • Ekologiczne",
+          "grade": "Klasa Sakralno-Rytualna",
+          "minOrder": "200 Pudełek"
+        }
+      },
+      "pg-diya": {
+        "name": "Lampki Diya Panchgavya (Panchgavya Diya)",
+        "desc": "Panchgavya Diya to tradycyjne kaganki oliwne formowane ręcznie z uświęconej mieszanki Panchgavya. Podczas spalania ulegają powolnej, czystej utylizacji, oczyszczając powietrze.",
+        "details": {
+          "applications": "• Święto Diwali\n• Codzienne nabożeństwa Pudża\n• Ceremonie religijne i ognie ofiarne\n• Świątynie i miejsca kultu\n• Ozdoba ołtarzyków domowych\n• Upominki festiwalowe",
+          "benefits": "• Wspaniałe do tradycyjnych świąt i obrzędów\n• W 100% naturalne rękodzieło\n• Ekologiczne, biodegradowalne rozwiązanie na święta\n• Przepiękny dar duchowy\n• Szlachetna tradycyjna estetyka"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
+        "spec": {
+          "origin": "Indie",
+          "availableForms": ["Pojedyncza Diya", "Zestawy Diya", "Diya Ozdobna", "Świąteczny Zestaw Prezentowy", "Wzory na zamówienie"],
+          "packaging": "Pojedyncze opakowanie • Zestawy 2/4/6/12 • Pudełko upominkowe • Opakowania zbiorcze • Opakowania świąteczne",
+          "purity": "Naturalne • Ekologiczne • Rękodzieło",
+          "grade": "Jakość Tradycyjna",
+          "minOrder": "500 Sztuk"
+        }
+      },
+      "pg-havansamagri": {
+        "name": "Panchgavya Havan Samagri",
+        "desc": "Panchgavya Havan Samagri to tradycyjna sakralna mieszanka do ofiar ogniowych przygotowana ze składników Panchgavya, wyselekcjonowanych ziół leczniczych i naturalnych żywic do rytuałów Havan, Jadźna i wedyjskich obrzędów ogniowych.",
+        "details": {
+          "applications": "• Rytuały Havan\n• Ceremonie Jadźna (Yajna)\n• Pudża i ogień ofiarny\n• Uroczystości religijne\n• Obrzędy świątynne\n• Tradycyjne rytuały wedyjskie",
+          "benefits": "• Autentyczna tradycyjna kompozycja obrzędowa\n• Wykonana ze szlachetnych ziół i oczyszczonych żywic naturalnych\n• Opracowana specjalnie na ofiary do świętego ognia\n• Oczyszcza powietrze i roztacza kojący, podniosły zapach"
+        },
+        "pricing": "Skontaktuj się z Działem Handlowym",
+        "spec": {
+          "origin": "Indie",
+          "availableForms": ["Proszek", "Grys", "Mieszanka Ziołowa", "Tradycyjna Kompozycja Havan", "Receptury Niestandardowe"],
+          "packaging": "500 g • 1 kg • 5 kg • Worki zbiorcze 25 kg",
+          "purity": "Naturalna • Czysta Mieszanka Rytualna",
+          "grade": "Klasa Rytualna • Jakość Eksportowa",
+          "minOrder": "200 Kilogramów"
         }
       }
     }

@@ -23,6 +23,8 @@ import {
   Zap,
 } from "lucide-react";
 import { TESTIMONIAL_TOPICS } from "../data/testimonialTopics";
+import { useLanguage } from "../lib/LanguageContext";
+import { staticTranslations } from "../lib/translations";
 
 const getTopicIcon = (topic: string) => {
   const value = topic.toLowerCase();
@@ -213,6 +215,12 @@ const getTopicIcon = (topic: string) => {
 
 export default function TestimonialTopics() {
   const navigate = useNavigate();
+  const { lang } = useLanguage();
+
+  const translations =
+    staticTranslations[lang] || staticTranslations.en;
+
+  const t = translations.testimonialTopics;
 
   const topics = TESTIMONIAL_TOPICS.filter(
     (topic) => topic !== "All"
@@ -233,22 +241,21 @@ export default function TestimonialTopics() {
           className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900 transition-colors mb-12"
         >
           <ArrowLeft className="w-4 h-4" />
-          Back to Wellness
+          {t.backToWellness}
         </button>
 
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-14">
           <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-therapy-600 font-bold mb-4">
-            Patient Stories
+            {t.sectionLabel}
           </p>
 
           <h1 className="font-serif text-4xl sm:text-5xl text-gray-900 tracking-wide">
-            Explore Patient Experiences
+            {t.pageTitle}
           </h1>
 
           <p className="mt-5 text-sm sm:text-base text-gray-600 leading-relaxed">
-            Select a topic to explore patient testimonials and
-            experiences related to that area.
+            {t.pageDescription}
           </p>
         </div>
 
@@ -391,7 +398,7 @@ export default function TestimonialTopics() {
                       leading-tight
                     "
                   >
-                    {topic}
+                    {translations.testimonialTopics.topics?.[topic] ?? topic}
                   </p>
                 </button>
               );
@@ -401,7 +408,7 @@ export default function TestimonialTopics() {
           {/* Horizontal Scroll Hint */}
           <div className="text-center mt-2">
             <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-gray-400">
-              ← Swipe or scroll to explore all topics →
+              {t.scrollHint}
             </p>
           </div>
         </div>

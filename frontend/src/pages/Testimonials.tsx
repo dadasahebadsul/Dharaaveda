@@ -4,9 +4,18 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { api } from "../lib/api";
 import type { Testimonial, ScreenshotReview } from "../types";
 import {TESTIMONIAL_TOPICS,type TestimonialTopic,} from "../data/testimonialTopics";
+import { useLanguage } from "../lib/LanguageContext";
+import { staticTranslations } from "../lib/translations";
 
 export default function Testimonials() {
   const navigate = useNavigate();
+  const { lang } = useLanguage();
+
+  const translations =
+    staticTranslations[lang] || staticTranslations.en;
+
+  const t = translations.testimonials;
+  const topicTranslations = translations.testimonialTopics.topics;
   const [searchParams] = useSearchParams();
 
   const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
@@ -65,35 +74,35 @@ const filteredScreenshotReviews =
           className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900 transition-colors mb-10"
         >
           <ArrowLeft className="w-4 h-4" />
-          Back
+          {t.back}
         </button>
 
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-14">
           <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-therapy-600 font-bold mb-4">
-            Testimonials
+            {t.sectionLabel}
           </p>
 
           <h1 className="font-serif text-4xl sm:text-5xl text-gray-900 tracking-wide">
-            Patient Testimonials
+            {t.pageTitle}
           </h1>
 
           <p className="mt-5 text-sm sm:text-base text-gray-600 leading-relaxed">
-            Hear from people who have experienced our wellness therapies.
+            {t.pageDescription}
           </p>
         </div>
 
         {/* Loading */}
         {loading && (
           <div className="text-center py-16 text-sm text-gray-500">
-            Loading testimonials...
+            {t.loading}
           </div>
         )}
 
         {/* Empty */}
         {!loading && testimonials.length === 0 && (
           <div className="text-center py-16 text-sm text-gray-500">
-            No testimonials available.
+            {t.empty}
           </div>
         )}
 
@@ -103,11 +112,11 @@ const filteredScreenshotReviews =
           <div className="mt-16">
             <div className="text-center mb-8">
               <p className="text-[10px] font-mono uppercase tracking-[0.25em] text-therapy-600 font-bold">
-                Patient Stories
+                {t.storiesLabel}
               </p>
 
               <h2 className="font-serif text-2xl sm:text-3xl text-gray-900 mt-2">
-                Real Patient Experiences
+                {t.storiesTitle}
               </h2>
             </div>
 
@@ -117,7 +126,7 @@ const filteredScreenshotReviews =
                     htmlFor="testimonial-topic"
                     className="block text-sm font-medium text-gray-700 mb-2"
                   >
-                    Filter by Topic
+                    {t.filterLabel}
                   </label>
 
                   <select
@@ -128,7 +137,7 @@ const filteredScreenshotReviews =
                   >
                     {TESTIMONIAL_TOPICS.map((topic) => (
                       <option key={topic} value={topic}>
-                        {topic}
+                        {topicTranslations?.[topic] ?? topic}
                       </option>
                     ))}
                   </select>
@@ -138,7 +147,7 @@ const filteredScreenshotReviews =
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredScreenshotReviews.length === 0 ? (
                 <div className="col-span-full text-center py-12 text-gray-500">
-                  No patient stories found for this topic.
+                  {t.emptyTopic}
                 </div>
               ) : (
                 filteredScreenshotReviews.map((review) => (

@@ -838,10 +838,10 @@ export default function Contact() {
                             {otpLoading && !otpSent ? (
                               <span className="flex items-center gap-1.5">
                                 <Loader className="w-3.5 h-3.5 animate-spin" />
-                                Sending
+                                {t.contact.otpSending || "Sending"}
                               </span>
                             ) : (
-                              "Send OTP"
+                              t.contact.otpSend || "Send OTP"
                             )}
                           </button>
                         )}
@@ -849,7 +849,7 @@ export default function Contact() {
                         {otpVerified && (
                           <div className="shrink-0 flex items-center gap-1.5 px-3 py-2.5 rounded-lg bg-green-50 border border-green-200 text-green-700 text-[10px] font-mono uppercase">
                             <ShieldCheck className="w-4 h-4" />
-                            Verified
+                            {t.contact.otpVerified || "Verified"}
                           </div>
                         )}
 
@@ -883,12 +883,12 @@ export default function Contact() {
                       <div className="flex-1">
 
                         <p className="text-xs font-semibold text-gray-800">
-                          Verify your email address
+                          {t.contact.otpHeading || "Verify your email address"}
                         </p>
 
                         <p className="text-[11px] text-gray-600 mt-1 leading-relaxed">
-                          A 6-digit verification code has been
-                          sent to{" "}
+                          {t.contact.otpSentMessage ||
+                            "A 6-digit verification code has been sent to"}{" "}
                           <span className="font-semibold text-gray-800">
                             {email.trim().toLowerCase()}
                           </span>
@@ -915,7 +915,7 @@ export default function Contact() {
                                 setOtpError("");
                               }
                             }}
-                            placeholder="Enter 6-digit OTP"
+                            placeholder={t.contact.otpPlaceholder || "Enter 6-digit OTP"}
                             className="flex-1 bg-white border border-gray-300 focus:border-orange-500 rounded-lg px-3 py-2.5 text-gray-900 outline-none tracking-[0.3em] font-mono"
                           />
 
@@ -931,10 +931,10 @@ export default function Contact() {
                             {otpLoading ? (
                               <>
                                 <Loader className="w-3.5 h-3.5 animate-spin" />
-                                Verify
+                                {t.contact.otpVerifying || "Verify"}
                               </>
                             ) : (
-                              "Verify OTP"
+                              t.contact.otpVerify || "Verify OTP"
                             )}
                           </button>
 
@@ -952,7 +952,7 @@ export default function Contact() {
                           disabled={otpLoading}
                           className="mt-2 text-[10px] font-mono uppercase tracking-wider text-orange-600 hover:text-orange-800 underline disabled:text-gray-400"
                         >
-                          Resend OTP
+                          {t.contact.otpResend || "Resend OTP"}
                         </button>
 
                       </div>
@@ -1047,7 +1047,7 @@ export default function Contact() {
                           }
                         }
                       }}
-                      placeholder="Enter phone number"
+                      placeholder={t.contact.phonePlaceholder}
                       className={`flex-1 w-full bg-slate-50 border ${
                         fieldErrors.phone
                           ? "border-red-400 focus:border-red-500"
@@ -1135,10 +1135,10 @@ export default function Contact() {
 
                     <ShieldCheck className="w-4 h-4 text-gray-400 shrink-0" />
 
-                    <p className="text-[10px] text-gray-500 leading-relaxed">
-                      Please verify your email address with OTP
-                      before transmitting your inquiry.
-                    </p>
+                   <p className="text-[10px] text-gray-500 leading-relaxed">
+                     {t.contact.otpRequired ||
+                       "Please verify your email address with OTP before transmitting your inquiry."}
+                   </p>
 
                   </div>
                 )}

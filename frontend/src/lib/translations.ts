@@ -152,6 +152,48 @@ export interface StaticTranslations {
     slot2: string;
     slot3: string;
     slot4: string;
+
+    stepTherapy: string;
+    stepDate: string;
+    stepTime: string;
+    stepDetails: string;
+    stepPayment: string;
+
+    selectTherapy: string;
+    emotionalEnergy: string;
+    connectTherapist: string;
+    session: string;
+    choose: string;
+
+    selectDate: string;
+    back: string;
+    selectTimeSlot: string;
+    selectedDate: string;
+    change: string;
+    loadingSlots: string;
+    booked: string;
+    selected: string;
+    available: string;
+
+    enterDetails: string;
+    fullName: string;
+    emailAddress: string;
+    mobileNumber: string;
+    namePlaceholder: string;
+    otpPlaceholder: string;
+    sendOtp: string;
+    sendingOtp: string;
+    verifyOtp: string;
+    verifyingOtp: string;
+    resendOtp: string;
+    emailVerified: string;
+    notesLabel: string;
+    notesPlaceholder: string;
+    continueSummary: string;
+    sunriseDewIntake: string;
+    solarZenithSync: string;
+    afternoonStarlight: string;
+    wayanadSunsetCalm: string;
   };
   contact: {
     accessLines: string;
@@ -178,7 +220,31 @@ export interface StaticTranslations {
     errorFields: string;
     addressLine1?: string;
     addressLine2?: string;
+    dateNoLongerAvailable: string;
   };
+    testimonialTopics: {
+      backToWellness: string;
+      sectionLabel: string;
+      pageTitle: string;
+      pageDescription: string;
+      scrollHint: string;
+
+      // Translated display labels; original topic names remain unchanged.
+      topics?: Record<string, string>;
+    };
+
+    testimonials: {
+      back: string;
+      sectionLabel: string;
+      pageTitle: string;
+      pageDescription: string;
+      storiesLabel: string;
+      storiesTitle: string;
+      filterLabel: string;
+      loading: string;
+      empty: string;
+      emptyTopic: string;
+    };
   product: {
     extendedCatalogue: string;
     premiumItems: string;
@@ -214,6 +280,20 @@ export interface StaticTranslations {
     metadataGrade?: string;
     metadataPackaging?: string;
     modalCloseTitle?: string;
+    sendingOtp: string;
+    verified: string;
+    sendOtp: string;
+    orderType: string;
+    sampleOrder: string;
+    actualOrder: string;
+    targetQuantity: string;
+    minimumQuantityPlaceholder: string;
+    phonePlaceholder: string;
+    emailVerificationOtp: string;
+    otpPlaceholder: string;
+    verifyingOtp: string;
+    verifyOtp: string;
+    emailVerified: string;
   };
   wellness: {
      floatingCTAText: string;
@@ -275,24 +355,57 @@ export interface StaticTranslations {
     reviewErrorRating: string;
     reviewsModality: string;
   };
-  products: {
-    categories: Record<string, {
+    myBookings?: {
+      badge: string;
       title: string;
-      desc: string;
-    }>;
-    items: Record<string, {
-      name: string;
-      desc: string;
-      pricing: string;
-      spec: {
-        origin: string;
-        packaging: string;
-        purity: string;
-        grade: string;
-        minOrder: string;
-      };
-    }>;
-  };
+      description: string;
+      paid: string;
+      viewSlip: string;
+      noResidencies: string;
+      noSessions: string;
+      scheduleSession: string;
+      downloadReceipt: string;
+      shareReceipt: string;
+      bookingReference: string;
+      status: string;
+      bookingId: string;
+      therapyType: string;
+      date: string;
+      arrivalTime: string;
+      duration: string;
+      customerEmail: string;
+      transactionId: string;
+      amountPaid: string;
+      generating: string;
+      downloadPdf: string;
+      close: string;
+      receiptDownloaded: string;
+      receiptDownloadFailed: string;
+      receiptShared: string;
+      receiptShareFailed: string;
+      receiptGenerateFailed: string;
+      receiptShareFailedFallback: string;
+    };
+   products: {
+      categories: Record<string, {
+        title: string;
+        desc: string;
+      }>;
+      items: Record<string, {
+        name: string;
+        desc: string;
+        pricing: string;
+        spec: {
+          origin: string;
+          packaging: string;
+          purity: string;
+          grade: string;
+          minOrder: string;
+          availableForms?: string[];
+        };
+        details?: Record<string, string>;
+      }>;
+    };
 }
 
 // Re-export aggregated static translations dynamically updated by the translation run

@@ -382,7 +382,11 @@ if (!otpVerified) {
                     disabled={otpLoading || otpVerified}
                     className="shrink-0 px-3 py-2.5 bg-orange-500 hover:bg-orange-600 disabled:bg-gray-300 disabled:cursor-not-allowed text-white rounded-lg text-[10px] font-semibold uppercase tracking-wider transition-colors"
                   >
-                    {otpLoading ? "Sending..." : otpVerified ? "Verified ✓" : "Send OTP"}
+                   {otpLoading
+                     ? t.product.sendingOtp
+                     : otpVerified
+                       ? t.product.verified
+                       : t.product.sendOtp}
                   </button>
                 </div>
 
@@ -397,7 +401,7 @@ if (!otpVerified) {
             {otpSent && (
               <div className="mt-3 p-4 bg-orange-50 border border-orange-200 rounded-xl">
                 <label className="block text-[10px] font-mono uppercase tracking-widest text-gray-600 mb-1.5">
-                  Email Verification OTP
+                  {t.product.emailVerificationOtp}
                 </label>
 
                 <div className="flex gap-2">
@@ -414,7 +418,7 @@ if (!otpVerified) {
                         setOtpError("");
                       }
                     }}
-                    placeholder="Enter 6-digit OTP"
+                    placeholder={t.product.otpPlaceholder}
                     disabled={otpVerified}
                     className="flex-1 min-w-0 bg-white border border-gray-300 focus:border-orange-500 rounded-lg px-3 py-2.5 text-gray-900 placeholder-gray-400 outline-none transition-colors disabled:bg-gray-100"
                   />
@@ -425,7 +429,11 @@ if (!otpVerified) {
                     disabled={otpLoading || otpVerified || otp.length !== 6}
                     className="shrink-0 px-3 py-2.5 bg-orange-500 hover:bg-orange-600 disabled:bg-gray-300 disabled:cursor-not-allowed text-white rounded-lg text-[10px] font-semibold uppercase tracking-wider transition-colors"
                   >
-                    {otpLoading ? "Verifying..." : otpVerified ? "Verified ✓" : "Verify OTP"}
+                    {otpLoading
+                      ? t.product.verifyingOtp
+                      : otpVerified
+                        ? t.product.verified
+                        : t.product.verifyOtp}
                   </button>
                 </div>
 
@@ -438,7 +446,7 @@ if (!otpVerified) {
                 {otpVerified && (
                   <div className="mt-2 flex items-center gap-1.5 text-xs text-green-600 font-medium">
                     <CheckCircle className="w-4 h-4" />
-                    Email verified successfully
+                   {t.product.emailVerified}
                   </div>
                 )}
               </div>
@@ -467,7 +475,7 @@ if (!otpVerified) {
 
               <div>
                 <label className="block text-xs font-mono tracking-widest text-slate-600 mb-2">
-                  ORDER TYPE *
+                   {t.product.orderType} *
                 </label>
 
                 <select
@@ -482,14 +490,14 @@ if (!otpVerified) {
                   }}
                   className="w-full bg-slate-50 border border-gray-300 focus:border-orange-500 rounded-lg px-3 py-2.5 text-gray-900 outline-none transition"
                 >
-                  <option value="sample">Sample Order</option>
-                  <option value="actual">Actual Order</option>
+                  <option value="sample">{t.product.sampleOrder}</option>
+                  <option value="actual">{t.product.actualOrder}</option>
                 </select>
               </div>
 
               <div>
                 <label className="block text-xs font-mono tracking-widest text-slate-600 mb-2">
-                  TARGET QUANTITY (KG) *
+                  {t.product.targetQuantity} *
                 </label>
 
                {orderType === "sample" ? (
@@ -503,7 +511,7 @@ if (!otpVerified) {
                        setQuantity(value);
                      }
                    }}
-                   placeholder="Minimum 1 kg"
+                   placeholder={t.product.minimumQuantityPlaceholder}
                    min={1}
                    max={99}
                    step="0.01"
@@ -571,7 +579,7 @@ if (!otpVerified) {
                       }
                     }
                   }}
-                  placeholder="Enter phone number"
+                  placeholder={t.product.phonePlaceholder}
                   className="flex-1 bg-slate-50 border border-gray-300 focus:border-orange-500 rounded-lg px-3 py-2.5 text-gray-900 placeholder-gray-400 outline-none transition"
                 />
               </div>

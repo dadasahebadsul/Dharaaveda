@@ -1,24 +1,24 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
-import { 
-  Globe, 
-  ShieldCheck, 
-  Award, 
-  ChevronRight, 
-  ArrowRight, 
-  ChevronDown, 
-  CheckCircle2, 
-  MapPin, 
-  Mail, 
-  Phone, 
-  Compass, 
-  Sparkles, 
-  Clock, 
-  Flame, 
-  Leaf, 
-  Sun, 
-  Layers, 
+import {
+  Globe,
+  ShieldCheck,
+  Award,
+  ChevronRight,
+  ArrowRight,
+  ChevronDown,
+  CheckCircle2,
+  MapPin,
+  Mail,
+  Phone,
+  Compass,
+  Sparkles,
+  Clock,
+  Flame,
+  Leaf,
+  Sun,
+  Layers,
   Droplet,
   Truck,
   Package,
@@ -114,8 +114,8 @@ function CountUpStat({ target, decimals = 0, suffix = "", duration = 1200 }: Cou
   };
 
   return (
-    <span 
-      ref={elementRef} 
+    <span
+      ref={elementRef}
       className="transition-all duration-75 tabular-nums text-gray-900 scale-100 inline-block"
     >
       <span className="counter-val">0</span>
@@ -145,7 +145,7 @@ export default function Home() {
       t.seo?.homeDesc ||
       staticTranslations.en.seo?.homeDesc,
   });
-  
+
   const getVal = (key: string) => {
     return t.home?.[key] || staticTranslations.en.home?.[key] || "";
   };
@@ -153,23 +153,23 @@ export default function Home() {
   const showcaseCards = [
     {
       title: getVal("exportCardTitle"),
-      subtitle: "Enterprise Global Trade",
-      desc: "Dharaaveda Global Exim is a trusted global sourcing partner for premium Indian agricultural, food, wellness, and Panchgavya products. We collaborate with certified farmers, manufacturers, and producer groups to supply whole spices, spice blends, dehydrated vegetables, exotic fresh vegetables, herbs, fruit and vegetable powders, millets, rice, food ingredients, edible snacks, value-added food products, and authentic Panchgavya products to international markets. Every shipment is responsibly sourced, quality-assured through NABL-accredited laboratory testing where applicable, and meets international food safety and export compliance requirements, delivering reliability, traceability, and excellence across the global supply chain.",
+      subtitle: getVal("exportCardSubtitle"),
+      desc: getVal("exportCardDesc"),
       img: IMAGES.home.exportCardBg || IMAGES.export.cargoShipAbout,
       btnText: getVal("exportCardBtn"),
       btnLink: "/export",
-      badge: getVal("exportCardBadge") || "GLOBAL SUPPLY CHAIN",
+      badge: getVal("exportCardBadge"),
       highlights: [
-          "APEDA Registered Exporter",
-          "FSSAI Licensed Exporter",
-          "IEC & GST Compliant",
-          "NABL Laboratory Tested Products",
-          "Export Documentation Support",
-          "Customized Private Label & OEM Packaging",
-          "Sea, Air & Multimodal Logistics",
-          "Global Quality Assurance",
-          "Sustainable & Ethical Sourcing",
-          "Bulk & Retail Packaging Solutions"
+          getVal("exportCardHighlight1"),
+          getVal("exportCardHighlight2"),
+          getVal("exportCardHighlight3"),
+          getVal("exportCardHighlight4"),
+          getVal("exportCardHighlight5"),
+          getVal("exportCardHighlight6"),
+          getVal("exportCardHighlight7"),
+          getVal("exportCardHighlight8"),
+          getVal("exportCardHighlight9"),
+          getVal("exportCardHighlight10")
       ],
       themeColor: "from-[#0a1828]/95 to-[#070e13]/95 border-luxury-blue-accent/30 hover:border-[#2c526a]/60"
     },
@@ -194,10 +194,7 @@ export default function Home() {
           title: getVal("therapyHighlight3"),
           description: getVal("therapyHighlight3Desc"),
         },
-        {
-          title: getVal("therapyHighlight4"),
-          description: getVal("therapyHighlight4Desc"),
-        },
+
       ],
       themeColor: "from-[#081e14]/95 to-[#030907]/95 border-emerald-900/30 hover:border-emerald-500/50"
     }
@@ -236,7 +233,7 @@ export default function Home() {
       name: "Elena Rostova",
       role: "Procurement Director, Hanseatic Spices GmbH",
       city: "Hamburg, Germany",
-      content: lang === "hi" 
+      content: lang === "hi"
         ? "धौली मिर्च और इलायची की थोक खरीद के लिए धाराआयुर्वेद हमारा विश्वसनीय भागीदार है। उनकी पैकेजिंग गुणवत्ता और सख्त एसजीएस प्रमाणपत्र उत्कृष्ट हैं।"
         : lang === "mr"
         ? "मसाल्यांच्या घाऊक आयातीसाठी धाराआयुर्वेद आमचा अत्यंत विश्वासू भागीदार आहे. त्यांची पॅकेजिंग गुणवत्ता आणि अचूक एसजीएस प्रमाणपत्रे अतुलनीय आहेत."
@@ -284,14 +281,14 @@ export default function Home() {
 
   return (
     <div className="relative bg-white text-gray-900 min-h-screen overflow-hidden flex flex-col font-sans select-none">
-      
+
 
 
       {/* SECTION 1: HERO - DUAL-DIVISION STORYTELLING ENTRY */}
-      <section 
-        id="hero" 
+      <section
+        id="hero"
         className="relative min-h-screen flex items-center justify-center pt-24 px-4 sm:px-6 lg:px-8 overflow-hidden bg-no-repeat border-b border-gray-100"
-        style={{ 
+        style={{
           backgroundImage: `url(${IMAGES.home.heroBg})`,
           backgroundPosition: 'center bottom',
           backgroundSize: 'cover'
@@ -299,15 +296,15 @@ export default function Home() {
       >
         {/* Subtle gradient overlay for readability and vibrancy (20%-35% maximum opacity) */}
         <div className="absolute inset-0 bg-gradient-to-b from-white/35 via-white/20 to-white/30 dark:from-slate-950/35 dark:via-slate-950/20 dark:to-slate-950/30 pointer-events-none z-0" />
-        
+
         {/* Decorative Grid & Glowing Orbs */}
         <div className="absolute inset-0 bg-[linear-gradient(rgba(249,115,22,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(249,115,22,0.02)_1px,transparent_1px)] bg-[size:40px_40px] opacity-30 pointer-events-none z-0" />
         <div className="absolute top-1/4 right-0 w-[450px] h-[450px] bg-orange-500/10 rounded-full blur-[150px] pointer-events-none animate-pulse z-0" />
         <div className="absolute bottom-10 left-10 w-96 h-96 bg-orange-500/5 rounded-full blur-[120px] pointer-events-none z-0" />
 
         <div className="max-w-5xl mx-auto w-full text-center relative z-10 py-12 space-y-8">
-          
-          <motion.div 
+
+          <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
@@ -317,7 +314,7 @@ export default function Home() {
             <span className="font-bold">{getVal("heroBadge") || "Enterprise Trade & Restoration Clinics"}</span>
           </motion.div>
 
-          <motion.h1 
+          <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15 }}
@@ -326,7 +323,7 @@ export default function Home() {
             {getVal("heroTitle")}
           </motion.h1>
 
-          <motion.p 
+          <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.3 }}
@@ -336,20 +333,20 @@ export default function Home() {
           </motion.p>
 
           {/* Dual CTAs */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.45 }}
             className="flex flex-wrap justify-center gap-6 pt-4"
           >
-            <Link 
+            <Link
               to="/export"
               className="px-8 py-4 bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs uppercase tracking-widest transition-all duration-300 flex items-center gap-2 font-mono shadow-md shadow-orange-500/20 hover:scale-105 rounded-sm cursor-pointer"
             >
               <span>{getVal("ctaExports")}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
-            <Link 
+            <Link
               to="/wellness"
               className="px-8 py-4 bg-white hover:bg-gray-50 border border-gray-200 text-gray-800 font-bold text-xs uppercase tracking-widest transition-all duration-300 flex items-center gap-2 font-mono hover:scale-105 rounded-sm cursor-pointer"
             >
@@ -359,7 +356,7 @@ export default function Home() {
           </motion.div>
 
           {/* Down Indicator */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.8 }}
@@ -375,7 +372,7 @@ export default function Home() {
       {/* SECTION 2: ABOUT DHARAAVEDA */}
       <section id="about" className="py-24 px-4 sm:px-6 lg:px-8 bg-[#f8fafc] relative border-b border-gray-200">
         <div className="absolute top-0 right-10 w-[1px] h-48 bg-gradient-to-b from-orange-500/30 to-transparent pointer-events-none" />
-        
+
         <div className="max-w-5xl mx-auto space-y-8 relative z-10 text-center">
           <span className="text-[10px] font-mono tracking-[0.4em] text-orange-600 uppercase block font-medium">
             {getVal("aboutSubtitle")}
@@ -384,7 +381,7 @@ export default function Home() {
             {getVal("aboutTitle")}
           </h2>
           <div className="w-16 h-[1px] bg-orange-500 mx-auto" />
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-left max-w-4xl mx-auto pt-6 text-sm sm:text-base leading-relaxed text-gray-600 font-light">
             <p>{getVal("aboutDesc1")}</p>
             <p>{getVal("aboutDesc2")}</p>
@@ -409,7 +406,7 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
             {showcaseCards.map((card, idx) => (
-              <div 
+              <div
                 key={idx}
                 className="flex flex-col rounded-3xl overflow-hidden bg-white border border-gray-200 shadow-md hover:shadow-2xl transition-all duration-300 hover:border-orange-500/40 group min-h-[550px]"
               >
@@ -535,7 +532,7 @@ export default function Home() {
             {pillars.map((item, idx) => {
               const Icon = item.icon;
               return (
-                <div 
+                <div
                   key={idx}
                   className="p-8 rounded-2xl bg-white border border-gray-200 shadow-sm space-y-4 text-left hover:border-orange-500/40 hover:shadow-md transition-all duration-300"
                 >
@@ -571,7 +568,7 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
-            
+
             {/* EXPORTS HIGHLIGHTS COLUMN */}
             <div className="space-y-8 p-8 sm:p-10 rounded-3xl bg-slate-50 border border-gray-200 shadow-sm">
               <div className="flex items-center gap-3 border-b border-gray-200 pb-4">
@@ -677,7 +674,7 @@ export default function Home() {
       {/* SECTION 6: STATISTICS SECTION */}
       <section id="statistics" className="relative py-20 bg-slate-50 border-b border-gray-200 overflow-hidden">
         <div className="absolute inset-0 bg-[linear-gradient(rgba(249,115,22,0.02)_1px,transparent_1px)] bg-[size:20px_20px] pointer-events-none" />
-        
+
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-12">
           <div className="text-center space-y-3">
             <span className="text-[10px] font-mono tracking-[0.4em] text-orange-600 uppercase block font-medium">
@@ -754,7 +751,7 @@ export default function Home() {
                 <div className="space-y-4 text-left">
                   <div className="flex items-center justify-between">
                     <span className={`inline-block px-2.5 py-0.5 rounded text-[8px] font-mono uppercase border ${
-                      test.type === "export" 
+                      test.type === "export"
                         ? "bg-blue-50 border-blue-100 text-blue-600"
                         : "bg-emerald-50 border-emerald-100 text-emerald-600"
                     }`}>
@@ -803,7 +800,7 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 max-w-4xl mx-auto">
-            
+
             {/* EXPORTS CTA BOX */}
             <div className="p-8 sm:p-10 rounded-3xl bg-white border border-gray-200 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between text-left space-y-6">
               <div className="space-y-2">

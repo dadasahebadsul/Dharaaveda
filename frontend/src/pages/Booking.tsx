@@ -53,7 +53,7 @@ export default function Booking() {
                             "All consultations are conducted in complete secrecy. Our therapists custom formulate remedies to match active stress fields, facilitating physical release and recovery."}
                         </p>
                         <p className="text-lg sm:text-xl font-semibold text-gray-900 leading-relaxed max-w-4xl mx-auto mt-6">
-                          A refined healing space where natural therapies restore balance from within.
+                          {t.booking.healingSubtitle}
                         </p>
                       </div>
 

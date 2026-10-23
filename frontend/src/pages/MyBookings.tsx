@@ -10,14 +10,76 @@ import { useSeo } from "../lib/useSeo";
 export default function MyBookings() {
   const { lang } = useLanguage();
   const t = staticTranslations[lang] || staticTranslations.en;
+  const m = t.myBookings || staticTranslations.en.myBookings;
+  const getTranslatedTherapy = (service: string) => {
+    const normalized = service.trim().toLowerCase();
 
+    const therapyTranslations: Record<string, string> = {
+      "bach flower therapy": m.bachFlowerTherapy ?? service,
+    };
+
+    return therapyTranslations[normalized] ?? service;
+  };
+  const localeMap: Record<string, string> = {
+    en: "en-IN",
+    hi: "hi-IN",
+    mr: "mr-IN",
+    es: "es-ES",
+    fr: "fr-FR",
+    de: "de-DE",
+    it: "it-IT",
+    pt: "pt-PT",
+    ru: "ru-RU",
+    zh: "zh-CN",
+    ja: "ja-JP",
+    ko: "ko-KR",
+    ar: "ar",
+    tr: "tr-TR",
+    nl: "nl-NL",
+    id: "id-ID",
+    vi: "vi-VN",
+    th: "th-TH",
+    pl: "pl-PL",
+  };
+
+  const locale = localeMap[lang] || lang;
+
+  const formatBookingDate = (dateValue: string) => {
+    const date = new Date(dateValue);
+    if (Number.isNaN(date.getTime())) return dateValue;
+
+    return new Intl.DateTimeFormat(locale, {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      timeZone: "UTC",
+    }).format(date);
+  };
+
+  const formatBookingTime = (timeValue: string) => {
+    const match = timeValue.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+
+    if (!match) return timeValue;
+
+    let hours = Number(match[1]);
+    const minutes = Number(match[2]);
+    const period = match[3].toUpperCase();
+
+    if (period === "PM" && hours !== 12) hours += 12;
+    if (period === "AM" && hours === 12) hours = 0;
+
+    return new Intl.DateTimeFormat(locale, {
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: lang === "en",
+      timeZone: "UTC",
+    }).format(new Date(Date.UTC(2026, 0, 1, hours, minutes)));
+  };
   // SEO details
   useSeo({
-    title: "My Bookings | DharaAveda Sanctuary",
-    description:
-      "View details and download PDF receipts for your scheduled therapy residencies at DharaAveda Sanctuary.",
+    title: `${m?.title ?? "My Bookings"} | DharaAveda Sanctuary`,
+    description: m?.description ?? "",
   });
-
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null);
   
@@ -48,12 +110,12 @@ export default function MyBookings() {
     try {
       const success = await downloadReceipt(booking);
       if (success) {
-        setActionMessage({ type: "success", text: "Receipt downloaded successfully." });
+        setActionMessage({ type: "success",  text: m?.receiptDownloaded ?? "Receipt downloaded successfully.", });
       } else {
-        setActionMessage({ type: "error", text: "Failed to generate PDF receipt." });
+        setActionMessage({ type: "error", text: m?.receiptDownloadFailed ?? "Failed to generate PDF receipt.", });
       }
     } catch (err: any) {
-      setActionMessage({ type: "error", text: err.message || "Failed to generate receipt." });
+      setActionMessage({ type: "error",  text: err.message || m?.receiptGenerateFailed || "Failed to generate receipt.", });
     } finally {
       setDownloadingId(null);
     }
@@ -66,12 +128,12 @@ export default function MyBookings() {
     try {
       const res = await shareReceipt(booking);
       if (res.success) {
-        setActionMessage({ type: "success", text: "Receipt shared successfully." });
+        setActionMessage({ type: "success",  text: m?.receiptShared ?? "Receipt shared successfully.",});
       } else if (res.error) {
         setActionMessage({ type: "error", text: res.error });
       }
     } catch (err: any) {
-      setActionMessage({ type: "error", text: err.message || "Failed to share receipt." });
+      setActionMessage({ type: "error",text: err.message || m?.receiptShareFailedFallback || "Failed to share receipt.", });
     } finally {
       setSharingId(null);
     }
@@ -87,13 +149,14 @@ export default function MyBookings() {
         <div className="text-left space-y-4 border-b border-gray-100 pb-6">
           <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-[10px] font-mono text-orange-600 font-semibold uppercase tracking-widest">
             <Sparkles className="w-3.5 h-3.5 animate-pulse" />
-            <span>Sacred Ledger</span>
+            <span>{m?.badge ?? "Sacred Ledger"}</span>
           </div>
           <h1 className="font-serif text-3xl sm:text-5xl font-bold tracking-wide text-gray-900 leading-tight">
-            My Bookings
+            {m?.title ?? "My Bookings"}
           </h1>
           <p className="text-xs sm:text-sm text-gray-650 leading-relaxed font-light max-w-xl">
-            Track your scheduled high-vibrational therapy sessions and download or share your premium residency receipts.
+              {m?.description ??
+                "Track your scheduled high-vibrational therapy sessions and download or share your premium residency receipts."}
           </p>
         </div>
 
@@ -126,9 +189,10 @@ export default function MyBookings() {
               <Calendar className="w-8 h-8" />
             </div>
             <div className="space-y-2">
-              <h3 className="font-serif text-xl sm:text-2xl font-bold text-gray-900">No Residencies Scheduled</h3>
+              <h3 className="font-serif text-xl sm:text-2xl font-bold text-gray-900">{m?.noResidencies ?? "No Residencies Scheduled"}</h3>
               <p className="text-xs text-gray-500 max-w-sm mx-auto leading-relaxed font-light font-sans">
-                You haven't scheduled any therapy sessions yet. Let's align your energy field and attune your bio-frequencies today.
+               {m?.noSessions ??
+                   "You haven't scheduled any therapy sessions yet. Let's align your energy field and attune your bio-frequencies today."}
               </p>
             </div>
             <div className="pt-2">
@@ -137,7 +201,7 @@ export default function MyBookings() {
                 className="inline-flex items-center space-x-2 px-8 py-3.5 bg-[#FA980F] hover:bg-orange-600 text-white font-bold uppercase tracking-widest text-xs rounded-full transition-all duration-300 shadow-md hover:shadow-orange-500/10 cursor-pointer"
               >
                 <CalendarRange className="w-4 h-4" />
-                <span>Schedule Session</span>
+                <span>{m?.scheduleSession ?? "Schedule Session"}</span>
               </Link>
             </div>
           </div>
@@ -159,22 +223,22 @@ export default function MyBookings() {
                       {booking.bookingId}
                     </span>
                     <span className="text-[9px] font-mono font-bold bg-emerald-50 border border-emerald-200 text-emerald-600 px-2 py-0.5 rounded uppercase">
-                      PAID
+                      {m?.paid ?? "Paid"}
                     </span>
                   </div>
                   
                   <h3 className="font-serif text-base font-bold text-gray-900 group-hover:text-[#FA980F] transition-colors">
-                    {booking.service}
+                    {getTranslatedTherapy(booking.service)}
                   </h3>
 
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-gray-500">
                     <span className="flex items-center space-x-1">
                       <Calendar className="w-3.5 h-3.5 text-gray-400" />
-                      <span>{booking.date}</span>
+                      <span>{formatBookingDate(booking.date)}</span>
                     </span>
                     <span className="flex items-center space-x-1">
                       <Clock className="w-3.5 h-3.5 text-gray-400" />
-                      <span>{booking.time}</span>
+                      <span>{formatBookingTime(booking.time)}</span>
                     </span>
                   </div>
                 </div>
@@ -185,7 +249,7 @@ export default function MyBookings() {
                     onClick={(e) => handleDownload(booking, e)}
                     disabled={downloadingId === booking.bookingId}
                     className="p-2.5 text-gray-500 hover:text-[#FA980F] hover:bg-orange-50/50 rounded-xl transition-all disabled:opacity-50"
-                    title="Download PDF Receipt"
+                    title={m?.downloadReceipt ?? "Download PDF Receipt"}
                   >
                     {downloadingId === booking.bookingId ? (
                       <RefreshCw className="w-4 h-4 animate-spin text-[#FA980F]" />
@@ -198,7 +262,7 @@ export default function MyBookings() {
                     onClick={(e) => handleShare(booking, e)}
                     disabled={sharingId === booking.bookingId}
                     className="p-2.5 text-gray-500 hover:text-gray-950 hover:bg-gray-100 rounded-xl transition-all"
-                    title="Share Receipt"
+                    title={m?.shareReceipt ?? "Share Receipt"}
                   >
                     {sharingId === booking.bookingId ? (
                       <RefreshCw className="w-4 h-4 animate-spin" />
@@ -208,7 +272,7 @@ export default function MyBookings() {
                   </button>
 
                   <button className="flex items-center space-x-0.5 px-3 py-2 bg-gray-50 group-hover:bg-[#FA980F] text-gray-600 group-hover:text-white rounded-xl text-[10px] font-mono uppercase tracking-wider font-bold transition-all ml-2">
-                    <span>View Slip</span>
+                    <span>{m?.viewSlip ?? "View Slip"}</span>
                     <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                   </button>
                 </div>
@@ -243,43 +307,43 @@ export default function MyBookings() {
                 <CheckCircle className="w-6 h-6" />
               </div>
               <div className="space-y-1">
-                <h3 className="font-serif text-lg font-bold text-gray-900 uppercase tracking-wide">Booking Reference Slip</h3>
-                <p className="text-[10px] text-gray-500 font-mono">Status: Persisted Paid Account</p>
+                <h3 className="font-serif text-lg font-bold text-gray-900 uppercase tracking-wide">{m?.bookingReference ?? "Booking Reference Slip"}</h3>
+                <p className="text-[10px] text-gray-500 font-mono">{m?.status ?? "Status: Persisted Paid Account"}</p>
               </div>
             </div>
 
             {/* Slip rows */}
             <div className="p-5 bg-slate-50 border border-gray-200 rounded-2xl text-xs space-y-3.5">
               <div className="flex justify-between items-center py-1">
-                <span className="text-gray-450 font-mono text-[9px] uppercase tracking-wider">Booking ID</span>
+                <span className="text-gray-450 font-mono text-[9px] uppercase tracking-wider">{m?.bookingId ?? "Booking ID"}</span>
                 <span className="font-mono font-bold text-gray-900">{selectedBooking.bookingId}</span>
               </div>
               <div className="flex justify-between items-center py-1 border-t border-gray-100 pt-3">
-                <span className="text-gray-450 font-mono text-[9px] uppercase tracking-wider">Therapy Type</span>
-                <span className="font-bold text-gray-950">{selectedBooking.service}</span>
+                <span className="text-gray-450 font-mono text-[9px] uppercase tracking-wider">{m?.therapyType ?? "Therapy Type"}</span>
+                <span className="font-bold text-gray-950">{getTranslatedTherapy(selectedBooking.service)}</span>
               </div>
               <div className="flex justify-between items-center py-1 border-t border-gray-100 pt-3">
-                <span className="text-gray-450 font-mono text-[9px] uppercase tracking-wider">Date</span>
+                <span className="text-gray-450 font-mono text-[9px] uppercase tracking-wider">{m?.date ?? "Date"}</span>
                 <span className="font-bold text-gray-950">{selectedBooking.date}</span>
               </div>
               <div className="flex justify-between items-center py-1 border-t border-gray-100 pt-3">
-                <span className="text-gray-450 font-mono text-[9px] uppercase tracking-wider">Arrival Time</span>
+                <span className="text-gray-450 font-mono text-[9px] uppercase tracking-wider">{m?.arrivalTime ?? "Arrival Time"}</span>
                 <span className="font-bold text-gray-950">{selectedBooking.time}</span>
               </div>
               <div className="flex justify-between items-center py-1 border-t border-gray-100 pt-3">
-                <span className="text-gray-450 font-mono text-[9px] uppercase tracking-wider">Duration</span>
+                <span className="text-gray-450 font-mono text-[9px] uppercase tracking-wider">{m?.duration ?? "Duration"}</span>
                 <span className="font-semibold text-gray-800">1 Hour</span>
               </div>
               <div className="flex justify-between items-center py-1 border-t border-gray-100 pt-3">
-                <span className="text-gray-450 font-mono text-[9px] uppercase tracking-wider">Customer Email</span>
+                <span className="text-gray-450 font-mono text-[9px] uppercase tracking-wider">{m?.customerEmail ?? "Customer Email"}</span>
                 <span className="font-semibold text-gray-900 break-all max-w-[200px] text-right">{selectedBooking.email}</span>
               </div>
               <div className="flex justify-between items-center py-1 border-t border-gray-100 pt-3">
-                <span className="text-gray-450 font-mono text-[9px] uppercase tracking-wider">Transaction ID</span>
+                <span className="text-gray-450 font-mono text-[9px] uppercase tracking-wider">{m?.transactionId ?? "Transaction ID"}</span>
                 <span className="font-mono font-medium text-gray-700">{selectedBooking.razorpayPaymentId || "Mock-Checkout"}</span>
               </div>
               <div className="flex justify-between items-center py-1 border-t border-gray-100 pt-3 font-bold">
-                <span className="text-gray-450 font-mono text-[9px] uppercase tracking-wider">Amount Paid</span>
+                <span className="text-gray-450 font-mono text-[9px] uppercase tracking-wider">{m?.amountPaid ?? "Amount Paid"}</span>
                 <span className="text-[#FA980F] text-sm">₹{selectedBooking.amount.toLocaleString("en-IN")}</span>
               </div>
             </div>
@@ -294,12 +358,12 @@ export default function MyBookings() {
                 {downloadingId === selectedBooking.bookingId ? (
                   <>
                     <RefreshCw className="w-4 h-4 animate-spin" />
-                    <span>Generating...</span>
+                    <span>{m?.generating ?? "Generating..."}</span>
                   </>
                 ) : (
                   <>
                     <Download className="w-4 h-4" />
-                    <span>Download Receipt (PDF)</span>
+                    <span>{m?.downloadPdf ?? "Download Receipt (PDF)"}</span>
                   </>
                 )}
               </button>
@@ -314,7 +378,7 @@ export default function MyBookings() {
                 ) : (
                   <Share2 className="w-4 h-4" />
                 )}
-                <span>Share Receipt</span>
+                <span>{m?.shareReceipt ?? "Share Receipt"}</span>
               </button>
             </div>
           </div>

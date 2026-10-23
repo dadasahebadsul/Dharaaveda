@@ -115,7 +115,7 @@ export default function Export() {
 
           <div className="relative rounded-3xl overflow-hidden border border-gray-200 h-[320px] shadow-2xl">
             <OptimizedImage
-              src={IMAGES.export.cargoShipAbout}
+              src="/images/export-hero.png"
               alt="Cargo Ship Logistics"
               className="w-full h-full filter brightness-95"
               width={800}
@@ -373,12 +373,13 @@ const ShowcaseCategorySection = React.memo<ShowcaseCategorySectionProps>((
                   {t.export.qualityHighlights || "Export Quality Highlights"}
                 </h4>
                 <ul className="space-y-1.5 font-mono text-[10px] text-gray-600">
-                  {resolvedHighlights.map((h, hIdx) => (
-                    <li key={hIdx} className="flex items-center space-x-2">
-                      <ShieldCheck className="w-3.5 h-3.5 text-orange-500 shrink-0" />
-                      <span>{h}</span>
-                    </li>
-                  ))}
+                  {Array.isArray(resolvedHighlights) &&
+                    resolvedHighlights.map((h, hIdx) => (
+                      <li key={hIdx} className="flex items-center space-x-2">
+                        <ShieldCheck className="w-3.5 h-3.5 text-orange-500 shrink-0" />
+                        <span>{h}</span>
+                      </li>
+                    ))}
                 </ul>
               </div>
 

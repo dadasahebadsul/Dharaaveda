@@ -524,16 +524,53 @@ const handleVerifyOtp = async () => {
     }
   };
 
-  const monthNames = [
-    "January", "February", "March", "April", "May", "June",
-    "July", "August", "September", "October", "November", "December"
-  ];
+  const localeMap: Record<string, string> = {
+    en: "en-US",
+    hi: "hi-IN",
+    mr: "mr-IN",
+    fr: "fr-FR",
+    de: "de-DE",
+    es: "es-ES",
+    ja: "ja-JP",
+    zh: "zh-CN",
+    ar: "ar",
+  };
+
+  const locale = localeMap[lang] || lang;
+
+  const monthNames = Array.from({ length: 12 }, (_, month) =>
+    new Intl.DateTimeFormat(locale, { month: "long" }).format(
+      new Date(2026, month, 1)
+    )
+  );
+
+  const weekDayNames = Array.from({ length: 7 }, (_, day) =>
+    new Intl.DateTimeFormat(locale, { weekday: "short" }).format(
+      new Date(2026, 0, 4 + day)
+    )
+  );
 
   const timeSlots = [
-    { value: "08:00 AM", label: "08:00 AM", name: "Sunrise Dew Intake" },
-    { value: "11:00 AM", label: "11:00 AM", name: "Solar Zenith Sync" },
-    { value: "02:30 PM", label: "02:30 PM", name: "Afternoon Starlight" },
-    { value: "05:30 PM", label: "05:30 PM", name: "Wayanad Sunset Calm" }
+    {
+      value: "08:00 AM",
+      label: "08:00 AM",
+      name: t.booking.sunriseDewIntake,
+    },
+    {
+      value: "11:00 AM",
+      label: "11:00 AM",
+      name: t.booking.solarZenithSync,
+    },
+    {
+      value: "02:30 PM",
+      label: "02:30 PM",
+      name: t.booking.afternoonStarlight,
+    },
+    {
+      value: "05:30 PM",
+      label: "05:30 PM",
+      name: t.booking.wayanadSunsetCalm,
+    },
   ];
 
   return (
@@ -543,27 +580,27 @@ const handleVerifyOtp = async () => {
         <div className="flex justify-between items-center px-6 sm:px-10 py-4 border-b border-gray-100 bg-slate-50 text-[10px] sm:text-xs font-mono uppercase tracking-widest text-gray-500 font-semibold select-none">
           <div className="flex items-center space-x-2">
             <span className={`flex items-center justify-center w-5 h-5 rounded-full border text-[9px] ${step >= 1 ? 'border-[#FA980F] bg-[#FA980F] text-white' : 'border-gray-300'}`}>1</span>
-            <span className={step === 1 ? 'text-gray-900 font-bold' : ''}>Therapy</span>
+            <span className={step === 1 ? 'text-gray-900 font-bold' : ''}>{t.booking.stepTherapy}</span>
           </div>
           <div className="w-4 h-0.5 bg-gray-200" />
           <div className="flex items-center space-x-2">
             <span className={`flex items-center justify-center w-5 h-5 rounded-full border text-[9px] ${step >= 2 ? 'border-[#FA980F] bg-[#FA980F] text-white' : 'border-gray-300'}`}>2</span>
-            <span className={step === 2 ? 'text-gray-900 font-bold' : ''}>Date</span>
+            <span className={step === 2 ? 'text-gray-900 font-bold' : ''}>{t.booking.stepDate}</span>
           </div>
           <div className="w-4 h-0.5 bg-gray-200" />
           <div className="flex items-center space-x-2">
             <span className={`flex items-center justify-center w-5 h-5 rounded-full border text-[9px] ${step >= 3 ? 'border-[#FA980F] bg-[#FA980F] text-white' : 'border-gray-300'}`}>3</span>
-            <span className={step === 3 ? 'text-gray-900 font-bold' : ''}>Time</span>
+            <span className={step === 3 ? 'text-gray-900 font-bold' : ''}>{t.booking.stepTime}</span>
           </div>
           <div className="w-4 h-0.5 bg-gray-200" />
           <div className="flex items-center space-x-2">
             <span className={`flex items-center justify-center w-5 h-5 rounded-full border text-[9px] ${step >= 4 ? 'border-[#FA980F] bg-[#FA980F] text-white' : 'border-gray-300'}`}>4</span>
-            <span className={step === 4 ? 'text-gray-900 font-bold' : ''}>Details</span>
+            <span className={step === 4 ? 'text-gray-900 font-bold' : ''}>{t.booking.stepDetails}</span>
           </div>
           <div className="w-4 h-0.5 bg-gray-200" />
           <div className="flex items-center space-x-2">
             <span className={`flex items-center justify-center w-5 h-5 rounded-full border text-[9px] ${step >= 5 ? 'border-[#FA980F] bg-[#FA980F] text-white' : 'border-gray-300'}`}>5</span>
-            <span className={step === 5 ? 'text-gray-900 font-bold' : ''}>Payment</span>
+            <span className={step === 5 ? 'text-gray-900 font-bold' : ''}> {t.booking.stepPayment}</span>
           </div>
         </div>
       )}
@@ -581,7 +618,7 @@ const handleVerifyOtp = async () => {
         {/* STEP 1: SERVICE SELECTION */}
         {step === 1 && (
           <div className="space-y-6">
-            <h3 className="font-serif text-lg sm:text-xl font-bold text-gray-900">Select Your Sanctuary Therapy</h3>
+            <h3 className="font-serif text-lg sm:text-xl font-bold text-gray-900">{t.booking.selectTherapy}</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {services.map((srv) => (
                 <div
@@ -594,19 +631,21 @@ const handleVerifyOtp = async () => {
                   <div className="space-y-3">
                     <div className="flex justify-between items-start">
                       <span className="text-[9px] font-mono tracking-widest text-[#FA980F] uppercase font-bold">
-                        {srv.id === "bach-flower" ? "Emotional & Energy Upliftment" : srv.category}
+                        {srv.id === "bach-flower"
+                          ? t.booking.emotionalEnergy
+                          : srv.category}
                       </span>
                       <span className="text-xs font-bold text-gray-900">{srv.pricing}</span>
                     </div>
                     <h4 className="font-serif text-base font-semibold group-hover:text-[#FA980F] transition-colors">{srv.translations?.[lang]?.name || srv.name}</h4>
                     <p className="text-xs text-gray-650 leading-relaxed font-light">{srv.translations?.[lang]?.description || srv.description}</p>
                     <p className="mt-3 text-xs text-gray-600 leading-relaxed italic font-bold">
-                      To explore current offers and customised wellness sessions, kindly connect with our therapist.
+                      {t.booking.connectTherapist}
                     </p>
                   </div>
                   <div className="flex items-center justify-between border-t border-gray-100 pt-4 mt-4 text-[10px] font-mono uppercase tracking-widest text-[#FA980F] font-bold">
-                    <span>{srv.duration} Session</span>
-                    <span className="flex items-center gap-1 group-hover:translate-x-1.5 transition-transform">Choose <ChevronRight className="w-3.5 h-3.5" /></span>
+                    <span>{srv.duration} {t.booking.session}</span>
+                    <span className="flex items-center gap-1 group-hover:translate-x-1.5 transition-transform"> {t.booking.choose} <ChevronRight className="w-3.5 h-3.5" /></span>
                   </div>
                 </div>
               ))}
@@ -618,13 +657,13 @@ const handleVerifyOtp = async () => {
         {step === 2 && (
           <div className="space-y-6">
             <div className="flex justify-between items-center">
-              <h3 className="font-serif text-lg sm:text-xl font-bold text-gray-900">Select Session Date</h3>
+              <h3 className="font-serif text-lg sm:text-xl font-bold text-gray-900">{t.booking.selectDate}</h3>
               <button
                 onClick={() => setStep(1)}
                 className="flex items-center space-x-1 text-[10px] font-mono uppercase tracking-widest text-gray-500 hover:text-gray-950 font-bold border border-gray-200 px-3 py-1.5 rounded-full"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
-                <span>Back</span>
+                <span>{t.booking.back}</span>
               </button>
             </div>
 
@@ -649,7 +688,9 @@ const handleVerifyOtp = async () => {
               </div>
 
               <div className="p-4 grid grid-cols-7 gap-1 text-center font-mono text-[10px] text-gray-500 uppercase tracking-widest font-bold">
-                <div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
+                {weekDayNames.map((day) => (
+                  <div key={day}>{day}</div>
+                ))}
               </div>
 
               <div className="p-4 pt-0 grid grid-cols-7 gap-1.5 text-center">
@@ -667,7 +708,7 @@ const handleVerifyOtp = async () => {
                       key={idx}
                       onClick={() => {
                         if (isPast) {
-                          setError("This date is no longer available. Please select today or a future date.");
+                          setError(t.booking.dateNoLongerAvailable);
                           return;
                         }
 
@@ -695,25 +736,34 @@ const handleVerifyOtp = async () => {
         {step === 3 && (
           <div className="space-y-6">
             <div className="flex justify-between items-center">
-              <h3 className="font-serif text-lg sm:text-xl font-bold text-gray-900">Select Available Time Slot</h3>
+              <h3 className="font-serif text-lg sm:text-xl font-bold text-gray-900">{t.booking.selectTimeSlot}</h3>
               <button
                 onClick={() => setStep(2)}
                 className="flex items-center space-x-1 text-[10px] font-mono uppercase tracking-widest text-gray-500 hover:text-gray-950 font-bold border border-gray-200 px-3 py-1.5 rounded-full"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
-                <span>Back</span>
+                <span>{t.booking.back}</span>
               </button>
             </div>
 
             <div className="p-4 border border-gray-150 rounded-2xl bg-slate-50/50 flex justify-between items-center text-xs">
-              <p className="text-gray-600">Selected Date: <strong className="text-gray-900">{date}</strong></p>
-              <button onClick={() => setStep(2)} className="text-[10px] font-mono text-[#FA980F] font-bold hover:underline">Change</button>
+             <p className="text-gray-600">
+               {t.booking.selectedDate}:{" "}
+               <strong className="text-gray-900">{date}</strong>
+             </p>
+
+             <button
+               onClick={() => setStep(2)}
+               className="text-[10px] font-mono text-[#FA980F] font-bold hover:underline"
+             >
+               {t.booking.change}
+             </button>
             </div>
 
             {loadingSlots ? (
               <div className="py-12 text-center space-y-3">
                 <RefreshCw className="w-6 h-6 animate-spin text-[#FA980F] mx-auto" />
-                <p className="text-[10px] font-mono tracking-widest text-gray-500 uppercase">Consulting residency slots...</p>
+                <p className="text-[10px] font-mono tracking-widest text-gray-500 uppercase"> {t.booking.loadingSlots}</p>
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -747,7 +797,11 @@ const handleVerifyOtp = async () => {
                           ? "bg-red-50 text-red-500"
                           : "bg-slate-50 text-gray-500"
                       }`}>
-                        {isBooked ? "Booked" : isSelected ? "Selected" : "Available"}
+                        {isBooked
+                          ? t.booking.booked
+                          : isSelected
+                            ? t.booking.selected
+                            : t.booking.available}
                       </span>
                     </button>
                   );
@@ -761,7 +815,7 @@ const handleVerifyOtp = async () => {
         {step === 4 && (
           <div className="space-y-6">
             <div className="flex justify-between items-center">
-              <h3 className="font-serif text-lg sm:text-xl font-bold text-gray-900">Enter Details</h3>
+              <h3 className="font-serif text-lg sm:text-xl font-bold text-gray-900"> {t.booking.enterDetails}</h3>
               <button
                 onClick={() => setStep(3)}
                 className="flex items-center space-x-1 text-[10px] font-mono uppercase tracking-widest text-gray-500 hover:text-gray-950 font-bold border border-gray-200 px-3 py-1.5 rounded-full"
@@ -833,7 +887,7 @@ const handleVerifyOtp = async () => {
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label className="block text-[9px] font-mono uppercase tracking-widest text-gray-600 mb-1.5 font-bold">Your Full Name *</label>
+                  <label className="block text-[9px] font-mono uppercase tracking-widest text-gray-600 mb-1.5 font-bold">{t.booking.fullName} *</label>
                   <div className="relative">
                     <User className="absolute left-3 top-3 w-4 h-4 text-gray-450" />
                     <input
@@ -856,7 +910,7 @@ const handleVerifyOtp = async () => {
                           }
                         }
                       }}
-                      placeholder="e.g. Heinrich Muller"
+                      placeholder={t.booking.namePlaceholder}
                       className="w-full bg-slate-50 border border-gray-350 focus:border-[#FA980F] rounded-xl pl-10 pr-3 py-2.5 text-gray-900 placeholder-gray-400 focus:bg-white focus:outline-none transition-colors"
                     />
                     {fieldErrors.name && (
@@ -869,7 +923,7 @@ const handleVerifyOtp = async () => {
 
                 <div>
                   <label className="block text-[9px] font-mono uppercase tracking-widest text-gray-600 mb-1.5 font-bold">
-                    Email Address *
+                    {t.booking.emailAddress} *
                   </label>
 
                   <div className="relative">
@@ -915,7 +969,7 @@ const handleVerifyOtp = async () => {
                       disabled={otpLoading}
                       className="mt-2 px-4 py-2 bg-[#FA980F] hover:bg-orange-600 text-white rounded-lg text-[10px] font-mono font-bold uppercase tracking-wider disabled:opacity-50"
                     >
-                      {otpLoading ? "Sending OTP..." : "Send OTP"}
+                     {otpLoading ? t.booking.sendingOtp : t.booking.sendOtp}
                     </button>
                   )}
 
@@ -935,7 +989,7 @@ const handleVerifyOtp = async () => {
                             setOtpError("");
                           }
                         }}
-                        placeholder="Enter 6-digit OTP"
+                        placeholder={t.booking.otpPlaceholder}
                         className="w-full bg-slate-50 border border-gray-350 focus:border-[#FA980F] rounded-xl px-3 py-2.5 text-gray-900 placeholder-gray-400 focus:bg-white focus:outline-none transition-colors"
                       />
 
@@ -946,7 +1000,7 @@ const handleVerifyOtp = async () => {
                           disabled={otpLoading || otp.length !== 6}
                           className="px-4 py-2 bg-black hover:bg-gray-800 text-white rounded-lg text-[10px] font-mono font-bold uppercase tracking-wider disabled:opacity-50"
                         >
-                          {otpLoading ? "Verifying..." : "Verify OTP"}
+                          {otpLoading ? t.booking.verifyingOtp : t.booking.verifyOtp}
                         </button>
 
                         <button
@@ -955,7 +1009,7 @@ const handleVerifyOtp = async () => {
                           disabled={otpLoading}
                           className="px-4 py-2 border border-gray-300 hover:border-gray-900 text-gray-700 rounded-lg text-[10px] font-mono font-bold uppercase tracking-wider disabled:opacity-50"
                         >
-                          Resend OTP
+                          {t.booking.resendOtp}
                         </button>
                       </div>
                     </div>
@@ -965,7 +1019,7 @@ const handleVerifyOtp = async () => {
                   {otpVerified && (
                     <p className="mt-2 text-xs text-emerald-600 font-semibold flex items-center gap-1">
                       <CheckCircle className="w-4 h-4" />
-                      Email verified successfully
+                     {t.booking.emailVerified}
                     </p>
                   )}
 
@@ -987,7 +1041,7 @@ const handleVerifyOtp = async () => {
 
               <div className="text-left">
                 <label className="block text-[10px] font-mono uppercase tracking-widest text-gray-600 mb-1.5">
-                  DIRECT MOBILE NUMBER *
+                    {t.booking.mobileNumber} *
                 </label>
 
                 <div className="flex gap-2">
@@ -1025,7 +1079,7 @@ const handleVerifyOtp = async () => {
                                           }
                                         }
                                       }}
-                    placeholder="Enter phone number"
+                    placeholder={t.booking.phonePlaceholder}
                     className="flex-1 bg-slate-50 border border-gray-300 focus:border-orange-500 rounded-xl px-3 py-2.5 text-gray-900 placeholder-gray-400 outline-none transition"
                   />
                 </div>
@@ -1039,12 +1093,14 @@ const handleVerifyOtp = async () => {
               </div>
 
               <div>
-                <label className="block text-[9px] font-mono uppercase tracking-widest text-gray-600 mb-1.5 font-bold">Symptoms, Notes or Special Requests (Optional)</label>
+                <label className="block text-[9px] font-mono uppercase tracking-widest text-gray-600 mb-1.5 font-bold">
+                  {t.booking.notesLabel}
+                </label>
                 <textarea
                   rows={3}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Mention any adaptogenic preferences or specific somatic distress fields..."
+                  placeholder={t.booking.notesPlaceholder}
                   className="w-full bg-slate-50 border border-gray-350 focus:border-[#FA980F] rounded-xl px-3 py-2 text-gray-900 placeholder-gray-400 focus:bg-white focus:outline-none transition-colors resize-none font-sans"
                 />
               </div>
@@ -1053,7 +1109,7 @@ const handleVerifyOtp = async () => {
                 type="submit"
                 className="w-full cursor-pointer flex items-center justify-center space-x-2 py-3.5 bg-black text-white hover:bg-gray-800 transition-colors rounded-xl font-bold tracking-widest uppercase text-xs shadow-md mt-4"
               >
-                <span>Continue to Summary</span>
+                <span>{t.booking.continueSummary}</span>
                 <ChevronRight className="w-4 h-4" />
               </button>
             </form>

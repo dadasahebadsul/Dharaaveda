@@ -308,7 +308,7 @@ export default function Wellness() {
                     {/* Detailed Story & Session Timeline Columns */}
                     <div className={`lg:col-span-12 xl:col-span-7 ${isEven ? "lg:order-2" : "lg:order-1"} space-y-6`}>
                       <span className="text-[10px] font-mono tracking-[0.3em] text-therapy-600 uppercase block font-bold text-left">
-                        {lang === "mr" ? "उपचार पद्धती" : lang === "hi" ? "चिकित्सा पद्धति" : "MODALITY RESIDENCE"} {idx + 1}
+                        {lang === "mr" ? "उपचार पद्धती" : lang === "hi" ? "चिकित्सा पद्धति" :  t.modalityResidence} {idx + 1}
                       </span>
                       <h3 className="font-serif text-2xl sm:text-3xl text-gray-900 font-semibold text-left">
                         {srv.translations?.[lang]?.name || srv.name}
@@ -329,9 +329,9 @@ export default function Wellness() {
                           </span>
                         ))}
                       </div>
-                      <p className="mt-3 text-sm text-gray-600 leading-relaxed font-bold italic">
-                        To explore current offers and customised wellness sessions, kindly connect with our therapist.
-                      </p>
+                     <p className="mt-3 text-sm text-gray-600 leading-relaxed font-bold italic">
+                       {t.customizedSessionNote}
+                     </p>
 
 
                       <div className="pt-4 flex items-center gap-4 flex-wrap">
@@ -344,10 +344,10 @@ export default function Wellness() {
                         >
                           <span>
                             {srv.id === "bach-flower"
-                              ? "Book Consultation"
+                              ? t.serviceBookBtn
                               : srv.id === "reiki-aurasoma"
-                              ? "Schedule Healing Session"
-                              : "Request Appointment"}
+                                ? t.serviceScheduleBtn
+                                : t.serviceRequestBtn}
                           </span>
                           <ChevronRight className="w-4 h-4" />
                         </button>
@@ -357,7 +357,7 @@ export default function Wellness() {
                             href="/testimonial-topics"
                             className="inline-flex items-center justify-center px-6 py-3 rounded-full border border-therapy-500 text-therapy-600 hover:bg-therapy-500 hover:text-white text-xs font-mono tracking-widest uppercase transition-all duration-300"
                           >
-                            View All Testimonials
+                           {t.viewAllTestimonials}
                           </a>
                         )}
                       </div>
@@ -408,11 +408,11 @@ export default function Wellness() {
               </div>
               <div className="text-left">
                 <h3 className="font-serif text-lg text-gray-900 font-medium">
-                  {lang === "en" ? "Attuned Satisfaction Rating" : lang === "mr" ? "संतुष्ट हितचिंतेचे मोजमाप" : "संतुष्ट समीक्षा रेटिंग"}
+                  {lang === "en" ? t.ratingTitle : lang === "mr" ? "संतुष्ट हितचिंतेचे मोजमाप" : "संतुष्ट समीक्षा रेटिंग"}
                 </h3>
                 <p className="text-xs text-gray-500 mt-1 leading-relaxed">
                   {lang === "en" 
-                    ? `Based on ${testimonials.length} verified spiritual resonance testimonials.`
+                    ? t.ratingSubtitle.replace("{count}", String(testimonials.length))
                     : lang === "mr"
                     ? `एकूण ${testimonials.length} प्रमाणित आध्यात्मिक प्रतिक्रियांवर आधारित.`
                     : `कुल ${testimonials.length} सत्यापित आध्यात्मिक प्रतिक्रियाओं पर आधारित।`
@@ -438,7 +438,7 @@ export default function Wellness() {
             >
               <MessageSquare className="w-4 h-4" />
               <span>
-                {lang === "en" ? "Write a Review" : lang === "mr" ? "अभिप्राय लिहा" : "समीक्षा लिखें"}
+                {lang === "en" ? t.writeReview : lang === "mr" ? "अभिप्राय लिहा" : "समीक्षा लिखें"}
               </span>
             </button>
           </div>
@@ -506,14 +506,15 @@ export default function Wellness() {
                 <div className="space-y-1 text-left">
                   <div className="flex items-center space-x-2 text-[10px] font-mono tracking-widest text-therapy-600 uppercase font-bold">
                     <Sparkles className="w-3 h-3" />
-                    <span>{lang === "en" ? "Visitor Sanctuary Echo" : lang === "mr" ? "हितचिंतकाचे अनुभव" : "आगंतुक अनुभव"}</span>
+                    <span>{lang === "en" ? t.reviewModalEyebrow : lang === "mr" ? "हितचिंतकाचे अनुभव" : "आगंतुक अनुभव"}</span>
                   </div>
                   <h3 className="font-serif text-xl sm:text-2xl text-gray-900">
-                    {lang === "en" ? "Share Your Sanctuary Review" : lang === "mr" ? "आपला अनुभव शेअर करा" : "समीक्षा दर्ज करें"}
-                  </h3>
+
+                     {lang === "en" ? t.reviewModalTitle : lang === "mr" ? "आपला अनुभव शेअर करा" : "समीक्षा दर्ज करें"}
+                     </h3>
                   <p className="text-xs text-gray-500">
                     {lang === "en" 
-                      ? "Your feedback directs our communal path and is approved by our sanctuary moderator."
+                      ? t.reviewModalDesc
                       : lang === "mr"
                       ? "आपल्या अभिप्रायामुळे इतरांना मदत होईल. आपला अनुभव ॲडमिन मंजुरीसाठी पाठवला आहे."
                       : "आपकी अमूल्य समीक्षा दूसरों का मार्गदर्शन करेगी। सभी समीक्षाएं एडमिन की अनुमति के बाद ही प्रदर्शित होंगी।"
@@ -531,14 +532,14 @@ export default function Wellness() {
                   {/* Name Input */}
                   <div>
                     <label className="block text-[10px] font-mono uppercase text-gray-700 mb-1.5 font-bold">
-                      {t.wellness.reviewNameLabel || "Full Name*"}
+                      {t.wellness.reviewNameLabel}
                     </label>
                     <input
                       type="text"
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder={t.booking.placeholderName || "e.g. Marie Lindqvist"}
+                      placeholder={t.booking.placeholderName}
                       className="w-full bg-gray-50 border border-gray-200 focus:border-therapy-500 rounded-lg p-3 text-gray-900 outline-none transition-colors"
                     />
                   </div>
@@ -546,13 +547,13 @@ export default function Wellness() {
                   {/* City Input */}
                   <div>
                     <label className="block text-[10px] font-mono uppercase text-gray-700 mb-1.5 font-bold">
-                      {t.wellness.reviewCityLabel || "City / Country (Optional)"}
+                      {t.wellness.reviewCityLabel}
                     </label>
                     <input
                       type="text"
                       value={formData.city}
                       onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                      placeholder="e.g. Stockholm, Sweden"
+                      placeholder={t.reviewCityPlaceholder}
                       className="w-full bg-gray-50 border border-gray-200 focus:border-therapy-500 rounded-lg p-3 text-gray-900 outline-none transition-colors"
                     />
                   </div>
@@ -560,7 +561,7 @@ export default function Wellness() {
                   {/* Clickable Star Rating Selection */}
                   <div>
                     <label className="block text-[10px] font-mono uppercase text-gray-700 mb-1.5 font-bold">
-                      {t.wellness.labelResonanceRating || "Quantum Resonance Rating*"}
+                      {t.wellness.labelResonanceRating}
                     </label>
                     <div className="flex items-center space-x-1.5 bg-gray-50 border border-gray-200 p-2 px-3 rounded-lg w-fit">
                       {[1, 2, 3, 4, 5].map((starVal) => (
@@ -580,7 +581,7 @@ export default function Wellness() {
                         </button>
                       ))}
                       <span className="text-[10px] font-mono text-therapy-600/80 pl-2 font-bold uppercase">
-                        {formData.rating} / 5 Stars
+                        {formData.rating} / 5 {t.reviewRatingSuffix}
                       </span>
                     </div>
                   </div>
@@ -588,14 +589,14 @@ export default function Wellness() {
                   {/* Review Message Textarea */}
                   <div>
                     <label className="block text-[10px] font-mono uppercase text-gray-700 mb-1.5 font-bold">
-                      Review Message*
+                      {t.reviewMessageLabel}
                     </label>
                     <textarea
                       required
                       rows={4}
                       value={formData.content}
                       onChange={(e) => setFormData({ ...formData, content: e.target.value })}
-                      placeholder={t.wellness.placeholderReview || "Describe your feelings, emotional balance or physical relief..."}
+                      placeholder={t.wellness.placeholderReview}
                       className="w-full bg-gray-50 border border-gray-200 focus:border-therapy-500 rounded-lg p-3 text-gray-900 outline-none transition-colors resize-none"
                     />
                   </div>
@@ -603,7 +604,7 @@ export default function Wellness() {
                   {/* Custom Pre-Selected Avatars Selection */}
                   <div>
                     <label className="block text-[10px] font-mono uppercase text-gray-700 mb-2 font-bold">
-                      {t.wellness.labelSilhouette || "Select Silhouette Portrait (Optional)"}
+                      {t.wellness.labelSilhouette}
                     </label>
                     <div className="flex flex-wrap items-center gap-3">
                       {[
@@ -639,7 +640,7 @@ export default function Wellness() {
                           type="text"
                           value={(Object.values(IMAGES.avatars) as string[]).includes(formData.image) ? "" : formData.image}
                           onChange={(e) => setFormData({ ...formData, image: e.target.value || IMAGES.avatars.lotus })}
-                          placeholder="Or input custom photo URL..."
+                          placeholder={t.reviewPhotoPlaceholder}
                           className="w-full bg-gray-50 border border-gray-200 focus:border-therapy-500 rounded-lg p-2 text-[10px] text-gray-900 outline-none transition-colors"
                         />
                       </div>
@@ -653,7 +654,7 @@ export default function Wellness() {
                     onClick={() => setIsReviewModalOpen(false)}
                     className="px-5 py-2.5 border border-gray-200 text-gray-600 hover:text-gray-800 rounded-full transition-colors cursor-pointer"
                   >
-                    {t.wellness.btnDiscard || "Discard"}
+                    {t.wellness.btnDiscard}
                   </button>
                   <button
                     type="submit"
@@ -722,7 +723,7 @@ export default function Wellness() {
                 <button
                   onClick={scrollLeft}
                   className="absolute -left-6 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full bg-white/95 shadow-lg border border-gray-200 text-gray-700 hover:text-therapy-600 hover:scale-110 active:scale-95 transition-all opacity-0 group-hover/slider:opacity-100 focus-within:opacity-100 hidden md:flex items-center justify-center cursor-pointer hover:shadow-xl"
-                  aria-label="Scroll left"
+                  aria-label={t.scrollLeftLabel}
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
@@ -731,7 +732,7 @@ export default function Wellness() {
                 <button
                   onClick={scrollRight}
                   className="absolute -right-6 top-1/2 -translate-y-1/2 z-20 p-3 rounded-full bg-white/95 shadow-lg border border-gray-200 text-gray-700 hover:text-therapy-600 hover:scale-110 active:scale-95 transition-all opacity-0 group-hover/slider:opacity-100 focus-within:opacity-100 hidden md:flex items-center justify-center cursor-pointer hover:shadow-xl"
-                  aria-label="Scroll right"
+                  aria-label={t.scrollRightLabel}
                 >
                   <ChevronRight className="w-5 h-5" />
                 </button>
@@ -843,10 +844,14 @@ export default function Wellness() {
                     {t.aboutBadge}
                   </span>
                   <p className="font-serif italic text-4xl sm:text-5xl text-gray-900 font-bold tracking-wide">
-                    {aboutVikranti?.translations?.[lang]?.name || aboutVikranti?.name || "Dr. Vikranti"}
+                    {aboutVikranti?.translations?.[lang]?.name ||
+                      aboutVikranti?.name ||
+                      t.aboutFounderName}
                   </p>
                   <p className="text-[10px] font-mono tracking-widest text-[#D4AF37] uppercase -mt-1.5 font-semibold">
-                    {aboutVikranti?.translations?.[lang]?.role || aboutVikranti?.role || "Founder & Resonance Alchemist"}
+                    {aboutVikranti?.translations?.[lang]?.role ||
+                      aboutVikranti?.role ||
+                      t.aboutFounderRole}
                   </p>
                   <div className="w-16 h-[1.5px] bg-[#D4AF37]/40" />
                 </div>
@@ -863,7 +868,7 @@ export default function Wellness() {
                     }
                     return (
                       <p>
-                        Vikranti is an attuned spiritual practitioner with deep family lineage in biofield healing and adaptogenic botanicals. Sourcing knowledge from traditional teachers across the Western Ghats and certified in Usui Shiki Ryoho Reiki as well as classical Edward Bach flower therapy, she serves as the master conduit of DharaAveda's energy restoration programs.
+                        {t.aboutFounderDescription}
                       </p>
                     );
                   })()}
@@ -874,7 +879,9 @@ export default function Wellness() {
                   <div className="absolute top-0 right-0 w-16 h-16 bg-[#D4AF37]/5 rounded-full blur-xl pointer-events-none" />
                   <span className="text-[9px] font-mono text-[#D4AF37] tracking-widest uppercase block mb-3">{t.aboutPhilosophyTitle}</span>
                   <p className="text-xs italic text-gray-750 leading-relaxed font-light">
-                    "{aboutVikranti?.translations?.[lang]?.philosophy || aboutVikranti?.philosophy || "Sacred healing is the silent space between actions. We do not inject wellness; we peel back the layers of cognitive noise, sensory overload, and biological residue so that your intrinsic life force can flow uninhibited."}"
+                    {aboutVikranti?.translations?.[lang]?.philosophy ||
+                      aboutVikranti?.philosophy ||
+                      t.aboutPhilosophyQuote}
                   </p>
                 </div>
 
@@ -887,7 +894,7 @@ export default function Wellness() {
                     className="cursor-pointer inline-flex items-center space-x-2.5 px-6 py-3 bg-therapy-500 hover:bg-therapy-600 text-white rounded-full font-mono font-bold text-[10px] tracking-widest uppercase shadow-md hover:shadow-lg transition-all hover:scale-[1.03]"
                   >
                     <CalendarRange className="w-4 h-4" />
-                    <span>Book Consultation</span>
+                    <span>{t.aboutBookButton}</span>
                   </button>
                   {/*
                      <a
@@ -912,7 +919,8 @@ export default function Wellness() {
           onClick={() => setPreviewImage(null)}
         >
           <button
-            className="absolute top-6 right-6 text-white/70 hover:text-white bg-white/10 hover:bg-white/20 p-2.5 rounded-full transition-all duration-200 hover:scale-105"
+            aria-label={t.closeImagePreviewLabel}
+            className="absolute top-6 right-6 ..."
             onClick={() => setPreviewImage(null)}
           >
             <X className="w-5 h-5" />
@@ -924,7 +932,7 @@ export default function Wellness() {
           >
             <OptimizedImage
               src={previewImage}
-              alt="Expanded Testimonial Screen"
+              alt={t.expandedReviewImageLabel}
               loading="lazy"
               decoding="async"
               className="max-w-full max-h-[80vh] rounded-xl border border-therapy-500/20 shadow-2xl"
@@ -972,13 +980,13 @@ export default function Wellness() {
       <section className="py-24 px-4 bg-slate-50 border-t border-gray-200 text-center relative z-10 overflow-hidden">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-therapy-500/5 rounded-full blur-[120px] pointer-events-none" />
         <div className="max-w-3xl mx-auto space-y-8 relative z-10">
-          <span className="text-[10px] font-mono tracking-[0.4em] uppercase text-therapy-600">Begin your alignment journey</span>
+          <span className="text-[10px] font-mono tracking-[0.4em] uppercase text-therapy-600">{t.footerCtaEyebrow}</span>
           <h2 className="font-serif text-3xl sm:text-5xl text-gray-900 font-bold leading-snug">
-            Ready to Restore Your True Vibrational Rhythm?
+            {t.footerCtaTitle}
           </h2>
-          <p className="text-xs sm:text-sm text-gray-600 leading-relaxed max-w-2xl mx-auto font-light font-sans">
-            Whether seeking Bach flower emotional support or deep Usui Reiki alignment, our master-craft practitioners are here to guide you back into resonance. Space is limited inside our forest garden sanctuaries.
-          </p>
+         <p className="text-xs sm:text-sm text-gray-600 leading-relaxed max-w-2xl mx-auto font-light font-sans">
+           {t.footerCtaDesc}
+         </p>
           <div className="pt-4">
             <button
               onClick={() => {
@@ -988,7 +996,7 @@ export default function Wellness() {
               className="cursor-pointer inline-flex items-center space-x-3 px-10 py-4 bg-therapy-500 hover:bg-therapy-600 text-white font-bold uppercase tracking-widest text-xs rounded-full transition-all duration-300 hover:scale-[1.04] shadow-md hover:shadow-therapy-500/20"
             >
               <CalendarRange className="w-4.5 h-4.5" />
-              <span>Schedule Healing Session</span>
+              <span>{t.footerCtaButton}</span>
             </button>
           </div>
         </div>
@@ -1006,7 +1014,7 @@ export default function Wellness() {
               <button
                 onClick={() => setIsBookingModalOpen(false)}
                 className="cursor-pointer p-2 rounded-full text-gray-500 hover:text-gray-900 bg-gray-100 hover:bg-gray-200 active:scale-95 transition-all border border-gray-200"
-                title="Close Scheduler"
+                title={t.closeScheduler}
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1017,7 +1025,7 @@ export default function Wellness() {
               <Suspense fallback={
                 <div className="py-20 text-center space-y-4">
                   <div className="w-10 h-10 border-2 border-therapy-500 border-t-transparent rounded-full animate-spin mx-auto" />
-                  <p className="text-xs font-mono tracking-wider text-gray-500">Loading sanctuary booking interface...</p>
+                  <p className="text-xs font-mono tracking-wider text-gray-500">{t.bookingLoading}</p>
                 </div>
               }>
                 <BookingForm preselectedServiceId={bookingServiceId} onSuccess={() => {

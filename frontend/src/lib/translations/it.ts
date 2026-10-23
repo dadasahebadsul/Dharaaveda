@@ -1,1597 +1,2515 @@
 import { StaticTranslations } from "../translations";
+import { TESTIMONIAL_TOPICS } from "../../data/testimonialTopics";
+
+// Dizionario di traduzione degli argomenti (Topic Translations Mapping in Italian)
+const TOPIC_TRANSLATIONS_IT: Record<string, string> = {
+  "All": "Tutti",
+  "Addiction": "Dipendenza",
+  "ADHD": "ADHD",
+  "Aggression": "Aggressività",
+  "Agitation": "Agitazione",
+  "Alertness": "Vigile prontezza e lucidità",
+  "Allergies": "Allergie",
+  "Anger": "Rabbia e ira",
+  "Ankle Ache": "Dolore alla caviglia",
+  "Anxiety": "Ansia",
+  "Anxity": "Ansia",
+  "Arguing": "Conflittualità e litigi",
+  "Attention": "Attenzione",
+  "Autism": "Autismo",
+  "Back pain": "Mal di schiena",
+  "Balance": "Equilibrio",
+  "Behavioral patterns": "Schemi comportamentali",
+  "Bitterness": "Amarezza e rancore",
+  "Bloating": "Gonfiore addominale",
+  "Blood pressure": "Pressione sanguigna",
+  "Blood sugar": "Glicemia",
+  "Body aches": "Dolori muscolari e corporei",
+  "Body itching": "Prurito cutaneo",
+  "Breathing difficulty": "Difficoltà respiratoria",
+  "Calm": "Calma",
+  "Calmness": "Serenità e pace",
+  "Cold": "Raffreddore",
+  "Concentration": "Concentrazione",
+  "Confidence": "Fiducia in se stessi",
+  "Confusion": "Confusione mentale",
+  "Consultation": "Consulenza",
+  "Control": "Autocontrollo",
+  "Course": "Percorso terapeutico",
+  "Covid": "Post-Covid",
+  "CP": "Paralisi cerebrale (CP)",
+  "Crying": "Pianto frequente e fragilità",
+  "Dementia": "Demenza",
+  "Depression": "Depressione",
+  "Detachment": "Distacco e serenità",
+  "Diabetes": "Diabete",
+  "Disinterested": "Mancanza di interesse",
+  "Disrespect": "Mancanza di rispetto",
+  "Emergency": "Supporto d'emergenza",
+  "Emoions": "Emozioni",
+  "Emotion": "Emozione",
+  "Emotional connection": "Connessione emotiva",
+  "Emotional Imbalance": "Squilibrio emotivo",
+  "Emotions": "Stato emotivo",
+  "Enthusiastic": "Entusiasmo",
+  "Epilepsy": "Epilessia",
+  "Exhaustion": "Esaurimento e stanchezza profonda",
+  "Extra marital affair": "Crisi di coppia",
+  "Extreme stress": "Stress estremo",
+  "Facial patches": "Macchie cutanee sul viso",
+  "Fear": "Paura",
+  "Fears": "Fobie e paure",
+  "Fever": "Febbre",
+  "Food poisoning": "Intossicazione alimentare",
+  "Grateful": "Gratitudine",
+  "Guilt": "Senso di colpa",
+  "Hair loss": "Caduta dei capelli",
+  "Hairfall": "Perdita di capelli",
+  "Happiness": "Felicità e gioia",
+  "Headache": "Mal di testa e cefalea",
+  "Hyper": "Iperattività",
+  "Illusion": "Illusioni",
+  "Impatient": "Impazienza",
+  "Improve cource": "Miglioramento nel percorso",
+  "Insomnia": "Insonnia",
+  "Interactive": "Interazione",
+  "Kidney stone": "Calcoli renali",
+  "Knee arthritis": "Artrite al ginocchio",
+  "Knee operation": "Post-operatorio ginocchio",
+  "Lack of motivation": "Mancanza di motivazione",
+  "Loss of cartilage": "Perdita di cartilagine",
+  "Low BP": "Pressione bassa (Ipotensione)",
+  "Low confidence": "Bassa autostima",
+  "Maigrain": "Emicrania",
+  "Medicine": "Rimedi naturali",
+  "Menopause": "Menopausa",
+  "Mental issues": "Disagi emotivi e mentali",
+  "Migraine": "Emicrania",
+  "Mouth burning sensation": "Bruciore alla bocca",
+  "Mouth swollen": "Bocca gonfia",
+  "Negativity": "Negatività",
+  "Not Stepping": "Blocco all'azione",
+  "OCD": "Disturbo Ossessivo Compulsivo (DOC)",
+  "Overtired": "Sovraffaticamento",
+  "Pain": "Sollievo dal dolore",
+  "Panic attacks": "Attacchi di panico",
+  "Past trauma": "Trauma passato",
+  "Patience": "Pazienza",
+  "Physical issues": "Disturbi fisici",
+  "Positive": "Positività ed energia",
+  "Quick response": "Risposta rapida",
+  "Regret": "Rimpianto e rimorso",
+  "Relationship issues": "Difficoltà relazionali",
+  "Relationship probelms": "Problemi di coppia",
+  "Remedies": "Rimedi floreali e naturali",
+  "Remedy": "Rimedio",
+  "Remedy result": "Risultati del rimedio",
+  "Rescue": "Pronto soccorso emotivo",
+  "Rescue remedy": "Rescue Remedy (Rimedio di Emergenza)",
+  "Rude": "Irritabilità e durezza",
+  "Running nose": "Naso che cola",
+  "Sadness": "Tristezza profonda",
+  "Screen addiction": "Dipendenza da schermi e smartphone",
+  "Self doubt": "Dubbio su se stessi",
+  "Severe grief": "Lutto profondo",
+  "Shame": "Vergogna",
+  "Shock": "Shock emotivo",
+  "Shouting": "Scoppi d'ira e grida",
+  "Sleep": "Qualità del sonno",
+  "Sleep disorder": "Disturbi del sonno",
+  "Sleep issue": "Difficoltà ad addormentarsi",
+  "Sleep issues": "Problemi di insonnia e risvegli",
+  "Sneezing": "Starnuti continui",
+  "Stomach pain": "Mal di stomaco e crampi",
+  "Stress": "Gestione dello stress",
+  "Studies": "Stress da studio ed esami",
+  "Stuttering": "Balbuzie",
+  "Sulking": "Chiusura in se stessi e rancore",
+  "Surgery": "Supporto pre/post chirurgico",
+  "Swelling, tiredness": "Gonfiore e stanchezza",
+  "Teeth removal": "Paura estrazione dentale",
+  "Throat congestion": "Congestione alla gola",
+  "Throat pain": "Mal di gola",
+  "Thyroid": "Tiroide ed equilibrio",
+  "Trauma": "Superamento del trauma",
+  "Travel anxiety": "Ansia da viaggio",
+  "Trembling": "Tremori e agitazione",
+  "Urinary incontinence": "Incontinenza urinaria",
+  "Vomiting": "Nausea e vomito",
+  "Weakness": "Debolezza e astenia",
+  "Weight loss": "Controllo del peso",
+  "Worry": "Preoccupazione costante"
+};
 
 export const translations: StaticTranslations = {
   "navbar": {
     "home": "Home",
-    "export": "Export",
+    "export": "Esportazione",
     "therapy": "Terapia",
     "contact": "Contatti",
+    "myBookings": "Le mie prenotazioni",
     "admin": "Amministrazione",
     "console": "Console",
     "language": "Lingua",
     "selectLanguage": "Seleziona Lingua Sacra",
-    "subTitle": "Agricoltura & Clinica Aura",
+    "subTitle": "Agricoltura & Clinica dell'Aura",
     "searchPlaceholder": "Cerca lingua...",
-    "myBookings": "My Bookings",
-    "toggleMenu": "Toggle navigation scope",
-    "adminTitle": "Administrator Control Board"
+    "toggleMenu": "Attiva/disattiva menu",
+    "adminTitle": "Pannello di Controllo Amministratore"
   },
   "footer": {
-    "desc": "Un ecosistema d'élite ad alta vibrazione che unisce la catena di approvvigionamento agricola aziendale e la distribuzione globale di spezie con cliniche di benessere quantistico sonoro e bio-frequenza floreale di alto livello.",
+    "desc": "Un ecosistema d'élite e ad alta vibrazione che unisce la catena di fornitura agricola aziendale e la distribuzione globale di spezie con cliniche di benessere a bio-frequenza floreale e suono quantico di alto livello.",
     "agriTitle": "Divisione Agricola",
     "wellnessTitle": "Divisione Benessere",
-    "corpTitle": "Sportello Corporate",
+    "corpTitle": "Sede Aziendale",
     "agriLink1": "Spezie d'Élite & Gemme Culinarie",
-    "agriLink2": "Resina Purificata di Shilajit Himalayano",
-    "agriLink3": "Estratti Puri di Aromatici Biologici",
+    "agriLink2": "Resina di Shilajit Purificata dell'Himalaya",
+    "agriLink3": "Estratti Puri per Aromaterapia Biologica",
     "agriLink4": "Certificazione Fitosanitaria Personalizzata",
-    "agriStatus": "● 100% Tracciato e Verificato",
-    "wellnessLink1": "Consulenze Floreali Edward Bach",
-    "wellnessLink2": "Armonia Cromatica Usui Reiki",
-    "wellnessLink3": "Sintonizzazioni Polifoniche di Quarzo 432Hz",
-    "wellnessLink4": "Prenota Sessione di Residenza Privata",
+    "agriStatus": "● 100% Tracciato e Certificato",
+    "wellnessLink1": "Fiori di Bach",
+    "wellnessLink2": "Terapia Rekkhanoho",
+    "wellnessLink3": "Armonizzazioni Polifoniche al Quarzo a 432Hz",
+    "wellnessLink4": "Prenota Sessione Privata in Residenza",
     "corpOffice": "Ufficio Commerciale Globale:",
     "corpSanctuary": "Santuario del Benessere:",
-    "rights": "Tutti i diritti riservati. Entità Commerciale Registrata.",
-    "myBookings": "My Bookings",
-    "badgeApeda": "APEDA CERTIFIED",
-    "badgeFssai": "FSSAI STANDARD EXPORT",
-    "badgeUsda": "USDA ORGANIC compliant"
+    "rights": "Tutti i diritti riservati. Entità commerciale registrata.",
+    "myBookings": "Le mie prenotazioni",
+    "badgeApeda": "CERTIFICATO APEDA",
+    "badgeFssai": "EXPORT STANDARD FSSAI",
+    "badgeUsda": "CONFORME USDA ORGANIC"
   },
   "home": {
-    "heroTitle": "La convergenza del commercio globale e della guarigione olistica",
-    "heroSubtitle": "Dharaaveda armonizza le filiere agricole di alta qualità con terapie energetiche riparative.",
-    "ctaExports": "Esplora le esportazioni",
-    "ctaTherapies": "Esplora le terapie",
-    "aboutTitle": "Collegare la generosità della Terra e il recupero individuale",
-    "aboutSubtitle": "LA NOSTRA FILOSOFIA DELLA DOPPIA DIVISIONE",
-    "aboutDesc1": "Dharaaveda opera all'intersezione tra commercio internazionale e benessere olistico. Crediamo che il vero benessere sia globale e profondamente personale.",
-    "aboutDesc2": "La nostra divisione agricola collabora direttamente con le aziende agricole biologiche di piccoli proprietari terrieri per distribuire spezie e prodotti disidratati di prima qualità in tutto il mondo. Allo stesso tempo, la nostra Divisione Terapia crea santuari elettromagnetici silenziosi a Wayanad per ripristinare l’equilibrio del sistema nervoso e la vitalità cellulare.",
-    "showcaseTitle": "Esplora le nostre divisioni",
-    "showcaseSubtitle": "Seleziona un verticale per entrare nei nostri spazi dedicati",
-    "exportCardTitle": "Divisione Esportazioni",
-    "exportCardDesc": "Collegare le fattorie botaniche dell'India profonda con le farmacie globali, le case di cosmetici e gli importatori di prodotti alimentari di prima qualità. Spezie, cereali ed estratti adattogeni di prima qualità spediti in assoluta conformità fitosanitaria.",
-    "exportHighlight1": "Certificato APEDA e SGS",
-    "exportHighlight2": "Approvvigionamento agricolo diretto",
-    "exportHighlight3": "Rotte marittime e aeree globali",
-    "exportHighlight4": "Imballaggio personalizzato sfuso",
-    "exportCardBtn": "Visualizza i servizi di esportazione",
+    "heroTitle": "La Convergenza tra Commercio Globale & Guarigione Olistica",
+    "heroSubtitle": "Dharaaveda armonizza filiere agricole di qualità superiore con terapie energetiche rigenerative.",
+    "ctaExports": "Esplora Esportazioni",
+    "ctaTherapies": "Esplora Terapie",
+    "aboutTitle": "Unire i Doni della Terra & la Rinascita Individuale",
+    "aboutSubtitle": "LA NOSTRA FILOSOFIA A DUE DIVISIONI",
+    "aboutDesc1": "Dharaaveda Global Exim si dedica alla fornitura di prodotti agricoli indiani di qualità superiore sui mercati internazionali, promuovendo al contempo un benessere olistico radicato nella natura. Siamo specializzati in spezie di origine etica, verdure disidratate, polveri di frutta e verdura, erbe, miglio, riso, ingredienti alimentari e prodotti a valore aggiunto conformi ai più rigorosi standard internazionali di qualità.",
+    "aboutDesc2": "Accanto alle nostre operazioni di esportazione globale, la nostra divisione Benessere Olistico offre terapie di guarigione naturale studiate per sostenere il benessere fisico, emotivo e mentale. Attraverso la terapia con i Fiori di Bach, la guarigione con i suoni, la meditazione, la guarigione energetica, la mindfulness e altre pratiche olistiche, aiutiamo le persone a ritrovare l'armonia e condurre una vita più sana. Insieme, il nostro impegno per la qualità, la sostenibilità e il benessere crea valore per le comunità di tutto il mondo.",
+    "showcaseTitle": "Esplora le Nostre Divisioni",
+    "showcaseSubtitle": "Seleziona un settore per entrare nei nostri spazi dedicati",
+
+    "exportCardTitle": "Divisione Esportazione",
+    "exportCardSubtitle": "Commercio Aziendale Globale",
+    "exportCardBadge": "FILIERA GLOBALE",
+    "exportCardDesc": "Dharaaveda Global Exim è un partner di approvvigionamento globale affidabile per prodotti agricoli, alimentari, benessere e Panchgavya indiani di prima qualità. Collaboriamo con agricoltori certificati, produttori e consorzi agricoli per fornire spezie intere, miscele di spezie, verdure disidratate, verdure fresche esotiche, erbe, polveri di frutta e verdura, miglio, riso, ingredienti alimentari, snack commestibili, prodotti a valore aggiunto e autentici articoli Panchgavya sui mercati esteri. Ogni fornitura viene reperita in modo responsabile, testata qualitativamente da laboratori accreditati NABL ove richiesto, ed è pienamente conforme agli standard internazionali di sicurezza alimentare ed esportazione — garantendo affidabilità, tracciabilità ed eccellenza lungo l'intera catena di fornitura globale.",
+
+    "exportCardHighlight1": "Esportatore Registrato APEDA",
+    "exportCardHighlight2": "Esportatore con Licenza FSSAI",
+    "exportCardHighlight3": "Conforme IEC & GST",
+    "exportCardHighlight4": "Prodotti Testati in Laboratori NABL",
+    "exportCardHighlight5": "Supporto Documentazione per Esportazione",
+    "exportCardHighlight6": "Imballaggio Personalizzato White Label & OEM",
+    "exportCardHighlight7": "Logistica Marittima, Aerea & Multimodale",
+    "exportCardHighlight8": "Garanzia di Qualità Globale",
+    "exportCardHighlight9": "Approvvigionamento Sostenibile ed Etico",
+    "exportCardHighlight10": "Soluzioni di Imballaggio all'Ingrosso & al Dettaglio",
+
+    "exportHighlight1": "Certificato APEDA & SGS",
+    "exportHighlight2": "Approvvigionamento Diretto dal Produttore",
+    "exportHighlight3": "Rotte Merci Marittime & Aeree Globali",
+    "exportHighlight4": "Imballaggio all'Ingrosso su Misura",
+
+    "exportCardBtn": "Visualizza Servizi di Esportazione",
     "therapyCardTitle": "Divisione Terapia",
-    "therapyCardDesc": "Sintonizza il tuo biocampo, elimina i traumi profondi del ciclo vitale e ripristina la pace somatica assoluta. Consulenze coinvolgenti che fondono essenze floreali, allineamento dei chakra Reiki e guarigione con suoni di quarzo polifonico.",
-    "therapyHighlight1": "Terapia dei fiori di Bach",
-    "therapyHighlight2": "Allineamento Usui Reiki",
-    "therapyHighlight3": "Benessere emotivo",
-    "therapyHighlight4": "Guarigione del suono 432Hz",
-    "therapyCardBtn": "Visualizza i servizi terapeutici",
-    "whyTitle": "Perché scegliere Dharaaveda",
-    "whySubtitle": "Standard senza compromessi in materia di logistica e benessere",
-    "whyTrustTitle": "Fiducia assoluta",
-    "whyTrustDesc": "Trasparenza totale, completa conformità fitosanitaria e protocolli di non divulgazione certificati.",
-    "whyQualityTitle": "Qualità vedica",
-    "whyQualityDesc": "Tracciabilità diretta dall’azienda agricola al porto e rimedi a biofrequenza formulati su misura.",
-    "whyExpertiseTitle": "Competenza comprovata",
-    "whyExpertiseDesc": "Generazioni di eredità agricola abbinate a professionisti energetici certificati.",
-    "whyReachTitle": "Portata globale",
-    "whyReachDesc": "Reliable freight shipping lanes delivering to leading importers in 34+ countries.",
-    "whyHolisticTitle": "Benessere olistico",
-    "whyHolisticDesc": "Guarigione cellulare profonda all'interno di santuari di montagna puri e naturali.",
-    "highlightsTitle": "Punti salienti in primo piano",
-    "highlightsSubtitle": "Aree chiave delle nostre operazioni",
-    "exportHighlightTitle": "Focus Divisione Export",
-    "therapyHighlightTitle": "Focus della Divisione Terapia",
-    "highlightsExport1": "Prodotti agricoli",
-    "highlightsExport1Desc": "Banane Cavendish raccolte a mano, mango Alphonso ed estratti biologici di canna da zucchero.",
-    "highlightsExport2": "Spezie d'élite",
-    "highlightsExport2Desc": "Curcuma di Salem, cardamomo audace, peperoncini Guntur e pepe nero Malabar.",
-    "highlightsExport3": "Prodotti disidratati",
-    "highlightsExport3Desc": "Fiocchi di cipolla a bassa temperatura, pomodoro atomizzato e polveri di barbabietola rossa.",
-    "highlightsExport4": "Logistica globale",
-    "highlightsExport4Desc": "Sigillatura personalizzata della barriera del vuoto, certificazioni SGS e archiviazione di porte personalizzate.",
-    "highlightsTherapy1": "Terapia dei fiori di Bach",
-    "highlightsTherapy1Desc": "Rimedi liquidi personalizzati selezionati per lo stress cognitivo attivo e il rilascio neurale.",
-    "highlightsTherapy2": "Rekkhanoho/Reiki",
-    "highlightsTherapy2Desc": "Bilanciamento non invasivo dei chakra del biocampo e ripristino del campo energetico cromatico.",
-    "highlightsTherapy3": "Benessere emotivo",
-    "highlightsTherapy3Desc": "Protocolli di recupero del sistema nervoso progettati per sciogliere l'affaticamento dello stile di vita.",
-    "highlightsTherapy4": "Guarigione energetica",
-    "highlightsTherapy4Desc": "Sintonizzazioni sonore cantanti al quarzo polifonico a 432 Hz all'interno di camere prive di elettromagneticità.",
-    "statsTitle": "La nostra impronta operativa",
-    "statsSubtitle": "Misurare il nostro impatto globale e il successo clinico",
-    "statCountries": "Paesi serviti",
-    "statProducts": "Categorie di prodotti",
-    "statSessions": "Sessioni di terapia",
-    "statSatisfaction": "Soddisfazione del cliente",
-    "testimonialsTitle": "Voci di risonanza",
-    "testimonialsSubtitle": "Feedback dei nostri partner commerciali e dei visitatori del santuario",
-    "ctaTitle": "Inizia il tuo viaggio",
-    "ctaSubtitle": "Connettiti con i nostri desk di divisione specializzati",
-    "ctaExportBoxTitle": "Cerchi soluzioni per l'esportazione?",
-    "ctaExportBoxDesc": "Connettiti con il nostro desk di arbitraggio sulle materie prime per contratti di contenitori sfusi, imballaggi personalizzati o conformità logistica.",
-    "ctaExportBoxBtn": "Parla con l'Export Desk",
-    "ctaTherapyBoxTitle": "Cerchi una guarigione olistica?",
-    "ctaTherapyBoxDesc": "Pianifica una consulenza privata o prenota un soggiorno in villa presso il nostro santuario montano Wayanad per la sintonizzazione del biocampo.",
-    "ctaTherapyBoxBtn": "Prenota l'assunzione del Santuario"
+
+    "therapyCardSubtitle": "Benessere Rigenerativo & Olistico",
+
+    "therapyCardBadge": "ARMONIZZAZIONE DEL BIOCAMPO",
+
+    "therapyCardDesc":
+      "Ritrova l'equilibrio interiore, la leggerezza emotiva e un profondo senso di benessere attraverso un approccio personalizzato e consapevole alla cura di sé.",
+
+    "therapyCardDesc2":
+      "Le nostre sessioni di benessere fondono armoniosamente saggezza tradizionale e pratiche contemporanee, offrendo uno spazio sereno e protetto dedicato al rilassamento, alla consapevolezza di sé, alla chiarezza emotiva e al rinnovamento personale.",
+
+    "therapySectionTitle": "Le Nostre Terapie",
+
+    "therapyHighlight1": "Terapia con i Fiori di Bach",
+
+    "therapyHighlight1Desc":
+      "Consulenze personalizzate con essenze floreali per favorire l'equilibrio emotivo, la consapevolezza interiore e il benessere generale, create su misura per le tue esigenze.",
+
+    "therapyHighlight2": "Sessioni di Benessere Emotivo",
+
+    "therapyHighlight2Desc":
+      "Incontri di supporto dedicati alla riflessione emotiva, alla scoperta di sé, al rilassamento e alla riconnessione con la propria pace interiore.",
+
+    "therapyHighlight3": "Terapia del Benessere Rekkhanho",
+
+    "therapyHighlight3Desc":
+      "Una pratica tradizionale di benessere volta a promuovere un profondo rilassamento, la calma corporea e il recupero della naturale vitalità ed equilibrio.",
+
+    "therapyCardBtn": "Esplora Offerte Benessere",
+    "whyTitle": "Perché Scegliere Dharaaveda",
+    "whySubtitle": "Standard inflessibili nella logistica e nel benessere",
+    "whyTrustTitle": "Fiducia Assoluta",
+    "whyTrustDesc": "Trasparenza totale, rigorosa conformità fitosanitaria e protocolli di riservatezza certificati.",
+    "whyQualityTitle": "Qualità Vedica",
+    "whyQualityDesc": "Tracciabilità diretta dal campo al porto marittimo e rimedi bio-frequenziali su misura.",
+    "whyExpertiseTitle": "Competenza Consolidata",
+    "whyExpertiseDesc": "Generazioni di tradizione agricola unite a terapisti energetici certificati.",
+    "whyReachTitle": "Raggio d'Azione Globale",
+    "whyReachDesc": "Rotte marittime merci collaudate al servizio dei principali importatori in oltre 34 paesi.",
+    "whyHolisticTitle": "Benessere Olistico",
+    "whyHolisticDesc": "Profonda rigenerazione cellulare in santuari montani puri e incontaminati.",
+    "highlightsTitle": "Caratteristiche in Evidenza",
+    "highlightsSubtitle": "I punti di forza delle nostre divisioni",
+    "exportHighlightTitle": "Focus Divisione Esportazione",
+    "therapyHighlightTitle": "Focus Divisione Terapia",
+    "highlightsExport1": "Prodotti Agricoli",
+    "highlightsExport1Desc": "Banane Cavendish raccolte a mano, manghi Alphonso ed estratti biologici di canna da zucchero.",
+    "highlightsExport2": "Spezie d'Élite",
+    "highlightsExport2Desc": "Curcuma di Salem, cardamomo aromatico, peperoncini di Guntur e pepe nero di Malabar.",
+    "highlightsExport3": "Prodotti Disidratati",
+    "highlightsExport3Desc": "Fiocchi di cipolla a bassa temperatura, polveri di pomodoro e barbabietola atomizzate.",
+    "highlightsExport4": "Logistica Globale",
+    "highlightsExport4Desc": "Sigillatura sottovuoto su misura, certificazioni SGS e pratiche doganali celeri.",
+    "highlightsTherapy1": "Fiori di Bach",
+    "highlightsTherapy1Desc": "Essenze liquide personalizzate formulate per lo stress cognitivo e il sollievo neuronale.",
+    "highlightsTherapy2": "Rekkhanoho",
+    "highlightsTherapy2Desc": "Delicato riequilibrio dei chakra nel biocampo e armonizzazione energetica cromatica.",
+    "highlightsTherapy3": "Benessere Emotivo",
+    "highlightsTherapy3Desc": "Protocolli di ripristino del sistema nervoso per superare stati di affaticamento e burn-out.",
+    "highlightsTherapy4": "Guarigione Energetica",
+    "highlightsTherapy4Desc": "Armonizzazioni polifoniche con campane di quarzo a 432Hz in sale schermate elettromagneticamente.",
+    "statsTitle": "La Nostra Presenza Operativa",
+    "statsSubtitle": "Misuriamo il nostro impatto globale e i risultati di guarigione",
+    "statCountries": "Paesi Riforniti",
+    "statProducts": "Categorie di Prodotti",
+    "statSessions": "Sessioni Terapeutiche",
+    "statSatisfaction": "Soddisfazione Clienti",
+    "testimonialsTitle": "Voci di Risonanza",
+    "testimonialsSubtitle": "Testimonianze dei nostri partner commerciali e ospiti del santuario",
+    "ctaTitle": "Inizia il Tuo Viaggio",
+    "ctaSubtitle": "Mettiti in contatto con le nostre divisioni specializzate",
+    "ctaExportBoxTitle": "Cerchi Soluzioni di Esportazione?",
+    "ctaExportBoxDesc": "Contatta il nostro desk di commercio materie prime per contratti di fornitura in container completi, imballaggi personalizzati o coordinamento logistico.",
+    "ctaExportBoxBtn": "Contatta Divisione Esportazione",
+    "ctaTherapyBoxTitle": "Cerchi una Guarigione Olistica?",
+    "ctaTherapyBoxDesc": "Pianifica una consulenza privata o prenota un soggiorno in villa nel nostro santuario montano di Wayanad per un'armonizzazione del biocampo.",
+    "ctaTherapyBoxBtn": "Richiedi Ammissione al Santuario"
   },
   "export": {
     "division": "Divisione Commercio Internazionale",
-    "heroTitle": "Logistica d'Élite per Colture",
-    "heroDesc": "DharaAveda collega le profonde fattorie botaniche indiane con farmacie globali premium, case cosmetiche e importatori alimentari. I nostri sistemi garantiscono spedizioni all'ingrosso verificate e tracciate di autentico shilajit himalayano, cardamomo intenso, oli base di vetiver ed estratti adattogeni in piena conformità fitosanitaria.",
-    "apedaAuth": "Autorizzato APEDA",
-    "sgsPurity": "Testato SGS per Purezza",
-    "cargoTransit": "TRASPORTO CARGO GLOBALE",
-    "cargoDesc": "Instradamento Cargo Marittimo e Aereo",
-    "secure": "SICURO",
+    "heroTitle": "ECCELLENZA NELLA CATENA DI FORNITURA GLOBALE",
+    "heroDesc": "Dharaaveda Global Exim è specializzata nell'esportazione di prodotti agricoli di prima qualità, ingredienti alimentari e prodotti naturali per il benessere a clienti in tutto il mondo. La nostra rete integrata di approvvigionamento, controllo qualità e logistica garantisce consegne affidabili, tracciabilità completa e piena conformità alle normative internazionali sul commercio e sulla sicurezza alimentare.",
+    "apedaAuth": "Approvvigionamento Etico",
+    "sgsPurity": "Logistica Globale",
+    "cargoTransit": "TRANSITO MERCI GLOBALE",
+    "cargoDesc": "Pianificazione Rotte Merci Marittime & Aeree",
+    "secure": "PROTETTO",
     "catalogue": "CATALOGO DINAMICO",
-    "selectGoods": "Seleziona Merci Agricole",
+    "selectGoods": "Seleziona Beni Agricoli",
     "searchPlaceholder": "Cerca categorie o prodotti...",
-    "noMatch": "Nessuna categoria o prodotto corrisponde al tuo parametro.",
-    "adjustSearch": "Prova ad aggiustare la query di ricerca.",
-    "freightNetworks": "Reti di Trasporto Merci Globali",
-    "operationsTitle": "Operazioni Commerciali Basate sull'Integrità",
-    "sgsTitle": "Verifica SGS Completa",
-    "sgsDesc": "Ogni lotto tracciato viene sottoposto a cromatografia gassosa e test analitici di purezza. La conformità fitosanitaria garantisce lo sdoganamento portuale senza intoppi.",
-    "isoTitle": "Standard Reciproco ISO",
-    "isoDesc": "Operiamo secondo rigorose linee guida igieniche internazionali. L'imballaggio ermetico blocca la luce UV cosmica, mantenendo la freschezza intatta durante il transito.",
+    "noMatch": "Nessuna categoria o prodotto corrisponde ai criteri di ricerca.",
+    "adjustSearch": "Prova a modificare i termini di ricerca.",
+    "freightNetworks": "Reti di Trasporto Globali",
+    "operationsTitle": "Operazioni Commerciali Fondate sull'Integrità",
+    "sgsTitle": "Verifica Completa SGS",
+    "sgsDesc": "Ogni lotto è sottoposto a gascromatografia e test di purezza. La conformità fitosanitaria garantisce uno sdoganamento rapido e privo di intoppi nei porti d'arrivo.",
+    "isoTitle": "Standard ISO Reciproco",
+    "isoDesc": "Operiamo nel rispetto dei più rigori protocolli sanitari internazionali. Gli imballaggi sottovuoto bloccano i raggi UV preservando la freschezza e l'aroma originale durante la navigazione.",
     "originTitle": "Origine Diretta Wayanad",
-    "originDesc": "La nostra tenuta di spezie elimina intermediari commerciali non necessari, garantendo la massima retribuzione equa direttamente ai piccoli agricoltori vedici locali.",
-    "fastTrack": "RICHIESTA PREVENTIVO VELOCE",
-    "speakArbitrage": "Parla con il nostro ufficio Arbitraggio Materie Prime",
-    "arbitrageDesc": "Necessiti di umidità personalizzata, tonnellate in alto volume o contratti di spedizione marittima? Contattaci direttamente per una gestione commerciale prioritaria.",
-    "cargoTimelines": "Tempistiche Tipiche Cargo",
-    "sgsClearance": "Approvazione analisi SGS:",
+    "originDesc": "Le nostre piantagioni eliminano intermediari superflui, garantendo un compenso equo e diretto ai piccoli agricoltori vedici locali.",
+    "fastTrack": "PREVENTIVO RAPIDO",
+    "speakArbitrage": "Parla con il Nostro Desk di Commercio Materie Prime",
+    "arbitrageDesc": "Hai bisogno di livelli di umidità specifici, grandi tonnellaggi o contratti per container marittimi? Contattaci direttamente per ricevere assistenza prioritaria.",
+    "cargoTimelines": "Tempistiche Tipiche delle Spedizioni",
+    "sgsClearance": "Approvazione Analisi SGS:",
     "sgsDays": "4-5 Giorni Lavorativi",
-    "packagingPrep": "Preparazione imballaggio personalizzato:",
+    "packagingPrep": "Preparazione Imballaggio Personalizzato:",
     "packagingDays": "5-7 Giorni Lavorativi",
-    "portOfLoad": "Porto di carico FOB:",
+    "portOfLoad": "Porto di Imbarco FOB:",
     "portName": "Nhava Sheva, Mumbai",
+    "secureTransit": "TRANSITO SICURO",
+    "readyStatus": "100% PRONTO",
+    "qualityHighlights": "Caratteristiche di Qualità per l'Export",
+    "keyBenefits": "Vantaggi Principali",
+    "shippingPacking": "Spedizione Globale & Imballaggio",
+    "packageLabel": "Imballaggio:",
+    "capabilityLabel": "Capacità:",
     "showcaseCategories": {
       "spices": {
-        "badge": "Divisione Spezie e Condimenti",
-        "title": "Spezie d'élite e condimenti autentici",
-        "description": "Aromi di qualità Veda, peperoncini piccanti e polveri culinarie complesse macinate secondo standard di sicurezza microbiologica assoluti. L'approvvigionamento diretto delle aziende agricole garantisce un contenuto di olio robusto e profili aromatici intensi.",
+        "badge": "Divisione Spezie & Condimenti",
+        "title": "Spezie d'Élite & Condimenti Autentici",
+        "description": "Aromi di standard vedico, peperoncini piccanti e pregiate polveri culinarie macinate secondo i più severi standard di sicurezza microbiologica. L'approvvigionamento diretto dalle aziende agricole garantisce un elevato contenuto di oli volatili e profili aromatici intensi.",
         "highlights": [
-          "Selezione curcuma Curcumin Gold (>5%)",
-          "Pepe nero Tellicherry a quadretti piperinati",
-          "Peperoncini Guntur Sudan Dye negativi",
-          "Macinazione igienica criogenica a bassa temperatura"
+          "Curcuma Curcumin Gold (>5%)",
+          "Pepe Nero di Tellicherry testato per piperina",
+          "Peperoncini di Guntur privi di coloranti Sudan",
+          "Macinazione criogenica igienica a bassa temperatura"
         ],
         "benefits": [
-          "Elevata ritenzione di oli essenziali volatili",
-          "Aroma incontaminato e stabilità del sapore",
-          "Lavorazione 100% biologica e senza additivi",
-          "Conformità globale sicura per le aflatossine"
+          "Elevata ritenzione degli oli essenziali volatili",
+          "Straordinaria stabilità aromatica e gustativa",
+          "Lavorazione 100% biologica senza additivi",
+          "Conformità globale certificata esente da aflatossine"
         ],
-        "packaging": "Sacchi Kraft multistrato da 25 kg con fodere in polietilene, opzioni sottovuoto.",
-        "capability": "Spedizioni consolidate di container LCL misti o fino a 20 tonnellate per FCL.",
-        "shippingInfo": "FOB Nhava Sheva (Mumbai) o Mundra Port. Rotte prioritarie per le merci aviotrasportate.",
+        "packaging": "Sacchi in carta kraft multistrato da 25 kg con rivestimento interno in polietilene, opzioni sottovuoto.",
+        "capability": "Spedizioni container LCL consolidate o fino a 20 tonnellate metriche per FCL.",
+        "shippingInfo": "FOB Nhava Sheva (Mumbai) o Porto di Mundra. Rotte aeree prioritarie.",
         "features": [
           {
-            "title": "Oro della curcumina",
-            "desc": "Polvere di curcuma dorata che trasporta livelli di curcumina attiva superiori al 5% per usi alimentari e clinici."
+            "title": "Curcumin Gold",
+            "desc": "Polvere di curcuma dorata con contenuto di curcumina attiva superiore al 5% per impieghi alimentari e nutraceutici."
           },
           {
-            "title": "Pepe Malabar",
-            "desc": "Bacche di pepe nero extra audaci apprezzate per il profondo calore della piperina e le complesse note boschive."
+            "title": "Pepe di Malabar",
+            "desc": "Grani di pepe nero particolarmente corposi, rinomati per la loro intensa piccantezza di piperina e complesse note legnose."
           },
           {
-            "title": "Peperoncino criomacinato",
-            "desc": "Polvere di peperoncino Guntur Sannam macinata sotto controllo criogenico per bloccare la perdita di olio indotta dal calore."
+            "title": "Peperoncino Crio-Macinato",
+            "desc": "Polvere di peperoncino Guntur Sannam macinata criogenicamente per evitare la degradazione termica degli oli essenziali."
           },
           {
-            "title": "Coriandolo agrumato",
-            "desc": "Semi di Malwa premium macinati a maglia fine, che contengono frazioni volatili calde di agrumi."
+            "title": "Coriandolo Agrumato",
+            "desc": "Semi pregiati di Malwa finemente polverizzati, ricchi di aromi volatili caldi e agrumati."
           }
         ]
       },
       "veg_powders": {
-        "badge": "Banco Polveri Vegetali",
-        "title": "Polveri vegetali pure disidratate",
-        "description": "Verdure agricole disidratate a basse temperature rigorosamente controllate per proteggere i nutrienti bioattivi, i profili di colore e la profondità del sapore. Ideale per alimenti pronti, miscelatori e formulazioni farmaceutiche.",
+        "badge": "Desk Polveri di Verdura",
+        "title": "Polveri di Verdura Disidratata Pura",
+        "description": "La bontà della natura, preservata con maestria\n\nDharaaveda Global Exim offre una gamma premium di polveri di verdura disidratata, ottenute da verdure fresche selezionate e lavorate con tecnologie avanzate di disidratazione. I nostri prodotti preservano colore naturale, aroma, gusto e valore nutritivo, rendendoli ideali per molteplici applicazioni alimentari e industriali.\n\nLavorate in condizioni igieniche controllate e nel pieno rispetto degli standard di qualità internazionali, le nostre polveri di verdura godono della fiducia di produttori alimentari, aziende nutraceutiche, case di condimenti ed esportatori globali. Garantiamo qualità costante, forniture affidabili e soluzioni di imballaggio personalizzate.",
         "highlights": [
-          "Solidi vegetali reali al 100%, zero additivi",
-          "Essiccazione a bassa temperatura con ritenzione cellulare",
-          "Eccellente solubilità e dispersione a secco",
-          "Grado naturale scorrevole e non agglomerante"
+          "100% Naturale & Qualità Premium",
+          "Lavorazione Igienica",
+          "Senza coloranti o conservanti artificiali",
+          "Qualità costante per i mercati esteri",
+          "Opzioni di imballaggio all'ingrosso e al dettaglio",
+          "Specifiche personalizzate su richiesta"
         ],
         "benefits": [
-          "Rapporti di ricostituzione istantanea dell'acqua",
-          "Intensa concentrazione di aromi biologici",
-          "Mantiene vitamine e fibre naturali",
-          "Ritenzione visiva incontaminata dei pigmenti"
+          "Rapida velocità di reidratazione in acqua",
+          "Intensa concentrazione dei sapori naturali",
+          "Preserva vitamine e fibre alimentari naturali",
+          "Eccellente conservazione dei pigmenti vegetali"
         ],
-        "packaging": "Fusti in fibra con doppi sacchi interni in polietilene (20 kg / 25 kg).",
-        "capability": "12-15 tonnellate per FCL. Formulazioni personalizzate di miscele di spezie/verdure.",
-        "shippingInfo": "Transito marittimo tramite container refrigerati a temperatura controllata verso i porti globali.",
+        "packaging": "Fusti in fibra con doppio sacco interno in polietilene (20 kg / 25 kg).",
+        "capability": "12-15 tonnellate metriche per FCL. Miscele personalizzate di spezie e verdure.",
+        "shippingInfo": "Trasporto marittimo in container refrigerati a temperatura controllata verso porti mondiali.",
         "features": [
           {
-            "title": "Pomodoro Secco",
-            "desc": "Polvere solubile di polpa di pomodoro rosso ricca di licopene, che dona istantaneamente una gustosa profondità umami."
+            "title": "Pomodoro Atomizzato",
+            "desc": "Polvere solubile di concentrato di pomodoro rosso ricca di licopene per un'immediata sapidità umami."
           },
           {
-            "title": "Barbabietola Betalain",
-            "desc": "Polvere di barbabietola finemente macinata che fornisce intensi colori cremisi naturali e ricchezza di nitrati."
+            "title": "Barbabietola Betalaina",
+            "desc": "Polvere finemente macinata di barbabietola per intensi colori purpurei naturali e ricchezza di nitrati."
           },
           {
-            "title": "Spinaci alla clorofilla",
-            "desc": "Polvere di spinaci solubile di colore verde brillante che blocca il ferro alimentare e la clorofilla."
+            "title": "Spinaci con Clorofilla",
+            "desc": "Polvere verde brillante e solubile di spinaci, ricca di ferro vegetale biodisponibile e clorofilla."
           },
           {
-            "title": "Aglio Allicina",
-            "desc": "Polvere d'aglio pungente macinata da spicchi scelti, che offre rapida dispersione e gusto."
+            "title": "Aglio Ricco di Allicina",
+            "desc": "Polvere d'aglio pungente e aromatica da spicchi selezionati per una dispersione rapida e un sapore intenso."
           }
         ]
       },
       "fruit_powders": {
-        "badge": "Banco Polveri di Frutta",
-        "title": "Polveri e solubili di frutta del frutteto",
-        "description": "Polveri di frutta di prima qualità essiccate a spruzzo e disidratate a bassa temperatura che catturano la vera dolcezza, gli zuccheri biologici e le vitamine dei frutti del frutteto maturati al sole. Molto popolare nelle bevande, nei dolciumi e negli alimenti per l'infanzia.",
+        "badge": "Desk Polveri di Frutta",
+        "title": "Polveri di Frutta ed Estratti Solubili",
+        "description": "Polveri di frutta premium per l'industria alimentare globale\n\nDharaaveda Global Exim offre una prestigiosa linea di polveri di frutta disidratata, prodotte con frutti di altissima qualità tramite tecnologie d'essiccazione all'avanguardia. Le nostre polveri preservano il gusto autentico, l'aroma, il colore brillante e i nutrienti della frutta fresca, costituendo l'ingrediente ideale per alimenti, bevande, integratori e confetteria.\n\nProdotte in rigorose condizioni igieniche e in piena conformità agli standard internazionali, le nostre polveri di frutta sono scelte dai maggiori produttori e importatori mondiali.",
         "highlights": [
-          "Essiccato a spruzzo direttamente dalla polpa biologica",
-          "Senza zuccheri aggiunti, solfiti o coloranti",
-          "Altamente solubile in liquidi caldi e freddi",
-          "Selezioni di superfood ricche di nutrienti"
+          "100% Naturale & Qualità Premium",
+          "Lavorazione Igienica",
+          "Senza aromi, coloranti o conservanti artificiali",
+          "Gusto e aroma naturale ricchi e intensi",
+          "Prodotti standard export di eccellenza",
+          "Opzioni di imballaggio all'ingrosso e al dettaglio",
+          "Specifiche personalizzate su richiesta"
         ],
         "benefits": [
-          "Aroma di frutta pura e sapore dolce",
-          "Elevata vitamina C e ritenzione bioattiva",
-          "Miscela perfetta per latticini e prodotti da forno",
-          "Ingredienti conformi all'etichetta pulita"
+          "Puro aroma fruttato e sapore autentico",
+          "Alta ritenzione di vitamina C e composti bioattivi",
+          "Perfetta solubilità per latticini e prodotti da forno",
+          "Ingredienti puliti conformi a etichette 'Clean Label'"
         ],
-        "packaging": "Buste sottovuoto in foglio di alluminio all'interno di scatole master in cartone ondulato.",
-        "capability": "8-10 tonnellate per FCL. Supporto per l'imballaggio con etichetta privata.",
-        "shippingInfo": "Trasporto espresso di merci aeree o trasporto marittimo di container a temperatura controllata.",
+        "packaging": "Sacchetti sottovuoto in foglio d'alluminio in cartoni rinforzati.",
+        "capability": "8-10 tonnellate metriche per FCL. Supporto per imballaggio a marchio privato.",
+        "shippingInfo": "Spedizione aerea rapida o trasporto marittimo in container a temperatura controllata.",
         "features": [
           {
             "title": "Banana Cavendish",
-            "desc": "Polvere di banana verde e matura ricca di amidi resistenti, perfetta per miscele senza glutine."
+            "desc": "Polvere di banana verde e matura, ricca di amido resistente, ideale per miscele senza glutine."
           },
           {
-            "title": "Kesar Mango",
-            "desc": "Solidi di frutta dorati che catturano il dolce aroma dei manghi indiani raccolti a mano."
+            "title": "Mango Kesar",
+            "desc": "Solidi dorati di frutta con la dolce fragranza inconfondibile dei manghi indiani raccolti a mano."
           },
           {
-            "title": "Amla ascorbica",
-            "desc": "Polvere di uva spina di origine biologica contenente vitamina C naturale altamente concentrata."
+            "title": "Amla con Acido Ascorbico",
+            "desc": "Polvere di uva spina indiana da coltivazioni biologiche con altissima concentrazione di vitamina C naturale."
           },
           {
-            "title": "Melograno antiossidante",
-            "desc": "Polvere di succo di melograno essiccato a spruzzo che fornisce ricchi polifenoli e sfumature rosa visive."
+            "title": "Melograno Antiossidante",
+            "desc": "Polvere atomizzata di succo di melograno, ricca di polifenoli e con una brillante sfumatura naturale."
           }
         ]
       },
       "moringa": {
-        "badge": "Banco Moringa Superfood",
-        "title": "Prodotti Moringa biologici di alta qualità",
-        "description": "Foglie, polveri, tè ed estratti di Moringa oleifera coltivati ​​biologicamente, provenienti da tenute indiane ad alto rendimento, prive di pesticidi. Elaborato secondo protocolli di essiccazione all'ombra per proteggere gli aminoacidi essenziali.",
+        "badge": "Desk Superfood Moringa",
+        "title": "Prodotti di Moringa Biologica di Prima Scelta",
+        "description": "Foglie di Moringa oleifera, polveri, tisane ed estratti coltivati biologicamente in piantagioni indiane prive di pesticidi e ad alta resa. Lavorati mediante protocolli di essiccazione all'ombra per proteggere gli amminoacidi essenziali e i nutrienti termolabili.",
         "highlights": [
-          "USDA e APEDA Colture certificate biologiche",
-          "Concia rigorosa delle foglie essiccate all'ombra",
-          "Fitochimici e flavonoidi standardizzati",
-          "Materiale fogliare pulito al 99,9%, zero sabbia"
+          "Colture certificate biologiche USDA e APEDA",
+          "Rigorosa essiccazione all'ombra delle foglie",
+          "Standardizzata per fitochimici e flavonoidi",
+          "Materiale fogliare puro al 99,9%, totalmente privo di sabbia"
         ],
         "benefits": [
-          "Proteine ​​vegetali complete con 9 aminoacidi",
-          "Conteggi estremi di ferro, calcio e vitamine",
-          "Durata di conservazione altamente stabile nella confezione sottovuoto",
-          "Ideale per integratori e cosmetici"
+          "Proteina vegetale completa con tutti i 9 amminoacidi essenziali",
+          "Livelli straordinari di ferro, calcio e vitamine",
+          "Lunga durata di conservazione in confezioni sottovuoto",
+          "Ideale per integratori alimentari, formulazioni e cosmesi"
         ],
-        "packaging": "Sacchetti barriera sottovuoto con inserti in gel di silice, confezionati in scatole rinforzate.",
-        "capability": "5-8 tonnellate per lotto. Tagli fogliari personalizzabili e confezioni all'ingrosso.",
-        "shippingInfo": "Contenitori asciutti sigillati, spedizione aerea prioritaria ai distributori globali di prodotti per il benessere.",
+        "packaging": "Sacchi barriera sottovuoto con sacchetti di silice in cartoni rinforzati.",
+        "capability": "5-8 tonnellate metriche per lotto. Tagli fogliari e formati all'ingrosso personalizzabili.",
+        "shippingInfo": "Container per carichi asciutti sigillati, spedizioni aeree prioritarie per distributori del benessere.",
         "features": [
           {
-            "title": "Polvere di foglie organiche",
-            "desc": "Polvere di foglie di moringa finemente macinata dal colore smeraldo intenso e dal sapore erbaceo."
+            "title": "Polvere di Foglie Bio",
+            "desc": "Polvere finissima di foglie di moringa dal colore verde smeraldo intenso e sapore fresco ed erbaceo."
           },
           {
-            "title": "Pulisci le foglie stagionate",
-            "desc": "Foglie intere essiccate all'ombra, selezionate meccanicamente per rimuovere ramoscelli, steli e polvere."
+            "title": "Foglie Secche Pure",
+            "desc": "Foglie intere essiccate all'ombra, pulite meccanicamente da rami, steli e impurità."
           },
           {
-            "title": "Tè alle erbe Moringa",
-            "desc": "Foglie tagliate uniformemente e ottimizzate per bustine di tè, che offrono una fresca infusione di erbe benessere."
+            "title": "Tisana alla Moringa",
+            "desc": "Foglie tagliate uniformemente per bustine da tè, per un infuso d'erbe rinvigorente e salutare."
           },
           {
-            "title": "Estratto standardizzato",
-            "desc": "Estratto concentrato di foglie di moringa standardizzato per bioflavonoidi totali per formulazioni cliniche."
+            "title": "Estratto Standardizzato",
+            "desc": "Estratto concentrato di foglie di moringa con contenuto standardizzato di bioflavonoidi per formulazioni."
           }
         ]
       },
       "seeds": {
-        "badge": "Scrivania per semi oleosi",
-        "title": "Olio selezionato e semi dietetici di prima qualità",
-        "description": "Semi nutrizionali e oleosi biologici di qualità da esportazione d'élite, sistematicamente puliti, selezionati e confezionati sotto assoluti controlli fitosanitari. L'elevata resa in olio e la purezza pulita del Sortex li rendono ideali per la lavorazione alimentare e industriale.",
+        "badge": "Desk Semi Oleosi",
+        "title": "Semi Commestibili e Oleosi Selezionati",
+        "description": "Dharaaveda Global Exim fornisce semi di qualità premium per l'esportazione direttamente da produttori fidati in tutta l'India. Ogni lotto viene accuratamente pulito, selezionato e confezionato in condizioni igieniche rigorose per garantire elevata purezza, freschezza e piena conformità ai requisiti di esportazione APEDA.",
         "highlights": [
-          "Colore ottico Sortex al 99,9%.",
-          "Rigorosi controlli di fumigazione e pulizia",
-          "Certificato senza pesticidi e residui",
-          "Alto contenuto di acidi grassi polinsaturi"
+          "Qualità da Esportazione",
+          "Alta Purezza",
+          "Lavorazione Igienica",
+          "Conforme APEDA",
+          "Disponibilità all'ingrosso"
         ],
         "benefits": [
-          "Elevati rapporti di estrazione dell'olio naturale",
-          "Semi estremamente puliti senza sporco",
-          "Dimensioni del seme e profili colore uniformi",
-          "Imballato per bloccare l'umidità atmosferica"
+          "Alta resa di oli naturali",
+          "Semi estremamente puliti privi di corpi estranei",
+          "Dimensioni e colorazione omogenee",
+          "Confezionati per proteggere dall'umidità atmosferica"
         ],
-        "packaging": "Sacchi di polipropilene tessuto o sacchi di carta multistrato (25 kg / 50 kg).",
-        "capability": "18-22 Tonnellate per contenitore (FCL). Specifiche di umidità personalizzate.",
-        "shippingInfo": "Transatlantici diretti, rotte di carichi alla rinfusa verso panifici commerciali e distributori.",
+        "packaging": "Sacchi in tessuto di polipropilene o sacchi di carta multistrato (25 kg / 50 kg).",
+        "capability": "18-22 tonnellate metriche per container (FCL). Livelli di umidità personalizzati.",
+        "shippingInfo": "Navi di linea merci dirette, rotte per carichi sfusi verso panifici industriali e grossisti.",
         "features": [
           {
-            "title": "Sesamo decorticato",
-            "desc": "Semi di sesamo bianco autopuliti che offrono un'elevata resa in olio e un dolce sapore di nocciola."
+            "title": "Semi di Lino",
+            "desc": "I semi di lino (Linum usitatissimum) sono preziosi semi oleosi ricchi di acidi grassi Omega-3 (ALA), fibre, proteine e minerali."
           },
           {
-            "title": "Lino d'oro",
-            "desc": "Semi di lino premium ricchi di fibre alimentari e acidi grassi essenziali Omega-3."
+            "title": "Semi di Sesamo",
+            "desc": "I semi di sesamo (Sesamum indicum) sono semi nutrienti apprezzati per l'alto contenuto di olio, grassi sani, calcio e ferro."
           },
           {
-            "title": "Chia gelificante",
-            "desc": "Semi di chia nera biologica con ottimi indici di rigonfiamento e qualità della mucillagine."
+            "title": "Semi di Chia",
+            "desc": "I semi di chia (Salvia hispanica) sono superfood ricchi di nutrienti, fibre solubili, proteine vegetali e Omega-3."
           },
           {
-            "title": "Zucca Verde",
-            "desc": "Chicchi di semi di zucca dal guscio pulito, selezionati per un colore verde intenso e uniforme e croccantezza."
+            "title": "Semi di Zucca",
+            "desc": "I semi di zucca (pepite) sono semi sani e croccanti ricchi di proteine, grassi buoni, magnesio, zinco, ferro e antiossidanti."
           }
         ]
       },
       "dehydrated_veg": {
-        "badge": "Dehydrated Vegetables Desk",
-        "title": "Premium Dehydrated Vegetables Catalogue",
-        "description": "Premium quality dehydrated vegetables sourced from trusted Indian suppliers, carefully processed to preserve natural flavour, colour and aroma. Suitable for food manufacturers, HoReCa, wholesalers and international distributors.",
+        "badge": "Desk Verdure Disidratate",
+        "title": "Catalogo Verdure Disidratate",
+        "description": "Verdure disidratate di alta qualità da fornitori indiani verificati, lavorate meticolosamente per preservare il sapore originale, il colore e l'aroma naturale. Adatte per industrie alimentari, HoReCa, grossisti e distributori internazionali.",
         "highlights": [
-          "100% premium Indian origin sourcing",
-          "Preserves natural flavour, colour & aroma",
-          "Flakes, granules, powder, sliced & diced forms",
-          "Food-grade, export quality with buyer specs"
+          "Origine 100% indiana",
+          "Preserva sapore naturale, colore e aroma",
+          "Fiocchi, granuli, polveri, fette e cubetti",
+          "Qualità alimentare da esportazione secondo le specifiche dell'acquirente"
         ],
         "benefits": [
-          "Long shelf life and convenient storage",
-          "Ideal for food processing & HoReCa",
-          "Moisture protection with inner liner packaging",
-          "Customized private label & bulk packaging"
+          "Lunga durata di conservazione e facilità di stoccaggio",
+          "Ideale per l'industria alimentare e il canale HoReCa",
+          "Protezione dall'umidità con sacchi a rivestimento interno",
+          "Imballaggi personalizzati per marchi privati e grandi forniture"
         ],
-        "packaging": "5 kg, 10 kg, 20 kg, 25 kg & 50 kg food-grade poly/paper bags, HDPE & corrugated boxes.",
-        "capability": "10-12 Metric Tons per FCL. Customized cuts, forms & private label packaging.",
-        "shippingInfo": "Standard dry containers or reefer routing to industrial seasoning kitchens.",
+        "packaging": "Sacchi in poli/carta da 5 kg, 10 kg, 20 kg, 25 kg e 50 kg, cartoni HDPE e ondulati.",
+        "capability": "10-12 tonnellate metriche per FCL. Formati di taglio e imballaggi personalizzati per private label.",
+        "shippingInfo": "Container standard per merci asciutte o container refrigerati per produttori di condimenti industriali.",
         "features": [
           {
-            "title": "Dehydrated Onion & Garlic",
-            "desc": "Available in flakes, chopped, minced, granules & powder for food processing, soups & seasoning blends."
+            "title": "Cipolla & Aglio Disidratati",
+            "desc": "Disponibili in fiocchi, tritati, macinati, granuli e polvere per zuppe, salse e miscele di spezie."
           },
           {
-            "title": "Dehydrated Ginger & Tomato",
-            "desc": "Clean sliced & powdered for spice mixes, beverages, gravies, bakery & ready-to-eat meals."
+            "title": "Zenzero & Pomodoro Disidratati",
+            "desc": "Tagliati e polverizzati per miscele di condimenti, bevande, salse, panificati e piatti pronti."
           },
           {
-            "title": "Dehydrated Carrot & Beetroot",
-            "desc": "Naturally rich in color & nutrition for soups, smoothies, baby food, natural coloring & health drinks."
+            "title": "Carota & Barbabietola Disidratate",
+            "desc": "Naturalmente ricche di colore e sostanze nutritive per zuppe, frullati, omogeneizzati e bevande salutari."
           },
           {
-            "title": "Dehydrated Spinach & Cabbage",
-            "desc": "Shelf-stable green veggies & cabbage cuts for instant noodles, pasta, chutneys & food service."
+            "title": "Spinaci & Cavolo Disidratati",
+            "desc": "Verdure a foglia e tagli di cavolo a lunga conservazione per noodle istantanei, paste, chutney e ristorazione."
           }
         ]
       },
       "dehydrated_fruits": {
-        "badge": "Banco frutta disidratata",
-        "title": "Frutti disidratati riparati dal sole",
-        "description": "Fette premium e frutta disidratata a taglio lungo preparata da frutteti biologici raccolti a mano. Preserva gli zuccheri naturali del fruttosio, le consistenze gommose e le vitamine vitali senza conservanti chimici.",
+        "badge": "Desk Frutta Disidratata",
+        "title": "Frutta Disidratata Maturata al Sole",
+        "description": "Pregiate fette e strisce di frutta da frutteti biologici raccolti a mano. Conservano gli zuccheri naturali della frutta, consistenze succose e vitamine vitali senza conservanti chimici.",
         "highlights": [
-          "Zero zuccheri di canna o dolcificanti aggiunti",
-          "Senza solfiti, zero coloranti chimici",
-          "Forme di taglio flessibili e umidità personalizzata",
-          "Frutteti certificati senza pesticidi"
+          "Senza aggiunta di zucchero di canna o dolcificanti",
+          "Senza solfiti, priva di coloranti sintetici",
+          "Tagli flessibili e livelli di umidità su misura",
+          "Frutteti certificati esenti da pesticidi"
         ],
         "benefits": [
-          "Dolcezza naturale e sensazione gommosa",
-          "Eccellente stabilità sullo scaffale in stoccaggio asciutto",
-          "Ideale per spuntini e prodotti da forno",
-          "Basso residuo e lavorazione con etichetta pulita"
+          "Dolcezza naturale e piacevole consistenza al morso",
+          "Eccellente durata in condizioni di conservazione asciutta",
+          "Ideale per snack salutari e prodotti da forno",
+          "Bassi residui e lavorazione compatibile con etichetta pulita"
         ],
-        "packaging": "Buste laminate in BOPP con assorbitori di ossigeno interni e confezioni principali in cartone.",
-        "capability": "6-8 tonnellate per FCL. Disponibili taglie di taglio su misura.",
-        "shippingInfo": "Container asciutti a bassa umidità e trasporto aereo a temperatura stabile.",
+        "packaging": "Sacchetti laminati BOPP con assorbitori di ossigeno in cartoni master.",
+        "capability": "6-8 tonnellate metriche per FCL. Dimensioni di taglio personalizzate disponibili.",
+        "shippingInfo": "Container per carichi asciutti a bassa umidità e spedizioni aeree a temperatura stabile.",
         "features": [
           {
-            "title": "Fette di albicocca",
-            "desc": "Fette di albicocca morbide e naturalmente dolci conservate con un sapore concentrato di frutta e un colore vivido."
+            "title": "Fette di Albicocca",
+            "desc": "Fette di albicocca tenere e naturalmente dolci con aroma concentrato e colore vibrante."
           },
           {
-            "title": "Pezzi di fico",
-            "desc": "Pezzi gommosi di fichi essiccati al sole con elevata fibra solubile e dolcezza caramellata."
+            "title": "Pezzi di Fico",
+            "desc": "Pezzi di fichi secchi aromatici ad alto contenuto di fibre e dolcezza caramellata."
           },
           {
-            "title": "Strisce Di Mango",
-            "desc": "Strisce di mango essiccato a taglio lungo che imprigionano l'aroma tropicale e il colore dorato brillante."
+            "title": "Strisce di Mango",
+            "desc": "Lunghe strisce di mango essiccato che conservano l'aroma tropicale e il vivido colore dorato."
           },
           {
-            "title": "Patatine alla papaia",
-            "desc": "Fette di papaia disidratata apprezzate per la consistenza premium e la ricchezza di micronutrienti."
+            "title": "Chips di Papaya",
+            "desc": "Fette di papaya disidratata apprezzate per la consistenza delicata e la ricchezza di micronutrienti."
           }
         ]
       }
-    },
-    "secureTransit": "SECURE TRANSIT",
-    "readyStatus": "100% READY",
-    "qualityHighlights": "Export Quality Highlights",
-    "keyBenefits": "Key Benefits",
-    "shippingPacking": "Global Shipping & Packing",
-    "packageLabel": "Package:",
-    "capabilityLabel": "Capability:"
+    }
+  },
+  "myBookings": {
+    "badge": "Registro Sacro",
+    "title": "Le Mie Prenotazioni",
+    "description":
+      "Monitora le tue sessioni terapeutiche ad alta vibrazione in programma e scarica o condividi le tue ricevute esclusive di residenza.",
+    "paid": "Pagato",
+    "viewSlip": "Visualizza Ricevuta",
+    "noResidencies": "Nessuna Residenza in Programma",
+    "noSessions":
+      "Non hai ancora prenotato alcuna sessione terapeutica. Riequilibra il tuo campo energetico e armonizza le tue bio-frequenze oggi stesso.",
+    "scheduleSession": "Prenota una Sessione",
+    "downloadReceipt": "Scarica Ricevuta PDF",
+    "shareReceipt": "Condividi Ricevuta",
+    "bookingReference": "Ricevuta di Riferimento Prenotazione",
+    "status": "Stato: Account Confermato e Saldato",
+    "bookingId": "ID Prenotazione",
+    "therapyType": "Tipo di Terapia",
+    "date": "Data",
+    "arrivalTime": "Orario di Arrivo",
+    "duration": "Durata",
+    "customerEmail": "Email Cliente",
+    "transactionId": "ID Transazione",
+    "amountPaid": "Importo Pagato",
+    "generating": "Generazione in corso...",
+    "downloadPdf": "Scarica Ricevuta (PDF)",
+    "close": "Chiudi",
+    "receiptDownloaded": "Ricevuta scaricata con successo.",
+    "receiptDownloadFailed": "Generazione della ricevuta PDF non riuscita.",
+    "receiptShared": "Ricevuta condivisa con successo.",
+    "receiptShareFailed": "Condivisione della ricevuta non riuscita.",
+    "receiptGenerateFailed": "Generazione della ricevuta non riuscita.",
+    "receiptShareFailedFallback": "Condivisione della ricevuta non riuscita.",
+    "bachFlowerTherapy": "TERAPIA CON I FIORI DI BACH"
   },
   "booking": {
-    "clinic": "CLINICHE DI ARMONIZZAZIONE",
-    "sanctuary": "Santuario Vibrazionale",
-    "desc": "Tutte le consulenze sono condotte in completa segretezza. I nostri terapeuti formulano rimedi personalizzati per adattarsi ai campi di stress attivi, facilitando il rilascio fisico e il recupero.",
-    "confidential": "Accettazione Confidenziale",
-    "confidentialDesc": "La mappatura dei tuoi bio-campi, la diagnostica termica e le anamnesi rimangono sigillate.",
-    "private": "Residenze Private",
-    "privateDesc": "Le camere sono isolate all'interno dei nostri giardini forestali profondi di Wayanad, in India.",
-    "aligning": "Sintonizzazione Diagnostica Aura...",
-    "scheduler": "Schedulatore di Residenza Armonica",
-    "title": "Pianifica la Tua Terapia",
-    "formDesc": "Prenota fiori di Bach personalizzati, allineamento Reiki o guarigione sonora terapeutica con quarzo profondo.",
-    "successTitle": "Richiesta di Prenotazione Residenza Avviata",
-    "successDesc": "Grazie, {name}. La tua richiesta di appuntamento per {service} è stata registrata nel nostro registro sicuro del santuario.",
-    "slipTitle": "Ricevuta Sessione Richiesta",
-    "date": "Data",
-    "hour": "Ora",
-    "note": "Il nostro coordinatore clinico ti contatterà telefonicamente o via email per finalizzare i file di intake bio-risonanza.",
-    "anotherBtn": "Prenota un'altra Sessione",
-    "labelName": "Il Tuo Nome Completo *",
-    "labelEmail": "Indirizzo Email di Contatto *",
+    "clinic": "DHARAAVEDA WELLNESS",
+    "sanctuary": "Santuario delle Vibrazioni",
+    "desc": "Scopri sessioni di benessere su misura dedicate al rilassamento profondo, all'equilibrio emotivo e alla salute olistica. Esplora le nostre terapie e invia una richiesta di prenotazione.",
+
+    "confidential": "La Tua Privacy",
+    "confidentialDesc": "I dati della tua prenotazione sono trattati con la massima discrezione, attenzione e riservatezza.",
+    "private": "Sessioni Personalizzate",
+    "privateDesc": "Esplora le terapie disponibili e scegli la sessione che risponde meglio alle tue esigenze.",
+    "aligning": "Caricamento in corso...",
+    "scheduler": "Pianificatore di Sessioni di Benessere",
+    "title": "Prenota una Terapia",
+    "formDesc": "Seleziona la terapia desiderata, la data e l'orario, e inserisci i tuoi recapiti per completare la richiesta di prenotazione.",
+    "successTitle": "Richiesta di Prenotazione Ricevuta",
+    "successDesc": "Grazie, {name}. La tua richiesta di prenotazione per {service} è stata registrata con successo.",
+    "slipTitle": "Riepilogo della Prenotazione",
+    "date": "Data della Sessione",
+    "hour": "Durata della Sessione",
+    "note": "Il nostro team ti contatterà telefonicamente o via email qualora fossero necessari ulteriori dettagli.",
+    "anotherBtn": "Prenota un'Altra Sessione",
+    "labelName": "Nome e Cognome *",
+    "labelEmail": "Indirizzo Email *",
     "labelPhone": "Telefono Diretto *",
-    "labelService": "Servizio di Sintonizzazione Terapeutica *",
-    "labelDate": "Data Residenza Intake *",
-    "labelTime": "Ora Preferita di Arrivo *",
-    "labelNotes": "Sintomi Energetici, Trigger di Stress o Preferenze Alimentari",
-    "placeholderName": "es. Heinrich Müller",
-    "placeholderEmail": "es. sales@dharaaveda.com",
-    "placeholderPhone": "+91 9175462485",
-    "placeholderNotes": "Menziona eventuali dolori fisici, blocchi di vita, schemi di disagio emotivo, o se preferisci un terapista donna/uomo...",
-    "errorFields": "Si prega di compilare tutti i campi obbligatori contrassegnati con *.",
-    "submitting": "Invio Registrazione Residenza...",
-    "submit": "Sintonizza Registri di Prenotazione",
-    "loadingModalities": "Caricamento Modalità Sacre...",
-    "pickSlot": "Scegli Slot...",
-    "slot1": "08:00 — Intake Rugiada dell'Alba",
-    "slot2": "11:00 — Sincronizzazione Zenith Solare",
-    "slot3": "14:30 — Luce Stellare Pomeridiana",
-    "slot4": "17:30 — Calma del Tramonto di Wayanad"
+    "labelService": "Armonizzazione Terapeutica *",
+    "labelDate": "Data di Arrivo in Residenza *",
+    "labelTime": "Orario di Arrivo Preferito *",
+    "labelNotes": "Sintomi energetici, cause di stress o esigenze alimentari",
+    "placeholderName": "Inserisci il tuo nome e cognome",
+    "placeholderEmail": "Inserisci il tuo indirizzo email",
+    "placeholderPhone": "Inserisci il numero di telefono",
+    "placeholderNotes": "Condividi eventuali sintomi rilevanti, preferenze o richieste particolari (facoltativo)",
+    "errorFields": "Compila tutti i campi obbligatori contrassegnati da *.",
+    "submitting": "Invio della richiesta di prenotazione...",
+    "submit": "Procedi con la Prenotazione",
+    "loadingModalities": "Caricamento delle terapie disponibili...",
+    "pickSlot": "Seleziona una fascia oraria...",
+    "slot1": "08:00 - Sessione Mattutina",
+    "slot2": "11:00 - Sessione Tarda Mattinata",
+    "slot3": "14:30 - Sessione Pomeridiana",
+    "slot4": "17:30 - Sessione Serale",
+
+    "stepTherapy": "Terapia",
+    "stepDate": "Data",
+    "stepTime": "Orario",
+    "stepDetails": "Dettagli",
+    "stepPayment": "Pagamento",
+
+    "selectTherapy": "Seleziona la tua terapia del santuario",
+    "emotionalEnergy": "Elevazione emotiva ed energetica",
+    "connectTherapist": "Per discutere le offerte attuali e le sessioni di benessere personalizzate, contatta i nostri terapisti.",
+    "session": "Sessione",
+    "choose": "Seleziona",
+
+    "selectDate": "Seleziona la data della sessione",
+    "back": "Indietro",
+    "selectTimeSlot": "Seleziona fascia oraria disponibile",
+    "selectedDate": "Data selezionata",
+    "change": "Modifica",
+    "loadingSlots": "Verifica fasce orarie della residenza...",
+    "booked": "Prenotato",
+    "selected": "Selezionato",
+    "available": "Disponibile",
+
+    "enterDetails": "Inserisci i tuoi dati",
+    "fullName": "Nome e cognome *",
+    "emailAddress": "Indirizzo email *",
+    "mobileNumber": "Numero di cellulare *",
+    "namePlaceholder": "es. Marco Rossi",
+    "otpPlaceholder": "Inserisci il codice OTP a 6 cifre",
+    "sendOtp": "Invia OTP",
+    "sendingOtp": "Invio OTP in corso...",
+    "verifyOtp": "Verifica OTP",
+    "verifyingOtp": "Verifica in corso...",
+    "resendOtp": "Reinvia OTP",
+    "emailVerified": "Email verificata con successo",
+    "notesLabel": "Sintomi, note o preferenze personali (Facoltativo)",
+    "notesPlaceholder": "Condividi eventuali preferenze o esigenze specifiche...",
+    "continueSummary": "Continua al riepilogo",
+
+    "healingSubtitle":
+      "Uno spazio sacro di guarigione dove le terapie naturali ripristinano l'armonia interiore.",
+
+    "sunriseDewIntake": "Accoglienza Rugiada del Mattino",
+    "solarZenithSync": "Sincronizzazione Zenit Solare",
+    "afternoonStarlight": "Luce Stellare del Pomeriggio",
+    "wayanadSunsetCalm": "Calma del Tramonto di Wayanad",
+    "dateNoLongerAvailable":
+      "Questa data non è più disponibile. Seleziona la data odierna o una data futura."
   },
   "contact": {
-    "accessLines": "LINEE DI ACCESSO DIRETTO",
-    "council": "Contatta il Consiglio DharaAveda",
-    "desc": "Sia che si tratti di organizzare navi per spedizioni di spezie all'ingrosso o di pianificare ammissioni cliniche personalizzate, i nostri rappresentanti forniscono un'assistenza aziendale d'élite.",
-    "exportDesk": "SPORTELLO ESPORTAZIONE",
-    "cargoAffairs": "Affari Merci e Cargo Marittimo",
-    "sanctuaryAdmissions": "AMMISSIONI VILLA SANTUARIO",
-    "healingReserves": "Riserve per Guarigione Olistica",
-    "responseRate": "La risposta media per i broker di contratti commerciali è di 24 ore lavorative.",
-    "transmissionSealed": "Trasmissione Sigillata",
-    "transmissionDesc": "Il tuo messaggio, {name}, è stato elaborato. Un consulente coordinatore del consiglio della divisione appropriata ti contatterà a breve.",
-    "sendAnother": "Invia un altro Messaggio",
-    "labelName": "Il Tuo Nome Completo *",
+    "accessLines": "LINEE DI COMUNICAZIONE DIRETTA",
+    "council": "Contatta il Consiglio di DharaAveda",
+    "desc": "Dall'organizzazione di navi da carico per grandi spedizioni di spezie alla pianificazione di soggiorni clinici di guarigione su misura, i nostri delegati garantiscono un'assistenza impeccabile.",
+    "exportDesk": "DESK LOGISTICA ESPORTAZIONI",
+    "cargoAffairs": "Commercio Materie Prime & Spedizioni Marittime",
+    "sanctuaryAdmissions": "AMMISSIONI VILLE DEL SANTUARIO",
+    "healingReserves": "Prenotazioni Guarigione Olistica",
+    "responseRate": "Il tempo medio di risposta dei nostri broker marittimi è di 24 ore lavorative.",
+    "transmissionSealed": "Messaggio Sigillato",
+    "transmissionDesc": "Il tuo messaggio, {name}, è stato inoltrato. Un coordinatore della divisione pertinente ti risponderà a breve.",
+    "sendAnother": "Invia un Altro Messaggio",
+    "labelName": "Nome e Cognome *",
     "labelEmail": "Indirizzo Email *",
-    "labelPhone": "Telefono di Contatto Diretto",
-    "labelMessage": "Le Tue Richieste / Esigenze *",
-    "placeholderName": "es. Heinrich Müller",
+    "labelPhone": "Numero di Telefono Diretto",
+    "labelMessage": "Richieste / Specifiche *",
+    "placeholderName": "es. Marco Rossi",
     "placeholderEmail": "sales@dharaaveda.com",
     "placeholderPhone": "+91 9175462485",
-    "placeholderMessage": "Descrivi le tue esigenze per il trasporto di spezie sfuse, le tue intenzioni terapeutiche cliniche o le tue richieste di pianificazione sicura...",
-    "submit": "Trasmetti Invio",
-    "transmitting": "Invio in Corso...",
-    "errorFields": "Si prega di compilare tutti i campi obbligatori.",
+    "placeholderMessage": "Descrivi le tue esigenze di spedizione spezie, richieste terapeutiche o date preferite...",
+    "submit": "Invia Messaggio",
+    "transmitting": "Trasmissione messaggio in corso...",
+    "errorFields": "Compila tutti i campi obbligatori.",
     "addressLine1": "B 501 Springwood, Near HP Petrol Pump, Mharunji, Pune – 411057, Maharashtra, India",
-    "addressLine2": "B 501 Springwood, Near HP Petrol Pump, Mharunji, Pune – 411057, Maharashtra, India"
+    "addressLine2": "B 501 Springwood, Near HP Petrol Pump, Mharunji, Pune – 411057, Maharashtra, India",
+    "otpSend": "Invia OTP",
+    "otpSending": "Invio in corso",
+    "otpVerified": "Verificato",
+    "otpHeading": "Verifica indirizzo email",
+    "otpSentMessage": "Un codice di verifica a 6 cifre è stato inviato a",
+    "otpPlaceholder": "Inserisci OTP a 6 cifre",
+    "otpVerify": "Verifica OTP",
+    "otpVerifying": "Verifica...",
+    "otpResend": "Reinvia OTP",
+    "otpRequired": "Verifica il tuo indirizzo email tramite OTP prima di inviare la richiesta.",
+    "phonePlaceholder": "Inserisci il numero di telefono"
+  },
+  "testimonialTopics": {
+    "backToWellness": "Torna al Benessere",
+    "sectionLabel": "Testimonianze",
+    "pageTitle": "Scopri le Esperienze dei Nostri Visitatori",
+    "pageDescription":
+      "Seleziona un argomento qui sotto per leggere le testimonianze e i riscontri degli ospiti.",
+    "scrollHint": "← Scorri o trascina per scoprire tutti gli argomenti →",
+
+    "topics": Object.fromEntries(
+      TESTIMONIAL_TOPICS
+        .filter((topic) => topic !== "All")
+        .map((topic) => [topic, TOPIC_TRANSLATIONS_IT[topic] || topic])
+    )
+  },
+  "testimonials": {
+    "back": "Indietro",
+    "sectionLabel": "Testimonianze",
+    "pageTitle": "Testimonianze degli Ospiti",
+    "pageDescription":
+      "Scopri cosa raccontano le persone sulle nostre terapie e percorsi di benessere naturale.",
+    "storiesLabel": "Storie degli Ospiti",
+    "storiesTitle": "Esperienze Reali dei Pazienti",
+    "filterLabel": "Filtra per Argomento",
+    "loading": "Caricamento testimonianze in corso...",
+    "empty": "Nessuna testimonianza disponibile al momento.",
+    "emptyTopic": "Nessuna testimonianza trovata per questo argomento."
   },
   "product": {
     "extendedCatalogue": "CATALOGO ESTESO",
     "premiumItems": "Articoli Premium",
     "viewProducts": "Visualizza Prodotti",
     "titleCatalogue": "Catalogo",
-    "availableCargo": "Lotti Cargo Disponibili",
-    "minOrder": "Ordine Minimo",
+    "modalCloseTitle": "Chiudi Catalogo",
+    "aboutProduct": "Informazioni sul Prodotto",
+    "applications": "Campi di Applicazione",
+    "keyFeatures": "Caratteristiche Principali",
+    "shelfLifeStorage": "Durata & Conservazione",
+    "storage": "Conservazione",
+    "availableCurcuminGrades": "Gradi di Curcumina Disponibili",
+    "qualityTesting": "Test di Laboratorio & Controllo Qualità",
+    "benefitsHighCurcumin": "Benefici dell'Alta Concentrazione di Curcumina",
+    "gradeApplications": "Grado di Qualità & Applicazioni",
+    "benefits": "Vantaggi",
+    "metadataOrigin": "ORIGINE",
+    "metadataPurity": "PUREZZA",
+    "metadataGrade": "GRADO DI QUALITÀ",
+    "metadataPackaging": "IMBALLAGGIO",
+    "availableCargo": "Lotti di Carico Disponibili",
+    "minOrder": "Quantità Minima d'Ordine",
     "pricingModel": "Modello di Prezzo",
-    "sendInquiry": "Invia Richiesta / Preventivo",
+    "sendInquiry": "Richiedi Informazioni / Preventivo",
     "close": "Chiudi",
-    "apedaCompliant": "Standard Cargo Export Conforme APEDA",
-    "inquiryRequestQuote": "Richiedi Preventivo",
-    "inquiryDirectAccess": "Accesso diretto al nostro Sportello Export Agricolo per",
+    "apedaCompliant": "Standard Merci da Esportazione Conforme APEDA",
+    "inquiryBadge": "RICHIESTA COMMERCIALE INT.",
+    "inquiryRequestQuote": "Richiedi un Preventivo",
+    "inquiryDirectAccess": "Accesso Diretto al Nostro Desk Esportazioni Agricole per",
     "inquirySuccessTitle": "Richiesta Preventivo Registrata",
-    "inquirySuccessDesc": "Il tuo ticket di commercio è stato inizializzato. Uno specialista cargo dedicato esaminerà le tue specifiche di carico entro 24 ore lavorative standard.",
+    "inquirySuccessDesc": "Il tuo ticket commerciale è stato generato. Uno specialista merci analizzerà le tue specifiche entro 24 ore lavorative.",
     "inquiryCloseWindow": "Chiudi Finestra",
-    "inquiryLabelName": "Nome Completo *",
+    "inquiryLabelName": "Nome e Cognome *",
     "inquiryLabelEmail": "Email Aziendale *",
     "inquiryLabelCompany": "Azienda / Organizzazione",
-    "inquiryLabelQuantity": "Quantità Desiderata (es. Tonnellate) *",
+    "inquiryLabelQuantity": "Quantità Obiettivo (es. Tonnellate) *",
     "inquiryPlaceholderName": "es. Elena Rostova",
     "inquiryPlaceholderEmail": "sales@dharaaveda.com",
-    "inquiryPlaceholderCompany": "es. Hanseatic Spices GmbH",
-    "inquiryPlaceholderQuantity": "es. 5 Tonnellate Metriche",
-    "inquiryPlaceholderMessage": "Menziona richieste specifiche di sigillatura sottovuoto, porti di destinazione scelti (es. Rotterdam, Amburgo) e necessità di certificati fitosanitari...",
-    "inquiryLoggingSpecs": "Registrazione Specifiche Cargo...",
-    "inquirySubmit": "Trasmetti Richiesta",
-    "inquiryErrorFields": "Si prega di compilare tutti i campi obbligatori."
+    "inquiryPlaceholderCompany": "es. Mediterra Spices SpA",
+    "inquiryPlaceholderQuantity": "es. 5 Tonnellate metriche",
+    "inquiryMessageLabel": "Porto di Destinazione / Requisiti Speciali di Imballaggio",
+    "inquiryPlaceholderMessage": "Indica esigenze di sottovuoto, porti preferiti (es. Genova, Trieste, Rotterdam) e certificati richiesti...",
+    "inquiryLoggingSpecs": "Registrazione specifiche di carico...",
+    "inquirySubmit": "Invia Richiesta",
+    "inquiryErrorFields": "Compila tutti i campi obbligatori.",
+    "more": "Altro",
+    "less": "Meno",
+    "availableForms": "FORME DISPONIBILI",
+    "spicesIntroduction": "In Dharaaveda Global Exim uniamo un approvvigionamento rigoroso a processi di lavorazione controllati per garantire una qualità costante in ogni spedizione. I nostri prodotti vengono lavorati sotto stretti controlli igienici e di qualità, corredati da analisi e documentazione complete per soddisfare tutte le normative vigenti sulla sicurezza alimentare e sull'esportazione.\n\nDalle spezie intere e ingredienti aromatici fino alle polveri culinarie finemente macinate, poniamo la massima cura nel preservare il gusto naturale, l'aroma, il colore e le virtù nutrizionali durante l'intero ciclo di lavorazione, imballaggio e trasporto.",
+    "sendingOtp": "Invio in corso...",
+    "verified": "Verificato ✓",
+    "sendOtp": "Invia OTP",
+    "orderType": "TIPO DI ORDINE",
+    "sampleOrder": "Ordine Campione",
+    "actualOrder": "Ordine Principale",
+    "targetQuantity": "QUANTITÀ OBIETTIVO (KG)",
+    "minimumQuantityPlaceholder": "Minimo 1 kg",
+    "phonePlaceholder": "Inserisci il numero di telefono",
+    "emailVerificationOtp": "OTP di verifica email",
+    "otpPlaceholder": "Inserisci OTP a 6 cifre",
+    "verifyingOtp": "Verifica in corso...",
+    "verifyOtp": "Verifica OTP",
+    "emailVerified": "Email verificata con successo"
   },
   "wellness": {
-    "floatingCTAText": "Sessione di Sintonizzazione",
-    "heroBadge": "Santuario Quantico Rigenerativo",
-    "heroTitle": "Armonia Quantica Calmante",
-    "heroDesc": "La vera longevità inizia dove lo stress strutturale si dissolve. Il Santuario DharaAveda fonde i classici rimedi floreali del Dr. Edward Bach, l'allineamento dei chakra Usui Reiki, oli cromo-essenziali Aura-Soma e onde sonore immersive di canto di quarzo a 432Hz. Allinea la tua frequenza aurica, purifica traumi profondi del ciclo vitale e ripristina la pace biologica assoluta.",
-    "heroExploreBtn": "Esplora le Modalità del Santuario",
-    "modalitiesBadge": "CONOSCENZA ANTICA RIPRISTINATA",
-    "modalitiesTitle": "Le Nostre Modalità Terapeutiche",
-    "modalitiesDesc": "Ogni sessione di residenza clinica è personalizzata all'ammissione, combinando frequenze specializzate per il rilascio fisico ed emotivo.",
-    "modalityNoServices": "Sintonizzazione dei programmi di guarigione vibrazionale...",
-    "modalityTimelineTitle": "Percorso Cronologico delle Sessioni",
-    "modalityRequestBtn": "Richiedi Residenza",
-    "testimonialsBadge": "GIURAMENTI ARMONICI",
-    "testimonialsTitle": "Voci di Sollievo Sintonizzato",
-    "testimonialsNoData": "Testimonianze caricate su rilascio di non divulgazione da parte dei clienti.",
-    "reviewsBadge": "ECO AUTENTICI",
-    "reviewsTitle": "Direttive Social Media",
-    "reviewsDesc": "Snapshot diretti di conversazioni digitali e feedback pubblici da clienti che sperimentano le nostre sintonizzazioni energetiche.",
-    "reviewsEmpty": "Nessuna recensione screenshot caricata ancora.",
-    "reviewsExpand": "Espandi Immagine",
+    "floatingCTAText": "Prenota una Sessione",
+    "heroBadge": "",
+    "heroTitle": "RITROVA IL TUO EQUILIBRIO INTERIORE",
+    "heroSubtitle": "Supporto delicato per mente, anima e corpo",
+    "heroDesc": "Scopri un approccio personalizzato al benessere emotivo attraverso i rimedi floreali di Bach e la terapia Rakkhenho.\n\nLa terapia con i Fiori di Bach offre un percorso dolce per esplorare schemi emotivi complessi come stress, preoccupazione, paure, senso di sopraffazione o insicurezza. La terapia Rakkhenho dona un'esperienza profondamente rilassante volta a favorire la calma interiore e il riequilibrio naturale.\n\nFermati. Respira. Riconnettiti con la tua essenza profonda.",
+    "heroExploreBtn": "Esplora le Nostre Terapie",
+
+    "modalitiesBadge": "BENESSERE PERSONALIZZATO",
+    "modalitiesTitle": "I Nostri Servizi per il Benessere",
+    "modalitiesDesc": "Esplora la nostra selezione di trattamenti e consulta il nostro team per individuare il percorso più adatto alle tue esigenze personali.",
+    "modalityNoServices": "I servizi per il benessere saranno visibili qui non appena disponibili.",
+    "modalityTimelineTitle": "Come si Svolge una Sessione",
+    "modalityRequestBtn": "Richiedi Sessione",
+    "modalityResidence": "RESIDENZA DI MODALITÀ",
+    "bookingConsultation": "Prenota una Consulenza",
+    "scheduleHealingSession": "Pianifica Sessione di Guarigione",
+    "requestAppointment": "Richiedi Appuntamento",
+    "viewAllTestimonials": "Visualizza Tutte le Testimonianze",
+    "customizedSessionNote": "Per conoscere le offerte attuali o creare una sessione personalizzata, ti invitiamo a contattare i nostri terapisti.",
+
+    "testimonialsBadge": "OPINIONI DEI CLIENTI",
+    "testimonialsTitle": "Le Esperienze dei Nostri Ospiti",
+    "testimonialsNoData": "Le testimonianze degli ospiti appariranno qui appena disponibili.",
+    "ratingTitle": "Valutazione di Soddisfazione Clienti",
+    "ratingSub": "Basato su {count} recensioni di clienti.",
+    "writeReview": "Scrivi una Recensione",
+
+    "reviewsBadge": "RECENSIONI CLIENTI",
+    "reviewsTitle": "Valutazioni & Riscontri",
+    "reviewsDesc": "Scopri i feedback spontanei lasciati dai nostri clienti sui social network e sulle piattaforme di recensione.",
+    "reviewsEmpty": "Nessuna recensione è stata ancora caricata.",
+    "reviewsExpand": "Ingrandisci immagine",
     "badgeWhatsapp": "Recensione WhatsApp",
     "badgeInstagram": "Recensione Instagram",
-    "aboutBadge": "FONDATORE & MAESTRO PRATICANTE",
-    "aboutPhilosophyTitle": "La Nostra Filosofia di Risonanza",
-    "faqBadge": "FAQ CONOSCENZA SACRA",
-    "faqTitle": "Domande Frequenti sulla Sintonizzazione",
-    "faqDesc": "Risposte a contemplazioni ricorrenti riguardo ai nostri programmi di residenza terapeutica energetica e adattogenica.",
+
+    "aboutBadge": "FONDATRICE & TERAPISTA DEL BENESSERE",
+    "aboutPhilosophyTitle": "La Nostra Visione di Benessere Olistico",
+    "aboutDefaultRole": "Fondatrice & Terapista del Benessere",
+    "aboutDefaultText": "Vikranti è una terapeuta esperta con una profonda conoscenza delle pratiche tradizionali, del Reiki e dei Fiori di Bach.",
+    "aboutDefaultPhilosophy": "Il nostro approccio crea uno spazio protetto dedicato al rilassamento, all'introspezione e al rinnovamento personale.",
+
+    "faqBadge": "DOMANDE FREQUENTI",
+    "faqTitle": "FAQ sul Benessere",
+    "faqDesc": "Trova risposte chiare ai dubbi più comuni sui nostri percorsi di benessere, formati di trattamento e modalità di prenotazione.",
     "faqItems": [
       {
-        "question": "Come scelgo tra Reiki, Fiori di Bach e allineamento sonoro?",
-        "answer": "Consigliamo di condividere le tue immediate sfide emotive o fisiche durante la nostra consultazione iniziale di prenotazione. La Dott.ssa Vikranti e il team scannerizzeranno il tuo bio-campo energetico per creare modalità personalizzate su misura per la tua frequenza risonante."
+        "question": "Come scegliere tra la terapia Rakkhenho e i Fiori di Bach?",
+        "answer": "Durante il contatto iniziale potrai condividere i tuoi obiettivi e le tue esigenze personali. Il nostro team ti illustrerà ciascun approccio per aiutarti a selezionare quello più adatto a te."
       },
       {
-        "question": "Questi cicli terapeutici si svolgono di persona o online?",
-        "answer": "Mentre Usui Reiki e Sound Attunement sono altamente immersivi nel nostro puro ritiro della Villa di Wayanad, le consulenze emotive sui Fiori di Bach e il supporto selettivo del bio-campo energetico possono essere eseguiti online con uguale potenza spirituale."
+        "question": "Le sessioni si svolgono di persona o online?",
+        "answer": "La modalità dipende dal tipo di terapia selezionata. Contatta il nostro team per verificare se la sessione desiderata è disponibile in presenza oppure da remoto."
       },
       {
-        "question": "Queste terapie possono essere integrate con trattamenti convenzionali moderni?",
-        "answer": "Assolutamente. I nostri metodi operano sui corpi sottili di energia (pranamaya kosha) e sui campi emotivi, integrando la medicina clinica convenzionale sbloccando lo stress cellulare e facilitando cicli di auto-guarigione somatica accelerata."
+        "question": "Le sessioni di benessere possono affiancare le cure mediche convenzionali?",
+        "answer": "Le nostre pratiche di benessere sono pensate esclusivamente come supporto complementare e non sostituiscono diagnosi, trattamenti o prescrizioni mediche. Per qualsiasi problematica clinica, consulta sempre un medico qualificato."
       }
     ],
-    "locationBadge": "CLIMA DI MONTAGNA DI WAYANAD",
-    "locationTitle": "Il Retreat della Villa di Wayanad",
-    "locationDesc": "Le nostre principali camere cliniche si trovano negli altipiani nebbiosi di Wayanad, Kerala. La tenuta clinica presenta alti livelli di ioni negativi, acqua corrente di sorgente montana naturale e un'assenza assoluta di rumore da radiazione elettromagnetica per garantire un profondo recupero del bio-campo.",
-    "locationBanner": "Santuario di Wayanad, Kerala",
-    "writeReview": "Scrivi una Recensione",
-    "ratingTitle": "Valutazione Soddisfazione Sintonizzata",
-    "ratingSub": "Basato su testimonianze verificate di risonanza spirituale.",
-    "visitorEcho": "Eco del Santuario del Visitatore",
-    "shareReview": "Condividi la Tua Recensione del Santuario",
-    "feedbackGuideline": "Il tuo sacro feedback guida il nostro percorso comune ed è approvato dal nostro maestro alchimista.",
-    "labelResonanceRating": "Valutazione Risonanza Quantica*",
-    "labelSilhouette": "Seleziona Ritratto Silhouette (Opzionale)",
-    "placeholderReview": "Descrivi le tue sensazioni, equilibrio emotivo o sollievo fisico...",
+
+    "locationBadge": "LA NOSTRA SEDE",
+    "locationTitle": "Il Nostro Santuario di Benessere",
+    "locationDesc": "Il nostro santuario si trova a Wayanad, nel Kerala. Contatta il nostro team per dettagli sulla posizione, indicazioni stradali e appuntamenti.",
+    "locationBanner": "Wayanad, Kerala, India",
+
+    "visitorEcho": "Eco dei Visitatori",
+    "shareReview": "Condividi la Tua Esperienza",
+    "feedbackGuideline": "Il tuo riscontro ci aiuta a perfezionare costantemente le nostre offerte. Le testimonianze vengono brevemente verificate prima della pubblicazione.",
+    "labelResonanceRating": "La Tua Valutazione *",
+    "labelSilhouette": "Scegli Immagine del Profilo (Facoltativo)",
+    "placeholderReview": "Raccontaci la tua esperienza...",
     "btnSubmitReview": "Invia Recensione",
-    "btnDiscard": "Scarta",
-    "reviewSuccessTitle": "Eco Ricevuta!",
-    "reviewSuccessDesc": "Grazie per aver condiviso la tua esperienza sintonizzata. La tua recensione è stata salvata nel registro e apparirà dal vivo una volta revisionata e approvata dal nostro Moderatore del Santuario.",
-    "btnPerfect": "Perfetto",
-    "reviewTransmitting": "Invio in Corso...",
-    "reviewNameLabel": "Nome Completo*",
-    "reviewCityLabel": "Città / Paese (Opzionale)",
-    "reviewAvatarLabel": "Oppure inserisci URL foto personalizzato...",
+    "btnDiscard": "Annulla",
+    "reviewSuccessTitle": "Recensione Inviata",
+    "reviewSuccessDesc": "Grazie per aver condiviso la tua esperienza. La tua testimonianza sarà pubblicata a breve dopo una rapida verifica.",
+    "btnPerfect": "Completato",
+    "reviewTransmitting": "Invio in corso...",
+    "reviewNameLabel": "Nome e Cognome *",
+    "reviewCityLabel": "Città / Paese (Facoltativo)",
+    "reviewAvatarLabel": "Oppure inserisci l'URL di una tua foto...",
     "reviewTitleDefault": "Visitatore del Benessere",
-    "reviewErrorName": "Il Nome Completo è obbligatorio",
-    "reviewErrorContent": "Il Messaggio di Recensione è obbligatorio",
+    "reviewErrorName": "Il nome e cognome è obbligatorio",
+    "reviewErrorContent": "Il testo della recensione è obbligatorio",
     "reviewErrorRating": "La valutazione deve essere compresa tra 1 e 5 stelle",
-    "reviewsModality": "RESIDENZA MODALITÀ"
+    "serviceBookBtn": "Prenota Consulenza",
+    "serviceScheduleBtn": "Pianifica Seduta di Guarigione",
+    "serviceRequestBtn": "Richiedi Appuntamento",
+
+    "closeScheduler": "Chiudi Pianificatore",
+    "bookingLoading": "Caricamento assistente di prenotazione...",
+
+    "footerCtaEyebrow": "Inizia la Tua Armonizzazione Interiore",
+    "footerCtaTitle": "Pronto a Riscoprire il Tuo Ritmo di Risonanza?",
+    "footerCtaDesc": "Che tu stia cercando una riconnessione emotiva con i Fiori di Bach o una profonda armonizzazione Reiki, i nostri maestri terapisti ti guideranno verso la tua originale armonia. La disponibilità nei nostri padiglioni montani è limitata.",
+    "footerCtaButton": "Pianifica Seduta di Guarigione",
+
+    "reviewModalEyebrow": "Risonanza del Santuario",
+    "reviewModalTitle": "Condividi la Tua Recensione",
+    "reviewModalDesc": "La tua testimonianza arricchisce la nostra comunità e verrà verificata dal nostro team di moderazione.",
+
+    "reviewCityPlaceholder": "es. Milano, Italia",
+    "reviewMessagePlaceholder": "La tua recensione *",
+    "reviewPhotoPlaceholder": "Oppure incolla l'URL della foto...",
+    "reviewRatingSuffix": "Stelle",
+
+    "ratingSubtitle": "Basato su {count} testimonianze di risonanza verificate.",
+
+    "aboutFounderName": "Dott.ssa Vikranti",
+    "aboutFounderRole": "Fondatrice & Alchimista di Risonanza",
+    "aboutFounderDescription": "Vikranti è una terapeuta spirituale erede di una lunga tradizione familiare nella guarigione del biocampo e nella botanica adattogena. Guidata dagli insegnamenti dei maestri dei Ghati Occidentali e con certificazioni in Usui Shiki Ryoho Reiki e nel metodo classico di Edward Bach, dirige i programmi di rigenerazione di DharaAveda.",
+    "aboutPhilosophyQuote": "La vera guarigione si compie nel silenzio tra i nostri respiri. Non imponiamo il benessere; solleviamo i veli di sovraccarico sensoriale, stress e tossicità affinché la tua originaria forza vitale torni a fluire liberamente.",
+
+    "scrollLeftLabel": "Scorri a sinistra",
+    "scrollRightLabel": "Scorri a destra",
+
+    "expandedReviewImageLabel": "Visualizzazione ingrandita della recensione",
+    "closeImagePreviewLabel": "Chiudi anteprima immagine",
+    "reviewMessageLabel": "Testo della recensione *"
+  },
+  "seo": {
+    "homeTitle": "Fornitore di Spezie, Polveri Disidratate, Prodotti Panchgavya & Gomay India | Dharaaveda",
+    "homeDesc": "Dharaaveda Global Exim esporta spezie indiane di qualità superiore, polveri di frutta disidratata, moringa, compost Panchgavya, idoli Gomay, Diya, Havan Samagri e Dhoop per acquirenti B2B globali.",
+    "exportTitle": "Fornitore ed Esportatore di Polveri di Frutta Disidratata India | Atomizzate & Liofilizzate | Dharaaveda",
+    "exportDesc": "Dharaaveda Global Exim fornisce all'industria alimentare mondiale polveri di frutta disidratata, ingredienti atomizzati e liofilizzati, polvere di moringa, spezie e prodotti Panchgavya.",
+    "exportKeywords": "Fornitore polveri di frutta India, Esportatore polveri di frutta, Polvere di frutta atomizzata, Polvere di frutta liofilizzata, Fornitore moringa India, Esportatore moringa, Prodotti Panchgavya, Prodotti Gomay, Havan Samagri, Fornitore spezie India, Esportazione spezie indiane",
+    "wellnessTitle": "Santuario Quantico Rigenerativo & Terapie Olistiche | DharaAveda",
+    "wellnessDesc": "Sperimenta Usui Reiki, consulenze con i Fiori di Bach e terapia del suono a 432Hz nel nostro rifugio montano di Wayanad, Kerala.",
+    "bookingTitle": "Prenota la Tua Residenza | DharaAveda",
+    "bookingDesc": "Riserva la tua sessione riservata di ammissione per Reiki, consulenze floreali di Bach o armonizzazioni del suono.",
+    "contactTitle": "Contatta il Desk Esportazioni & Commercio | Dharaaveda Global Exim",
+    "contactDesc": "Contatta Dharaaveda Global Exim per ordini di esportazione all'ingrosso, imballaggi personalizzati e distribuzione internazionale."
   },
   "products": {
     "categories": {
       "spices": {
-        "title": "Spezie e condimenti",
-        "desc": "Aromi di qualità Veda, spezie piccanti e polveri culinarie complesse macinate secondo standard di sicurezza microbiologica assoluti."
+        "title": "Spezie & Condimenti",
+        "desc": "Spezie intere • Spezie in polvere • Fiocchi • Granuli • Miscele Masala • Condimenti personalizzati • Forniture all'ingrosso e per l'esportazione. Aromi di standard vedico, spezie piccanti e pregiate polveri gastronomiche lavorate secondo le più rigide norme di sicurezza microbiologica."
       },
       "veg_powders": {
-        "title": "Polveri vegetali disidratate",
-        "desc": "Polveri vegetali agricole fini disidratate a basse temperature per trattenere nutrienti bioattivi, colori e sapori intensi."
+        "title": "Polveri di Verdura Disidratata",
+        "desc": "La bontà della natura, preservata con maestria\n\nDharaaveda Global Exim propone un'eccellente linea di polveri di verdura disidratata, ottenute da ortaggi freschi accuratamente selezionati mediante tecnologie avanzate di essiccazione. I nostri prodotti conservano colore, profumo, gusto e proprietà nutritive, perfetti per l'industria alimentare e la produzione artigianale."
       },
       "fruit_powders": {
-        "title": "Polveri di frutta disidratata",
-        "desc": "Polveri di frutta di prima qualità essiccate a spruzzo e disidratate a bassa temperatura che catturano la pura dolcezza, le vitamine e il sapore piccante dei frutteti freschi."
+        "title": "Polveri di Frutta Disidratata",
+        "desc": "Fornitore ed Esportatore di Polveri di Frutta dall'India | Polveri Finissime, Atomizzate e Liofilizzate\n\nDharaaveda Global Exim fornisce polveri di frutta essiccata, solidi di frutta e miscele per frullati destinati all'industria alimentare, delle bevande e dei nutraceutici in tutto il mondo."
       },
       "moringa": {
-        "title": "Prodotti Moringa",
-        "desc": "Foglie, polveri, tè ed estratti botanici puri di Moringa oleifera provenienti da coltivazioni ad alto rendimento prive di pesticidi."
+        "title": "Prodotti a Base di Moringa",
+        "desc": "Fornitore ed Esportatore di Prodotti di Moringa dall'India\n\nDharaaveda Global Exim fornisce polvere di foglie di moringa, fiocchi, tisane, semi e olio di semi di moringa standard export per acquirenti B2B in tutto il mondo."
       },
       "seeds": {
-        "title": "Categoria Semi",
-        "desc": "Olio biologico e semi nutrizionali di qualità da esportazione d'élite puliti, selezionati e confezionati sotto controlli fitosanitari assoluti."
+        "title": "Semi Commestibili & Semi Oleosi",
+        "desc": "Dharaaveda Global Exim fornisce semi di altissima qualità da esportazione direttamente da produttori certificati in India. Ogni partita viene pulita, selezionata e imballata in condizioni igieniche controllate per garantire massima purezza e piena conformità APEDA."
       },
       "dehydrated_veg": {
-        "title": "Dehydrated Vegetables",
-        "desc": "Premium quality dehydrated vegetables sourced from trusted Indian suppliers, carefully processed to preserve natural flavour, colour and aroma. Suitable for food manufacturers, HoReCa, wholesalers and international distributors."
+        "title": "Verdure Disidratate",
+        "desc": "Verdure disidratate di alta qualità provenienti da fonti fidate in India, lavorate con cura per conservare l'aroma naturale, il colore e il sapore originale. Ideali per aziende alimentari, settore HoReCa e distributori internazionali."
       },
       "dehydrated_fruits": {
-        "title": "Frutta disidratata",
-        "desc": "Frutta disidratata di prima qualità a fette e pezzi lunghi, protetta dal sole, che preserva zuccheri, consistenza e vitamine naturali."
+        "title": "Frutta Disidratata",
+        "desc": "Dharaaveda Global Exim offre frutta essiccata selezionata che mantiene inalterati aroma, gusto e principi nutritivi, garantendo una lunga conservazione ideale per formulazioni alimentari e snack."
       },
-      "flakes": {
-        "title": "Categoria Fiocchi",
-        "desc": "Fiocchi vegetali di qualità industriale e gourmet essiccati uniformemente per una rapida idratazione in cibi pronti e miscele secche."
+      "panchgavya": {
+        "title": "Prodotti Panchgavya & Gomay",
+        "desc": "Produttore ed Esportatore di Prodotti Panchgavya e Gomay dall'India\n\nDharaaveda Global Exim è un produttore ed esportatore leader di creazioni tradizionali Panchgavya e Gomay come fertilizzanti biologici, compost, idoli di Ganesh in Gomay, Diya, legni per Havan, Havan Samagri, Dhoop e incensi per importatori globali."
       }
     },
     "items": {
+      /* ==================== 1. SPEZIE & CONDIMENTI ==================== */
       "s-turmeric": {
-        "name": "Polvere di curcuma",
-        "desc": "Polvere di curcuma dal vibrante colore giallo dorato macinata da rizomi Erode selezionati, che offre elevati livelli di curcumina attiva adatti per l'uso farmaceutico e gourmet B2B.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Curcuma in Polvere",
+        "desc": "Dharaaveda Global Exim fornisce curcuma in polvere indiana di altissima qualità con materie prime attentamente selezionate e tenore di curcumina personalizzabile per usi alimentari, nutraceutici e cosmetici, al 100% biologica.",
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Tenute di Erode e Salem, India",
-          "packaging": "Sacchi di carta Kraft multistrato (25 kg)",
-          "purity": "Curcumina > 5% Certificata, Pura",
-          "grade": "A++ High-Curcumin Gold",
-          "minOrder": "500 chilogrammi"
+          "origin": "India (Dalle principali zone vocate per la coltivazione della curcuma)",
+          "availableForms": ["Polvere finissima", "Dita di curcuma intere", "Dita di curcuma levigate", "Granuli di curcuma", "Granulometrie personalizzate"],
+          "packaging": "Sacchi per alimenti da 25 kg e 50 kg • Sacchi in PP con rivestimento interno • Sacchi in carta kraft • Confezioni per marchi privati e carichi sfusi",
+          "purity": "100% biologica e testata in laboratorio con Certificato di Analisi (COA)",
+          "grade": "Standard (Curcumina 3,5%+) • Premium Alto Tenore di Curcumina (Curcumina 7%+)",
+          "minOrder": "100 Chilogrammi"
+        },
+        "details": {
+          "about": "La nostra curcuma in polvere è ottenuta da rizomi di curcuma selezionati, lavorati in condizioni igieniche controllate per salvaguardare il colore brillante, l'aroma tipico e i principi attivi.",
+          "availableCurcuminGrades": "• Grado Standard: Curcumina 3,5%+\n• Grado Premium High-Curcumin: Curcumina 7%+\n(Le specifiche esatte sono verificate tramite Certificato di Analisi/COA per singolo lotto)",
+          "qualityTesting": "Per i requisiti di esportazione, il prodotto può essere analizzato per:\n• Tenore di curcumina\n• Residui di antiparassitari\n• Metalli pesanti\n• Aflatossine\n• Parametri microbiologici\n• Umidità residua\nCertificati di Analisi (COA) di lotto e documentazione di conformità vengono forniti in base alle richieste del cliente.",
+          "benefitsHighCurcumin": "La curcuma contiene naturalmente curcuminoidi, dei quali la curcumina costituisce il principio bioattivo principale. Percentuali più elevate di curcumina forniscono una concentrazione eccezionale di questi preziosi fitonutrienti.",
+          "gradeApplications": "• Curcuma Standard (Curcumina 3,5%+): Alimentazione, miscele di spezie, salse, snack\n• Curcuma Premium High-Curcumin (Curcumina 7%+): Alimenti funzionali, integratori e preparati fitoterapici"
         }
       },
       "s-redchilli": {
-        "name": "Polvere di peperoncino rosso",
-        "desc": "Polvere di peperoncino rosso Guntur Sannam che offre un colore intenso e gradi di calore personalizzabili per cucine internazionali.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Peperoncino Rosso in Polvere",
+        "desc": "Peperoncino rosso in polvere Guntur Sannam dal colore rosso naturale brillante e livelli di piccantezza modulabili per clienti internazionali.",
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
           "origin": "Regione di Guntur, India",
-          "packaging": "Sacchi di carta Kraft multistrato (25 kg)",
-          "purity": "Aflatossina e colorante sudanese negativo",
-          "grade": "Selezione rosso brillante del Kashmir",
-          "minOrder": "500 chilogrammi"
+          "availableForms": ["Polvere finissima", "Macinatura media", "Macinatura grossolana", "Granulometrie su richiesta"],
+          "packaging": "Sacchi in carta kraft multistrato da 25 kg • Imballaggi su misura sia al dettaglio che all'ingrosso",
+          "purity": "Esente da aflatossine e coloranti sintetici Sudan",
+          "grade": "Selezione Kashmiri Rosso Brillante",
+          "minOrder": "500 Chilogrammi"
         }
       },
       "s-coriander": {
-        "name": "Polvere di coriandolo",
-        "desc": "Polvere di coriandolo tradizionale intero e macinato, lavorata con macinazione a bassa temperatura per proteggere le frazioni aromatiche.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Coriandolo in Polvere",
+        "desc": "Ottenuto da semi di coriandolo scelti, offre un aroma avvolgente, gusto autentico e una qualità costante. Perfetto per aziende alimentari e miscele.",
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Cintura delle spezie del Kerala, India",
-          "packaging": "Sacchi di carta Kraft multistrato (25 kg)",
-          "purity": "Puro al 100%, privo di metalli pesanti",
-          "grade": "Qualità di esportazione premium",
-          "minOrder": "500 chilogrammi"
+          "origin": "Rajasthan & Madhya Pradesh, India",
+          "availableForms": ["Polvere fine", "Polvere grossolana", "Semi di coriandolo interi"],
+          "packaging": "Sacchi in carta kraft multistrato da 25 kg • Confezioni personalizzate disponibili",
+          "purity": "Qualità Premium da Esportazione • Lavorazione Igienica",
+          "grade": "Standard Export • Pulito a macchina",
+          "minOrder": "500 Chilogrammi"
         }
       },
       "s-cumin": {
-        "name": "Polvere di cumino",
-        "desc": "Polvere di cumino tradizionale intero e macinato, lavorato con macinazione a bassa temperatura per proteggere le frazioni aromatiche.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Cumino in Polvere",
+        "desc": "Finemente macinato da semi di cumino selezionati, dal profumo caldo ed erbaceo e freschezza naturale. Indispensabile per miscele e piatti pronti.",
+        "details": {
+          "applications": "• Industria alimentare\n• Miscele di spezie\n• Condimenti\n• Piatti pronti\n• Salse\n• Snack salati"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Cintura delle spezie del Kerala, India",
-          "packaging": "Sacchi di carta Kraft multistrato (25 kg)",
-          "purity": "Puro al 100%, privo di metalli pesanti",
-          "grade": "Qualità di esportazione premium",
-          "minOrder": "500 chilogrammi"
+          "origin": "Gujarat & Rajasthan, India",
+          "availableForms": ["Polvere fine", "Macinatura media", "Granulometrie personalizzate"],
+          "packaging": "Sacchi in carta kraft multistrato da 25 kg • Confezioni su misura",
+          "purity": "Qualità Premium Export • Lavorazione Igienica",
+          "grade": "Grado da Esportazione",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "s-blackpepper": {
         "name": "Pepe Nero",
-        "desc": "Bacche di pepe nero intero di grado 1 raccolte dagli storici pendii del Malabar, che forniscono un intenso calore di piperina e un complesso aroma legnoso.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "desc": "Grani di pepe nero scelti con fragranza intensa, spiccata piccantezza e alto tenore di piperina. Ottimo per ristorazione, industria e mercati esteri.",
+        "details": {
+          "applications": "• Industria alimentare\n• Miscele di spezie\n• Condimenti\n• Marinature\n• Prodotti farmaceutici\n• Nutraceutica"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Foreste dell'altopiano di Wayanad, India",
-          "packaging": "Sacchi di carta Kraft multistrato (25 kg)",
-          "purity": "Umidità < 11,5% certificata",
-          "grade": "Tellicherry Extra Grassetto (TGSEB)",
-          "minOrder": "500 chilogrammi"
+          "origin": "Kerala & Karnataka, India",
+          "availableForms": ["Grani interi", "Pepe frantumato", "Pepe macinato fine", "Macinatura grossolana"],
+          "packaging": "Sacchi in carta kraft multistrato da 25 kg • Imballaggi personalizzati",
+          "purity": "Testato in laboratori accreditati NABL • Umidità a norma dell'acquirente",
+          "grade": "Qualità da Esportazione",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "s-cardamom": {
-        "name": "Cardamomo",
-        "desc": "Baccelli di cardamomo verde di prima qualità, carnosi, che mostrano bellissimi gusci di smeraldo naturali e alti livelli di olio di semi essenziale.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Cardamomo Verde",
+        "desc": "Cardamomo verde di prima scelta dai rinomati altipiani dell'India, dall'aroma penetrante e colore verde vivace. Ideale per pasticceria, bevande e miscele.",
+        "details": {
+          "applications": "• Industria alimentare\n• Miscele di spezie\n• Pasticceria e prodotti da forno\n• Dolciumi\n• Bevande e tè\n• Farmaceutica\n• Ayurveda"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Colline di cardamomo, Kerala, India",
-          "packaging": "Sacchi di carta Kraft multistrato (25 kg)",
-          "purity": "Privo di lucidanti artificiali",
-          "grade": "Bold Premium Extra Emerald (8mm+)",
-          "minOrder": "200 chilogrammi"
+          "origin": "Idukki, Kerala, India",
+          "availableForms": ["Cardamomo verde intero", "Semi di cardamomo", "Cardamomo in polvere"],
+          "packaging": "Sacchi in carta kraft multistrato da 25 kg • Confezioni personalizzate disponibili",
+          "purity": "Qualità Premium Export • Lavorazione Igienica",
+          "grade": "Cardamomo Verde Bold Extra",
+          "minOrder": "200 Chilogrammi"
         }
       },
       "s-cloves": {
-        "name": "Chiodi di garofano",
-        "desc": "Spicchi marroni interi essiccati a livelli di umidità ottimali per preservare i composti aromatici dell'eugenolo.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Chiodi di Garofano",
+        "desc": "Chiodi di garofano aromatici selezionati, caratterizzati da un alto contenuto di oli essenziali naturali e sapore intensamente speziato.",
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Cintura di Nilgiris, India",
-          "packaging": "Sacchi di carta Kraft multistrato (25 kg)",
-          "purity": "Puro al 100%, privo di metalli pesanti",
-          "grade": "Spicchi interi di prima qualità selezionati a mano",
-          "minOrder": "200 chilogrammi"
+          "origin": "Kerala & Tamil Nadu, India",
+          "availableForms": ["Chiodi di garofano in polvere", "Spezzati", "Chiodi di garofano interi"],
+          "packaging": "Sacchi in carta kraft multistrato da 25 kg • Imballaggi su specifica del cliente",
+          "purity": "Qualità Premium Export • Lavorazione Igienica",
+          "grade": "Chiodi di garofano interi selezionati a mano",
+          "minOrder": "200 Chilogrammi"
         }
       },
       "s-cinnamon": {
         "name": "Cannella",
-        "desc": "Aculei di cannella dolce di tipo Ceylon raccolti in modo sostenibile, con un contenuto di cumarina molto basso e una delicata dolcezza legnosa.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "desc": "Pregiata cannella dall'aroma dolce e legnoso e sapore raffinato, lavorata con cura per panificazione, gastronomia e produzione di infusi.",
+        "details": {
+          "applications": "• Industria alimentare\n• Pasticceria e panificazione\n• Dolciumi\n• Bevande e infusi\n• Miscele di spezie\n• Prodotti farmaceutici\n• Ayurveda"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Ghati occidentali, India",
-          "packaging": "Sacchi di carta Kraft multistrato (25 kg)",
-          "purity": "Puro al 100%, privo di metalli pesanti",
-          "grade": "Penne Alba di alta qualità",
-          "minOrder": "500 chilogrammi"
+          "origin": "Kerala & Tamil Nadu, India",
+          "availableForms": ["Stecche intere", "Stecche spezzate", "Cannella in polvere", "Tagli per infusi"],
+          "packaging": "Sacchi in carta kraft multistrato da 25 kg • Imballaggi personalizzati",
+          "purity": "Qualità Premium Export • Lavorazione Igienica",
+          "grade": "Stecche Pregiate Tipo Alba",
+          "minOrder": "500 Chilogrammi"
         }
       },
       "s-nutmeg": {
-        "name": "Noce moscata",
-        "desc": "Noce moscata tradizionale intera e macinata lavorata con macinazione a bassa temperatura per proteggere le frazioni aromatiche.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Noce Moscata",
+        "desc": "Noci moscate scelte dalla fragranza calda e speziata, eccellenti per panetteria fine, bevande, salse e preparazioni salate.",
+        "details": {
+          "applications": "• Industria alimentare\n• Panificazione e pasticceria\n• Confetteria\n• Bevande\n• Miscele di spezie\n• Farmaceutica\n• Ayurveda"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Cintura delle spezie del Kerala, India",
-          "packaging": "Sacchi di carta Kraft multistrato (25 kg)",
-          "purity": "Puro al 100%, privo di metalli pesanti",
-          "grade": "Qualità di esportazione premium",
-          "minOrder": "500 chilogrammi"
+          "origin": "Kerala, India",
+          "availableForms": ["Noce moscata intera", "Noce moscata in polvere", "Noce moscata spezzata"],
+          "packaging": "Sacchi in carta kraft multistrato da 25 kg • Imballaggi personalizzati",
+          "purity": "Qualità Premium Export • Lavorazione Igienica",
+          "grade": "Esportazione Noce Moscata Intera",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "s-staranise": {
-        "name": "Anice stellato",
-        "desc": "Anice stellato tradizionale intero e macinato lavorato con macinazione a bassa temperatura per proteggere le frazioni aromatiche.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Anice Stellato",
+        "desc": "Anice stellato aromatico dall'inconfondibile geometria a stella e profilo gustativo dolce e anisato, accuratamente mondato e calibrato.",
+        "details": {
+          "applications": "• Gastronomia\n• Miscele di spezie\n• Prodotti erboristici\n• Bevande\n• Settore farmaceutico"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Cintura delle spezie del Kerala, India",
-          "packaging": "Sacchi di carta Kraft multistrato (25 kg)",
-          "purity": "Puro al 100%, privo di metalli pesanti",
-          "grade": "Qualità di esportazione premium",
-          "minOrder": "500 chilogrammi"
+          "origin": "Arunachal Pradesh & Nord-Est dell'India",
+          "availableForms": ["Intero", "Spezzato", "Polvere"],
+          "packaging": "Sacchi in carta kraft multistrato da 25 kg • Imballaggi personalizzati",
+          "purity": "Qualità Premium Export • Lavorazione Igienica",
+          "grade": "Esportazione Anice Stellato Intero",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "s-fennel": {
-        "name": "Semi di finocchio",
-        "desc": "Semi di finocchio tradizionali interi e macinati, lavorati con macinazione a bassa temperatura per proteggere le frazioni aromatiche.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Semi di Finocchio",
+        "desc": "Semi di finocchio dolci e profumati dal colore verde brillante e sapore fresco, tradizionalmente impiegati sia in cucina che in erboristeria.",
+        "details": {
+          "applications": "• Trasformazione alimentare\n• Miscele di spezie\n• Prodotti da forno\n• Dolciumi\n• Bevande\n• Erboristeria\n• Ayurveda"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Cintura delle spezie del Kerala, India",
-          "packaging": "Sacchi di carta Kraft multistrato (25 kg)",
-          "purity": "Puro al 100%, privo di metalli pesanti",
-          "grade": "Qualità di esportazione premium",
-          "minOrder": "500 chilogrammi"
+          "origin": "Rajasthan & Gujarat, India",
+          "availableForms": ["Semi di finocchio interi", "Finocchio in polvere", "Finocchio spezzato"],
+          "packaging": "Sacchi in carta kraft multistrato da 25 kg • Imballaggi personalizzati",
+          "purity": "Qualità Premium Export • Lavorazione Igienica",
+          "grade": "Semi di Finocchio Verdi Export",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "s-mustard": {
-        "name": "Semi di senape",
-        "desc": "Semi di senape tradizionale interi e macinati lavorati con macinazione a bassa temperatura per proteggere le frazioni aromatiche.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Semi di Senape",
+        "desc": "Semi di senape dal sapore pungente e caratteristico e alto contenuto di olio, coltivati nelle regioni agricole tradizionali dell'India.",
+        "details": {
+          "applications": "• Industria alimentare\n• Miscele di spezie\n• Sottaceti e conserve\n• Condimenti\n• Estrazione oli\n• Marinature"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Cintura delle spezie del Kerala, India",
-          "packaging": "Sacchi di carta Kraft multistrato (25 kg)",
-          "purity": "Puro al 100%, privo di metalli pesanti",
-          "grade": "Qualità di esportazione premium",
-          "minOrder": "500 chilogrammi"
+          "origin": "Rajasthan & Uttar Pradesh, India",
+          "availableForms": ["Semi di senape interi", "Senape in polvere", "Senape spezzata"],
+          "packaging": "Sacchi in carta kraft multistrato da 25 kg • Imballaggi personalizzati",
+          "purity": "Qualità Premium Export • Lavorazione Igienica",
+          "grade": "Semi di Senape Interi Export",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "s-bayleaves": {
-        "name": "Foglie di alloro",
-        "desc": "Foglie tradizionali di alloro intere e macinate, lavorate con macinazione a bassa temperatura per proteggere le frazioni aromatiche.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Foglie di Alloro Indiano (Tejpatta)",
+        "desc": "Aromatiche foglie di alloro indiano con caratteristiche note erbacee e speziate, perfette per zuppe, curry, riso e salse.",
+        "details": {
+          "applications": "• Industria alimentare\n• Miscele di spezie\n• Zuppe\n• Curry e stufati\n• Piatti a base di riso\n• Condimenti\n• Erboristeria"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Cintura delle spezie del Kerala, India",
-          "packaging": "Sacchi di carta Kraft multistrato (25 kg)",
-          "purity": "Puro al 100%, privo di metalli pesanti",
-          "grade": "Qualità di esportazione premium",
-          "minOrder": "500 chilogrammi"
+          "origin": "Uttarakhand & Himachal Pradesh, India",
+          "availableForms": ["Foglie intere", "Foglie sminuzzate", "Alloro in polvere"],
+          "packaging": "Sacchi in carta kraft multistrato da 25 kg • Imballaggi all'ingrosso su misura",
+          "purity": "Qualità Premium Export • Lavorazione Igienica",
+          "grade": "Grado da Esportazione",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "s-garammasala": {
         "name": "Garam Masala",
-        "desc": "Garam Masala tradizionale intero e macinato lavorato con macinazione a bassa temperatura per proteggere le frazioni aromatiche.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "desc": "Miscela magistrale di spezie nobili tostate, dall'aroma caldo ed equilibrato che dona la tipica complessità gustativa della tradizione indiana.",
+        "details": {
+          "applications": "• Cucina e ristorazione\n• Curry e stufati\n• Salse\n• Marinature\n• Snack\n• Piatti pronti\n• Industria alimentare"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Cintura delle spezie del Kerala, India",
-          "packaging": "Sacchi di carta Kraft multistrato (25 kg)",
-          "purity": "Puro al 100%, privo di metalli pesanti",
-          "grade": "Qualità di esportazione premium",
-          "minOrder": "500 chilogrammi"
+          "origin": "India",
+          "availableForms": ["Polvere fine", "Miscela granulare", "Formulazioni personalizzate"],
+          "packaging": "Sacchi in carta kraft multistrato da 25 kg • Imballaggi personalizzati",
+          "purity": "Qualità Premium Export • Lavorazione Igienica",
+          "grade": "Miscela di Spezie Premium",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "s-mixedspice": {
-        "name": "Miscele miste di spezie",
-        "desc": "Miscele miste tradizionali di spezie intere e macinate, lavorate con macinazione a bassa temperatura per proteggere le frazioni aromatiche.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Miscele di Spezie (Blends)",
+        "desc": "Miscele di spezie formulate su misura con ingredienti selezionati per catene di ristorazione, marchi alimentari e distributori in tutto il mondo.",
+        "details": {
+          "applications": "• Industria alimentare\n• Miscele pronte\n• Condimenti\n• Marinature\n• Snack\n• Salse\n• Ristorazione e catering"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Cintura delle spezie del Kerala, India",
-          "packaging": "Sacchi di carta Kraft multistrato (25 kg)",
-          "purity": "Puro al 100%, privo di metalli pesanti",
-          "grade": "Qualità di esportazione premium",
-          "minOrder": "500 chilogrammi"
+          "origin": "India",
+          "availableForms": ["Polvere fine", "Miscela grossolana", "Formule personalizzate"],
+          "packaging": "Sacchi in carta kraft multistrato da 25 kg • Confezioni grandi o per marchi privati",
+          "purity": "Qualità Premium Export • Lavorazione Igienica",
+          "grade": "Miscela di Spezie Premium",
+          "minOrder": "100 Chilogrammi"
         }
       },
+      "s-kalamasala": {
+        "name": "Kala Masala",
+        "desc": "Il Kala Masala Dharaaveda è un'autentica miscela del Maharashtra a base di spezie tostate scure, dal sapore profondo e piccantezza moderata, priva di riempitivi.",
+        "details": {
+          "applications": "• Curry e salse del Maharashtra\n• Piatti di verdure\n• Misal, Usal & Zunka\n• Specialità di street food\n• Riso e Pulao\n• Piatti di lenticchie e legumi\n• Cucine professionali di hotel e ristoranti\n• Piatti pronti e industria conserviera"
+        },
+        "pricing": "Contatta Desk Commerciale",
+        "spec": {
+          "origin": "India – Maharashtra",
+          "availableForms": ["Polvere fine", "Macinatura media", "Granulometrie personalizzate"],
+          "packaging": "Confezioni al dettaglio e all'ingrosso: 20 g • 50 g • 100 g • 250 g • 500 g • 1 kg • 5 kg • 10 kg • 25 kg",
+          "purity": "Miscela autentica pura • Senza riempitivi né additivi",
+          "grade": "Qualità Alimentare Premium • Qualità Export • Grado Industriale",
+          "minOrder": "200 Chilogrammi"
+        }
+      },
+
+      /* ==================== 2. POLVERI DI VERDURA DISIDRATATA ==================== */
       "vp-beetroot": {
-        "name": "Polvere di barbabietola",
-        "desc": "Ricca polvere di barbabietola cremisi che trattiene betalaine naturali, nitrati e fibre alimentari per miscele salutari.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Polvere di Barbabietola",
+        "desc": "Ottenuta da barbabietole selezionate dal colore cremisi intenso e gusto dolce e terroso, adatta a frullati, prodotti da forno e coloranti naturali.",
+        "details": {
+          "applications": "• Alimenti salutari\n• Bevande e succhi\n• Frullati e smoothie\n• Pasticceria e panificazione\n• Industria alimentare\n• Nutraceutica\n• Coloranti alimentari naturali"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Pianure vediche, India",
-          "packaging": "Fusti laminati resistenti all'umidità (20 kg)",
-          "purity": "Verdura disidratata pura al 100%, senza additivi",
-          "grade": "Premium essiccato a spruzzo/fresato a bassa temperatura",
-          "minOrder": "500 chilogrammi"
+          "origin": "India",
+          "availableForms": ["Polvere fine", "Granulometrie personalizzate"],
+          "packaging": "Sacchi in carta kraft multistrato da 25 kg • Imballaggi personalizzati",
+          "purity": "Qualità Premium Export • Lavorazione Igienica",
+          "grade": "Qualità Alimentare Premium",
+          "minOrder": "100 Chilogrammi"
         }
       },
-      "vp-tomato": {
-        "name": "Polvere Di Pomodoro",
-        "desc": "Polvere fine di pomodoro rosso essiccato a spruzzo preparata da pomodori biologici maturi, ideale per zuppe istantanee, salse e condimenti.",
-        "pricing": "Contatta l'ufficio commerciale",
+      "vp-tomatopowder": {
+        "name": "Polvere di Pomodoro",
+        "desc": "Prodotta con pomodori maturati al sole, delicatamente disidratata e macinata fine per preservare freschezza, aroma autentico e licopene.",
+        "details": {
+          "applications": "• Zuppe\n• Salse e sughi\n• Ketchup\n• Condimenti e insaporitori\n• Snack\n• Piatti istantanei\n• Menù pronti\n• Panificazione e pasticceria\n• Nutraceutica"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Fattorie del Karnataka, India",
-          "packaging": "Fusti laminati resistenti all'umidità (20 kg)",
-          "purity": "Verdura disidratata pura al 100%, senza additivi",
-          "grade": "Premium essiccato a spruzzo/fresato a bassa temperatura",
-          "minOrder": "500 chilogrammi"
+          "origin": "India",
+          "availableForms": ["Polvere fine", "Granulometrie personalizzate"],
+          "packaging": "1 kg • 5 kg • 10 kg • 20 kg • 25 kg • Confezioni personalizzate",
+          "purity": "100% pura polvere di pomodoro – Priva di additivi sintetici",
+          "grade": "Grado Alimentare / Qualità da Esportazione",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "vp-potato": {
-        "name": "Polvere di patate",
-        "desc": "Polvere di patate disidratate di elevata purezza macinata secondo standard di micro-rete per una rapida solubilità e dispersione del sapore.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Polvere di Patata",
+        "desc": "Polvere di patata omogenea e facilmente solubile, dal sapore neutro e ottime proprietà leganti per vellutate, purea, impasti e snack.",
+        "details": {
+          "applications": "• Industria alimentare\n• Zuppe e vellutate\n• Salse\n• Snack salati\n• Panificazione\n• Miscele istantanee\n• Piatti pronti"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Maharashtra, India",
-          "packaging": "Fusti laminati resistenti all'umidità (20 kg)",
-          "purity": "Verdura disidratata pura al 100%, senza additivi",
-          "grade": "Premium essiccato a spruzzo/fresato a bassa temperatura",
-          "minOrder": "500 chilogrammi"
+          "origin": "India",
+          "availableForms": ["Polvere fine", "Granulometrie personalizzate"],
+          "packaging": "Sacchi in carta kraft multistrato da 25 kg • Imballaggi personalizzati",
+          "purity": "Qualità Premium Export • Lavorazione Igienica",
+          "grade": "Qualità Alimentare Premium",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "vp-garlic": {
-        "name": "Aglio in polvere",
-        "desc": "Polvere di aglio concentrata macinata da bulbi aromatici, che offre un forte sapore e disperdibilità dell'allicina.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Polvere d'Aglio",
+        "desc": "Spicchi d'aglio selezionati lavorati igienicamente in polvere fine, dall'aroma penetrante e pronta solubilità per condimenti e sughi.",
+        "details": {
+          "applications": "• Industria alimentare\n• Condimenti e insaporitori\n• Miscele di spezie\n• Salse\n• Snack\n• Piatti pronti\n• Panificazione"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Madhya Pradesh, India",
-          "packaging": "Fusti laminati resistenti all'umidità (20 kg)",
-          "purity": "Verdura disidratata pura al 100%, senza additivi",
-          "grade": "Premium essiccato a spruzzo/fresato a bassa temperatura",
-          "minOrder": "500 chilogrammi"
+          "origin": "India",
+          "availableForms": ["Polvere fine", "Polvere granulare", "Granulometrie personalizzate"],
+          "packaging": "Sacchi in carta kraft multistrato da 25 kg • Imballaggi personalizzati",
+          "purity": "Qualità Premium Export • Lavorazione Igienica",
+          "grade": "Qualità Alimentare Premium",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "vp-ginger": {
-        "name": "Polvere di zenzero",
-        "desc": "Polvere fine di radice di zenzero che racchiude il potente calore del gingerolo, ampiamente utilizzata nella preparazione di dolciumi e miscele di tisane.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Polvere di Zenzero",
+        "desc": "Aromatica polvere di zenzero ottenuta da rizomi freschi, con una gradevole nota calda e piccante per infusi, dolci, condimenti e rimedi naturali.",
+        "details": {
+          "applications": "• Industria alimentare\n• Bevande e tisane\n• Prodotti da forno e pasticceria\n• Miscele di spezie\n• Condimenti\n• Nutraceutica\n• Ayurveda"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Colline nord-orientali, India",
-          "packaging": "Fusti laminati resistenti all'umidità (20 kg)",
-          "purity": "Verdura disidratata pura al 100%, senza additivi",
-          "grade": "Premium essiccato a spruzzo/fresato a bassa temperatura",
-          "minOrder": "500 chilogrammi"
+          "origin": "India",
+          "availableForms": ["Polvere fine", "Polvere grossolana", "Granulometrie personalizzate"],
+          "packaging": "Sacchi in carta kraft multistrato da 25 kg • Imballaggi personalizzati",
+          "purity": "Qualità Premium Export • Lavorazione Igienica",
+          "grade": "Qualità Alimentare Premium",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "vp-onion": {
-        "name": "Polvere di cipolla",
-        "desc": "Polvere di cipolla bianca/rossa disidratata che apporta rapidamente la dolcezza e la scorza della cipolla alle miscele alimentari.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Polvere di Cipolla",
+        "desc": "Pregiata polvere di cipolla dal gusto dolce e aromatico ricavata da cipolle selezionate, ideale per salse, brodi e condimenti per snack.",
+        "details": {
+          "applications": "• Industria alimentare\n• Condimenti e insaporitori\n• Miscele di spezie\n• Zuppe e brodi\n• Salse\n• Snack salati\n• Piatti pronti"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Regione di Nashik, India",
-          "packaging": "Fusti laminati resistenti all'umidità (20 kg)",
-          "purity": "Verdura disidratata pura al 100%, senza additivi",
-          "grade": "Premium essiccato a spruzzo/fresato a bassa temperatura",
-          "minOrder": "500 chilogrammi"
+          "origin": "India",
+          "availableForms": ["Polvere fine", "Polvere grossolana", "Granulometrie personalizzate"],
+          "packaging": "Sacchi in carta kraft multistrato da 25 kg • Imballaggi personalizzati",
+          "purity": "Qualità Premium Export • Lavorazione Igienica",
+          "grade": "Qualità Alimentare Premium",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "vp-spinach": {
-        "name": "Polvere di spinaci",
-        "desc": "Polvere verde fine essiccata da foglie di spinaci di alta qualità, che trattiene il ferro alimentare e il colore naturale della clorofilla.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Polvere di Spinaci",
+        "desc": "Prodotta con foglie di spinaci freschi, disidratata delicatamente per preservare clorofilla, ferro e fibre alimentari per pasta, impasti e frullati.",
+        "details": {
+          "applications": "• Nutraceutica & integratori\n• Frullati & bevande funzionali\n• Zuppe & salse\n• Panificazione & pasta fresca\n• Noodle & piatti pronti\n• Condimenti & miscele"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Colline himalayane, India",
-          "packaging": "Fusti laminati resistenti all'umidità (20 kg)",
-          "purity": "Verdura disidratata pura al 100%, senza additivi",
-          "grade": "Premium essiccato a spruzzo/fresato a bassa temperatura",
-          "minOrder": "500 chilogrammi"
+          "origin": "India",
+          "availableForms": ["Polvere fine", "Granulometrie personalizzate"],
+          "packaging": "Sacchi in carta kraft multistrato da 25 kg • Imballaggi personalizzati",
+          "purity": "Qualità Premium Export • Lavorazione Igienica",
+          "grade": "Qualità Alimentare Premium",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "vp-carrot": {
-        "name": "Polvere di carota",
-        "desc": "Polvere di carota disidratata di elevata purezza macinata secondo standard di micro-rete per una rapida solubilità e dispersione del sapore.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Polvere di Carota",
+        "desc": "Carote fresche macinate con cura in una polvere fine ricca di beta-carotene, per zuppe, omogeneizzati, bevande e preparati da forno.",
+        "details": {
+          "applications": "• Integratori & nutraceutica\n• Zuppe & salse\n• Prodotti da forno & pasticceria\n• Miscele istantanee\n• Alimenti per l'infanzia\n• Frullati & bevande salutari\n• Pasta, noodle & snack"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Maharashtra, India",
-          "packaging": "Fusti laminati resistenti all'umidità (20 kg)",
-          "purity": "Verdura disidratata pura al 100%, senza additivi",
-          "grade": "Premium essiccato a spruzzo/fresato a bassa temperatura",
-          "minOrder": "500 chilogrammi"
+          "origin": "India",
+          "availableForms": ["Polvere fine", "Granulometrie personalizzate"],
+          "packaging": "Sacchi in carta kraft multistrato da 25 kg • Imballaggi personalizzati",
+          "purity": "Qualità Premium Export • Lavorazione Igienica",
+          "grade": "Qualità Alimentare Premium",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "vp-cabbage": {
-        "name": "Polvere di cavolo",
-        "desc": "Polvere di cavolo disidratato di elevata purezza macinata secondo standard di micro-rete per una rapida solubilità e dispersione del sapore.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Polvere di Cavolo",
+        "desc": "Polvere fine di cavolo bianco fresco per zuppe istantanee, condimenti per noodle, snack e piatti pronti industriali.",
+        "details": {
+          "applications": "• Zuppe & salse\n• Miscele di condimenti\n• Preparati istantanei\n• Piatti pronti\n• Panificazione & snack salati\n• Noodle & prodotti pronti all'uso"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Maharashtra, India",
-          "packaging": "Fusti laminati resistenti all'umidità (20 kg)",
-          "purity": "Verdura disidratata pura al 100%, senza additivi",
-          "grade": "Premium essiccato a spruzzo/fresato a bassa temperatura",
-          "minOrder": "500 chilogrammi"
+          "origin": "India",
+          "availableForms": ["Polvere fine", "Granulometrie su richiesta"],
+          "packaging": "Sacchi in carta kraft multistrato da 25 kg • Imballaggi personalizzati",
+          "purity": "Qualità Premium Export • Lavorazione Igienica",
+          "grade": "Qualità Alimentare Premium",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "vp-moringa": {
-        "name": "Polvere di bacchetta (Moringa).",
-        "desc": "Baccelli di moringa nutritivi e polvere di foglie lavorati in camere bianche per mantenere livelli estremi di vitamine e antiossidanti.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Polvere di Baccelli di Moringa (Drumstick)",
+        "desc": "Ricavata da baccelli freschi di moringa, disidratata per salvaguardarne il profilo nutrizionale per alimenti funzionali e zuppe.",
+        "details": {
+          "applications": "• Zuppe & salse\n• Miscele di condimenti\n• Preparati istantanei\n• Piatti pronti\n• Panificazione & snack salati\n• Ricette alimentari funzionali"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Latur Valley, India",
-          "packaging": "Fusti laminati resistenti all'umidità (20 kg)",
-          "purity": "Verdura disidratata pura al 100%, senza additivi",
-          "grade": "Premium essiccato a spruzzo/fresato a bassa temperatura",
-          "minOrder": "500 chilogrammi"
+          "origin": "India",
+          "availableForms": ["Polvere fine", "Granulometrie su richiesta"],
+          "packaging": "Sacchi in carta kraft multistrato da 25 kg • Imballaggi personalizzati",
+          "purity": "Qualità Premium Export • Lavorazione Igienica",
+          "grade": "Qualità Alimentare Premium",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "vp-greenchilli": {
-        "name": "Polvere di peperoncino verde",
-        "desc": "Polvere di peperoncino verde disidratato di elevata purezza macinata secondo standard di micro-rete per una rapida solubilità e dispersione del sapore.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Polvere di Peperoncino Verde",
+        "desc": "Peperoncini verdi freschi disidratati in polvere fine, dal colore verde vivo e piccantezza erbacea e vivace per marinate, snack e salse.",
+        "details": {
+          "applications": "• Zuppe & salse\n• Miscele di condimenti\n• Preparati istantanei\n• Piatti pronti\n• Snack salati\n• Alimenti surgelati e pronti"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Maharashtra, India",
-          "packaging": "Fusti laminati resistenti all'umidità (20 kg)",
-          "purity": "Verdura disidratata pura al 100%, senza additivi",
-          "grade": "Premium essiccato a spruzzo/fresato a bassa temperatura",
-          "minOrder": "500 chilogrammi"
+          "origin": "India",
+          "availableForms": ["Polvere fine", "Granulometrie su richiesta"],
+          "packaging": "Sacchi in carta kraft multistrato da 25 kg • Imballaggi personalizzati",
+          "purity": "Qualità Premium Export • Lavorazione Igienica",
+          "grade": "Qualità Alimentare Premium",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "vp-corianderleaf": {
-        "name": "Polvere di foglie di coriandolo",
-        "desc": "Polvere di foglie di coriandolo disidratata di elevata purezza macinata secondo standard di micro-rete per una rapida solubilità e dispersione del sapore.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Polvere di Foglie di Coriandolo",
+        "desc": "Foglie di coriandolo delicatamente essiccate e trasformate in polvere fine, dall'aroma fresco di erbe e verde naturale per salse e intingoli.",
+        "details": {
+          "applications": "• Zuppe & salse\n• Miscele di condimenti\n• Preparati istantanei\n• Piatti pronti\n• Snack salati\n• Marinature & condimenti per insalate"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Maharashtra, India",
-          "packaging": "Fusti laminati resistenti all'umidità (20 kg)",
-          "purity": "Verdura disidratata pura al 100%, senza additivi",
-          "grade": "Premium essiccato a spruzzo/fresato a bassa temperatura",
-          "minOrder": "500 chilogrammi"
+          "origin": "India",
+          "availableForms": ["Polvere fine", "Granulometrie su richiesta"],
+          "packaging": "Sacchi in carta kraft multistrato da 25 kg • Imballaggi personalizzati",
+          "purity": "Qualità Premium Export • Lavorazione Igienica",
+          "grade": "Qualità Alimentare Premium",
+          "minOrder": "100 Chilogrammi"
         }
       },
-      "vp-mint": {
-        "name": "Polvere di menta",
-        "desc": "Polvere di menta disidratata di elevata purezza macinata secondo standard di micro-rete per una rapida solubilità e dispersione del sapore.",
-        "pricing": "Contatta l'ufficio commerciale",
+      "vp-mintpowder": {
+        "name": "Polvere di Menta",
+        "desc": "Prodotta con foglie di menta essiccate dall'aroma rinfrescante e sapore brioso, ideale per bevande, tisane, chutney e condimenti.",
+        "details": {
+          "applications": "• Insaporitori\n• Miscele di spezie\n• Bevande\n• Tisane ed infusi\n• Chutney\n• Salse\n• Snack\n• Formulazioni benessere"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Maharashtra, India",
-          "packaging": "Fusti laminati resistenti all'umidità (20 kg)",
-          "purity": "Verdura disidratata pura al 100%, senza additivi",
-          "grade": "Premium essiccato a spruzzo/fresato a bassa temperatura",
-          "minOrder": "500 chilogrammi"
+          "origin": "India",
+          "availableForms": ["Polvere fine", "Macinatura media", "Granulometrie su misura"],
+          "packaging": "100 g • 250 g • 500 g • 1 kg • 10 kg • 20 kg • 25 kg • Confezioni personalizzate",
+          "purity": "100% pura polvere di menta – Senza additivi artificiali",
+          "grade": "Grado Alimentare / Qualità da Esportazione",
+          "minOrder": "100 Chilogrammi"
         }
       },
+      /* ==================== 3. POLVERI DI FRUTTA DISIDRATATA ==================== */
       "fp-banana": {
-        "name": "Polvere di banane",
-        "desc": "Polvere di banana verde disidratata ricca di amidi resistenti, utilizzata in formulazioni salutari di farine senza glutine.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Polvere di Banana",
+        "desc": "Ottenuta da banane maturate al sole, delicatamente disidratata per conservare dolcezza naturale, aroma e profilo nutrizionale per panificazione, omogeneizzati e frullati.",
+        "details": {
+          "applications": "• Integratori & nutraceutica\n• Alimenti per neonati e prima infanzia\n• Frullati & bevande funzionali\n• Pasticceria, panificazione & confetteria\n• Prodotti lattiero-caseari & gelati\n• Preparati istantanei\n• Cereali per la colazione\n• Industria alimentare"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Altopiani di Wayanad, India",
-          "packaging": "Inserti in alluminio sottovuoto in cartoni principali",
-          "purity": "Essiccato a spruzzo con polpa di frutta biologica al 100%.",
-          "grade": "Alimenti e bevande Grado A",
-          "minOrder": "500 chilogrammi"
+          "origin": "India",
+          "availableForms": ["Polvere fine", "Granulometrie su richiesta"],
+          "packaging": "Sacchi in carta kraft multistrato da 25 kg • Imballaggi personalizzati",
+          "purity": "Qualità Premium Export • Lavorazione Igienica",
+          "grade": "Qualità Alimentare Premium",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "fp-mango": {
-        "name": "Polvere di mango",
-        "desc": "Polvere di polpa di mango Kesar e Alphonso essiccata a spruzzo, che preserva l'autentico sapore tropicale, il colore dorato e gli zuccheri naturali.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Polvere di Mango",
+        "desc": "Prodotta con pregiati manghi indiani selezionati, dall'intenso profumo tropicale, brillante colorazione dorata e naturalmente ricca di zuccheri della frutta.",
+        "details": {
+          "applications": "• Bevande & miscele per smoothie\n• Pasticceria & dolciumi\n• Latticini & gelateria\n• Integratori alimentari\n• Dessert istantanei\n• Cereali da colazione\n• Industria alimentare"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Frutteti di Ratnagiri, India",
-          "packaging": "Inserti in alluminio sottovuoto in cartoni principali",
-          "purity": "Essiccato a spruzzo con polpa di frutta biologica al 100%.",
-          "grade": "Alimenti e bevande Grado A",
-          "minOrder": "500 chilogrammi"
-        }
-      },
-      "fp-guava": {
-        "name": "Polvere di guava",
-        "desc": "Polvere di succo di frutta premium essiccato a spruzzo di polvere di guava, che cattura l'aroma naturale e le tonalità visive per miscelatori e cotture gourmet.",
-        "pricing": "Contatta l'ufficio commerciale",
-        "spec": {
-          "origin": "Maharashtra, India",
-          "packaging": "Inserti in alluminio sottovuoto in cartoni principali",
-          "purity": "Essiccato a spruzzo con polpa di frutta biologica al 100%.",
-          "grade": "Alimenti e bevande Grado A",
-          "minOrder": "500 chilogrammi"
-        }
-      },
-      "fp-pomegranate": {
-        "name": "Polvere di melograno",
-        "desc": "Polvere di succo di melograno ricco di antiossidanti essiccato a spruzzo per mantenere un elevato grado Brix e una bella colorazione rosa-rossa.",
-        "pricing": "Contatta l'ufficio commerciale",
-        "spec": {
-          "origin": "Altopiano del Deccan, India",
-          "packaging": "Inserti in alluminio sottovuoto in cartoni principali",
-          "purity": "Essiccato a spruzzo con polpa di frutta biologica al 100%.",
-          "grade": "Alimenti e bevande Grado A",
-          "minOrder": "500 chilogrammi"
+          "origin": "Ratnagiri & frutteti dell'India meridionale",
+          "availableForms": ["Polvere fine", "Granulometrie su richiesta"],
+          "packaging": "Buste sottovuoto in alluminio in cartoni rinforzati",
+          "purity": "Atomizzata da pura polpa di frutta al 100%",
+          "grade": "Alimenti & Bevande Grado A",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "fp-pineapple": {
-        "name": "Polvere di ananas",
-        "desc": "Polvere di succo di frutta premium essiccato a spruzzo di ananas in polvere, che cattura l'aroma naturale e le sfumature visive per miscelatori e prodotti da forno gourmet.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Polvere di Ananas",
+        "desc": "Atomizzata da ananas maturi, ricca di vitamina C e bromelina, dal gradevole gusto tropicale agro-dolce per bevande, farciture e dolci.",
+        "details": {
+          "applications": "• Bevande & miscele per smoothie\n• Integratori alimentari\n• Pasticceria & confetteria\n• Gelati & prodotti a base di latte\n• Preparati istantanei\n• Dessert alla frutta\n• Cereali da colazione"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Maharashtra, India",
-          "packaging": "Inserti in alluminio sottovuoto in cartoni principali",
-          "purity": "Essiccato a spruzzo con polpa di frutta biologica al 100%.",
-          "grade": "Alimenti e bevande Grado A",
-          "minOrder": "500 chilogrammi"
+          "origin": "Kerala & Nord-Est dell'India",
+          "availableForms": ["Polvere fine atomizzata", "Liofilizzata su richiesta", "Granulometrie personalizzate"],
+          "packaging": "Sacchi in carta kraft multistrato da 25 kg con rivestimento alimentare • Buste sottovuoto in foglio d'alluminio per export",
+          "purity": "100% pura polvere di frutta • Senza coloranti artificiali • Senza zuccheri aggiunti",
+          "grade": "Qualità Premium per Alimenti & Bevande",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "fp-papaya": {
-        "name": "Polvere di papaia",
-        "desc": "Succo di frutta premium essiccato a spruzzo in polvere di papaya in polvere, che cattura l'aroma naturale e le sfumature visive per miscelatori e prodotti da forno gourmet.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Polvere di Papaya",
+        "desc": "Ottenuta da papaie perfettamente mature, ricca di enzimi digestivi naturali (papaina) e vitamine per bevande benessere e formulazioni alimentari.",
+        "details": {
+          "applications": "• Formulazioni per alimenti e bevande\n• Frullati, shake & bevande salutari\n• Prodotti da forno & pasticceria\n• Dessert & miscele istantanee\n• Salse & condimenti\n• Nutraceutica & alimenti funzionali"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Maharashtra, India",
-          "packaging": "Inserti in alluminio sottovuoto in cartoni principali",
-          "purity": "Essiccato a spruzzo con polpa di frutta biologica al 100%.",
-          "grade": "Alimenti e bevande Grado A",
-          "minOrder": "500 chilogrammi"
+          "origin": "India",
+          "availableForms": ["Polvere fine", "Granulometrie personalizzate", "Confezionamento all'ingrosso e a marchio privato"],
+          "packaging": "Buste da 100 g / 250 g / 500 g / 1 kg • Confezioni all'ingrosso da 5 kg / 10 kg / 25 kg",
+          "purity": "100% pura polvere di papaya • Senza conservanti",
+          "grade": "Grado Alimentare / Qualità da Esportazione",
+          "minOrder": "100 Chilogrammi"
         }
       },
-      "fp-apple": {
-        "name": "Polvere di mele",
-        "desc": "Polvere di succo di frutta premium essiccato a spruzzo di polvere di mela, che cattura l'aroma naturale e le sfumature visive per miscelatori e prodotti da forno gourmet.",
-        "pricing": "Contatta l'ufficio commerciale",
+      "fp-guava": {
+        "name": "Polvere di Guava",
+        "desc": "Atomizzata da frutti di guava freschi, eccezionalmente ricca di vitamina C e fibre alimentari con un delicato ed esotico aroma fruttato.",
+        "details": {
+          "applications": "• Bevande & miscele per frullati\n• Integratori & nutraceutica\n• Prodotti da forno & dolciumi\n• Gelati & latticini\n• Preparati istantanei\n• Dessert alla frutta\n• Cereali & trasformazione alimentare"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Maharashtra, India",
-          "packaging": "Inserti in alluminio sottovuoto in cartoni principali",
-          "purity": "Essiccato a spruzzo con polpa di frutta biologica al 100%.",
-          "grade": "Alimenti e bevande Grado A",
-          "minOrder": "500 chilogrammi"
+          "origin": "India (Maharashtra & Andhra Pradesh)",
+          "availableForms": ["Polvere fine atomizzata", "Liofilizzata su richiesta", "Granulometrie personalizzate"],
+          "packaging": "Sacchi in carta kraft multistrato da 25 kg con liner in polietilene • Sacchetti sottovuoto in alluminio",
+          "purity": "100% pura polvere di guava • Senza zuccheri aggiunti",
+          "grade": "Qualità Premium per Alimenti & Bevande",
+          "minOrder": "500 Chilogrammi"
         }
       },
-      "fp-orange": {
-        "name": "Polvere d'arancia",
-        "desc": "Succo di frutta premium essiccato a spruzzo in polvere di polvere d'arancia, che cattura l'aroma naturale e le sfumature visive per miscelatori e prodotti da forno gourmet.",
-        "pricing": "Contatta l'ufficio commerciale",
+      "fp-pomegranate": {
+        "name": "Polvere di Melograno",
+        "desc": "Ricavata da puro succo di melograno, dal vivo colore rosso rubino e ricca di preziosi polifenoli antiossidanti e vitamina C.",
+        "details": {
+          "applications": "• Bevande & miscele per smoothie\n• Integratori alimentari\n• Pasticceria & prodotti da forno\n• Gelateria & latticini\n• Miscele istantanee\n• Dessert alla frutta\n• Industria alimentare"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Maharashtra, India",
-          "packaging": "Inserti in alluminio sottovuoto in cartoni principali",
-          "purity": "Essiccato a spruzzo con polpa di frutta biologica al 100%.",
-          "grade": "Alimenti e bevande Grado A",
-          "minOrder": "500 chilogrammi"
-        }
-      },
-      "fp-lemon": {
-        "name": "Polvere di limone",
-        "desc": "Succo di frutta premium essiccato a spruzzo in polvere di limone in polvere, che cattura l'aroma naturale e le sfumature visive per miscelatori e prodotti da forno gourmet.",
-        "pricing": "Contatta l'ufficio commerciale",
-        "spec": {
-          "origin": "Maharashtra, India",
-          "packaging": "Inserti in alluminio sottovuoto in cartoni principali",
-          "purity": "Essiccato a spruzzo con polpa di frutta biologica al 100%.",
-          "grade": "Alimenti e bevande Grado A",
-          "minOrder": "500 chilogrammi"
-        }
-      },
-      "fp-strawberry": {
-        "name": "Polvere di fragole",
-        "desc": "Succo di frutta premium essiccato a spruzzo in polvere di fragola in polvere, che cattura l'aroma naturale e le sfumature visive per miscelatori e prodotti da forno gourmet.",
-        "pricing": "Contatta l'ufficio commerciale",
-        "spec": {
-          "origin": "Maharashtra, India",
-          "packaging": "Inserti in alluminio sottovuoto in cartoni principali",
-          "purity": "Essiccato a spruzzo con polpa di frutta biologica al 100%.",
-          "grade": "Alimenti e bevande Grado A",
-          "minOrder": "500 chilogrammi"
+          "origin": "India (Maharashtra & Gujarat)",
+          "availableForms": ["Polvere fine atomizzata", "Liofilizzata su richiesta", "Granulometrie personalizzate"],
+          "packaging": "Sacchi in carta kraft multistrato da 25 kg con liner in polietilene • Buste sottovuoto in alluminio",
+          "purity": "100% pura polvere di melograno • Priva di additivi sintetici",
+          "grade": "Qualità Premium per Alimenti & Bevande",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "fp-amla": {
-        "name": "Polvere di Amla",
-        "desc": "Polvere disidratata di uva spina indiana (Amla) che offre livelli eccezionali di vitamina C, altamente adatta per gli integratori alimentari.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Polvere di Amla (Uva Spina Indiana)",
+        "desc": "Pregiata polvere di amla ottenuta da frutti freschi, tra le più ricche fonti naturali di vitamina C, tradizionalmente venerata nell'Ayurveda.",
+        "details": {
+          "applications": "• Bevande rinvigorenti & drink benessere\n• Smoothie & succhi funzionali\n• Preparati erboristici & ayurvedici\n• Nutraceutica\n• Integratori alimentari\n• Tisane ed infusi\n• Cosmesi & prodotti per capelli"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Frutteti del Gujarat, India",
-          "packaging": "Inserti in alluminio sottovuoto in cartoni principali",
-          "purity": "Amla pura al 100%, alto contenuto di vitamina C",
-          "grade": "Norma nutraceutica",
-          "minOrder": "500 chilogrammi"
+          "origin": "India",
+          "availableForms": ["Polvere fine di amla", "Granulometrie personalizzate", "Forniture all'ingrosso e private label"],
+          "packaging": "Buste da 100 g a 1 kg • Sacchi industriali da 5 kg a 25 kg • Sacchi in carta kraft con liner alimentare",
+          "purity": "100% polvere di amla – priva di coloranti e conservanti",
+          "grade": "Grado Alimentare / Qualità da Esportazione",
+          "minOrder": "100 Chilogrammi"
         }
       },
-      "m-powder": {
-        "name": "Moringa in polvere",
-        "desc": "Polvere di foglie crude finemente macinata proveniente da alberi di Moringa oleifera coltivati ​​biologicamente, che vanta ricchi indici di proteine, ferro e multivitaminici.",
-        "pricing": "Contatta l'ufficio commerciale",
+      "fp-strawberry": {
+        "name": "Polvere di Fragola",
+        "desc": "Delicatamente disidratata con gusto fruttato intenso e accattivante colore rosso naturale per frullati, gelati, cioccolato e dessert.",
+        "details": {
+          "applications": "• Frullati, shake & bevande\n• Preparati per bevande istantanee\n• Pasticceria & panificazione\n• Torte, biscotti & dessert\n• Gelati & yogurt\n• Cioccolato & farciture\n• Muesli & cereali da colazione\n• Nutraceutica"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Fattorie biologiche Latur, India",
-          "packaging": "Sacchi barriera UV sottovuoto (20 kg)",
-          "purity": "Certificato biologico USDA e APEDA",
-          "grade": "AAA+ Raw Leaf / Concentrated Standard",
-          "minOrder": "200 chilogrammi"
+          "origin": "India (Frutteti di Mahabaleshwar)",
+          "availableForms": ["Polvere fine di fragola", "Granulometrie su misura", "Forniture all'ingrosso & private label"],
+          "packaging": "Buste da 100 g a 1 kg • Confezioni sfuse da 5 kg a 25 kg • Sacchi in carta kraft con liner",
+          "purity": "100% polvere di fragola – senza aromi o coloranti artificiali",
+          "grade": "Grado Alimentare / Qualità da Esportazione",
+          "minOrder": "100 Chilogrammi"
         }
       },
-      "m-leaves": {
-        "name": "Foglie di Moringa",
-        "desc": "Foglie intere di moringa essiccate all'ombra, sistematicamente pulite da steli e residui organici, mantenendo intatta la clorofilla vitale.",
-        "pricing": "Contatta l'ufficio commerciale",
+      "fp-apple": {
+        "name": "Polvere di Mela",
+        "desc": "Ottenuta da mele croccanti con piacevole profilo aromatico e naturale contenuto di pectina per prodotti da forno, cereali e salse.",
+        "details": {
+          "applications": "• Frullati, frappè & bevande vitali\n• Pasticceria & prodotti da forno\n• Dessert, gelati & yogurt\n• Bevande solubili istantanee\n• Cereali, granola & muesli\n• Alimenti funzionali\n• Farciture alla frutta & salse"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Fattorie biologiche Latur, India",
-          "packaging": "Sacchi intrecciati doppi polyfoderati (15 kg)",
-          "purity": "Certificato biologico USDA e APEDA",
-          "grade": "AAA+ Raw Leaf / Concentrated Standard",
-          "minOrder": "200 chilogrammi"
+          "origin": "India (Himachal Pradesh & Kashmir)",
+          "availableForms": ["Polvere fine di mela", "Granulometrie personalizzate", "Forniture all'ingrosso & private label"],
+          "packaging": "Buste da 100 g a 1 kg • Confezioni grandi da 5 kg a 25 kg • Sacchi in carta kraft con liner interno",
+          "purity": "100% pura polvere di mela",
+          "grade": "Grado Alimentare / Qualità da Esportazione",
+          "minOrder": "100 Chilogrammi"
+        }
+      },
+      "fp-orange": {
+        "name": "Polvere di Arancia",
+        "desc": "Fine polvere di frutta ricavata da arance solari con sapore agrumato fresco e vivace per bevande dissetanti, marinate e confetteria.",
+        "details": {
+          "applications": "• Smoothie, shake & drink salutari\n• Prodotti da forno & dolciumi\n• Preparati per bevande istantanee\n• Torte, biscotti & dessert\n• Gelati, yogurt & latticini\n• Salse & condimenti\n• Miscele di spezie & aromi"
+        },
+        "pricing": "Contatta Desk Commerciale",
+        "spec": {
+          "origin": "India (Piantagioni di Nagpur)",
+          "availableForms": ["Polvere fine di arancia", "Granulometrie su richiesta", "Forniture all'ingrosso & private label"],
+          "packaging": "Buste da 100 g a 1 kg • Confezioni industriali da 5 kg a 25 kg • Sacchi in carta kraft con liner",
+          "purity": "100% polvere di arancia – priva di coloranti e conservanti",
+          "grade": "Grado Alimentare / Qualità da Esportazione",
+          "minOrder": "100 Chilogrammi"
+        }
+      },
+      "fp-lemon": {
+        "name": "Polvere di Limone",
+        "desc": "Ottenuta da limoni freschi con acidità naturale e oli essenziali della scorza per bevande, limonate, prodotti da forno e marinature.",
+        "details": {
+          "applications": "• Bevande istantanee, succhi & miscele\n• Limonate & bevande benessere\n• Dessert, gelati & yogurt\n• Salse, condimenti & marinature\n• Miscele di spezie & insaporitori\n• Snack salati\n• Pasticceria & prodotti da forno"
+        },
+        "pricing": "Contatta Desk Commerciale",
+        "spec": {
+          "origin": "India",
+          "availableForms": ["Polvere fine di limone", "Granulometrie personalizzate", "Forniture all'ingrosso & private label"],
+          "packaging": "Buste da 100 g a 1 kg • Confezioni da 5 kg a 25 kg • Sacchi in carta kraft con liner",
+          "purity": "100% pura polvere di limone – senza additivi chimici",
+          "grade": "Grado Alimentare / Qualità da Esportazione",
+          "minOrder": "100 Chilogrammi"
+        }
+      },
+      "fp-dragonfruit": {
+        "name": "Polvere di Frutto del Drago (Pitaya)",
+        "desc": "Polvere di pitaya dal vivido color magenta, ricca di antiossidanti e fibre per scenografiche smoothie bowl, dessert e bevande di tendenza.",
+        "details": {
+          "applications": "• Frullati\n• Bevande\n• Drink energetici e vitali\n• Pasticceria\n• Dessert\n• Gelateria\n• Dolciumi\n• Colorazione naturale di alimenti"
+        },
+        "pricing": "Contatta Desk Commerciale",
+        "spec": {
+          "origin": "India",
+          "availableForms": ["Polvere fine", "Polvere liofilizzata"],
+          "packaging": "Confezioni per alimenti da 1 kg • 5 kg • 10 kg • 25 kg • Imballaggi per l'esportazione",
+          "purity": "100% pura polvere di pitaya – Senza additivi artificiali",
+          "grade": "Grado Alimentare / Qualità da Esportazione",
+          "minOrder": "100 Chilogrammi"
+        }
+      },
+      "fp-jackfruit": {
+        "name": "Polvere di Jackfruit",
+        "desc": "Ricavata da frutti di jackfruit maturi, dall'aroma esotico e fibre salutari, ideale per dolci a base vegetale, frullati e budini.",
+        "details": {
+          "applications": "• Panificazione & dolciumi\n• Frullati, shake & bevande\n• Dessert, gelati & budini\n• Miscele nutritive & salutari\n• Preparati istantanei"
+        },
+        "pricing": "Contatta Desk Commerciale",
+        "spec": {
+          "origin": "India – da coltivazioni selezionate",
+          "availableForms": ["Polvere fine", "Polvere liofilizzata"],
+          "packaging": "500 g • 1 kg • 5 kg • 25 kg • Imballaggi resistenti all'umidità per esportazione",
+          "purity": "100% pura polvere di jackfruit • Priva di coloranti o aromi sintetici",
+          "grade": "Grado Alimentare • Qualità Export • Per usi B2B e industriali",
+          "minOrder": "100 Chilogrammi"
+        }
+      },
+      "fp-chikoo": {
+        "name": "Polvere di Chikoo (Sapodilla)",
+        "desc": "Polvere naturalmente dolce da frutti maturi di chikoo con caratteristico gusto fruttato caramellato per frappè, gelati e dolciumi.",
+        "details": {
+          "applications": "• Frullati\n• Frappè e frappuccini\n• Bevande\n• Dessert\n• Gelati\n• Prodotti da forno\n• Dolciumi\n• Miscele nutrienti\n• Aromatizzazione naturale"
+        },
+        "pricing": "Contatta Desk Commerciale",
+        "spec": {
+          "origin": "India",
+          "availableForms": ["Polvere fine", "Polvere liofilizzata"],
+          "packaging": "500 g • 1 kg • 5 kg • 10 kg • 25 kg • Confezioni grandi",
+          "purity": "100% pura polvere di chikoo • priva di aromi sintetici",
+          "grade": "Grado Alimentare • Qualità Premium • Qualità Export",
+          "minOrder": "100 Chilogrammi"
+        }
+      },
+      "fp-coconut": {
+        "name": "Polvere di Cocco",
+        "desc": "Prodotta con polpa di cocco matura, dal gusto cremoso e fragranza avvolgente per pasticceria, curry, dessert e confetteria.",
+        "details": {
+          "applications": "• Panificazione e pasticceria\n• Confetteria\n• Praline & cioccolato\n• Dessert\n• Snack\n• Curry & salse\n• Bevande al cocco\n• Miscele istantanee"
+        },
+        "pricing": "Contatta Desk Commerciale",
+        "spec": {
+          "origin": "India",
+          "availableForms": ["Polvere fine", "Granulometrie su richiesta del compratore"],
+          "packaging": "Sacchi per alimenti in PP da 25 kg con liner interno • Private label & imballaggi industriali",
+          "purity": "100% cocco • Senza conservanti • Lavorazione igienica",
+          "grade": "Grado Alimentare • Qualità da Esportazione",
+          "minOrder": "100 Chilogrammi"
+        }
+      },
+      "fp-fig": {
+        "name": "Polvere di Fichi",
+        "desc": "Delicatamente macinata da fichi secchi selezionati, ricca di fibre e con una dolcezza naturale al caramello per barrette, panificati e shake.",
+        "details": {
+          "applications": "• Frullati\n• Frappè al latte\n• Prodotti da forno\n• Dolciumi\n• Dessert\n• Bevande salutari\n• Miscele nutrizionali\n• Alimenti per la prima infanzia"
+        },
+        "pricing": "Contatta Desk Commerciale",
+        "spec": {
+          "origin": "India",
+          "availableForms": ["Polvere fine", "Polvere liofilizzata"],
+          "packaging": "Sacchi in PP/HDPE da 25 kg con liner interno • Confezioni personalizzate",
+          "purity": "100% pura polvere di fichi • Senza zuccheri aggiunti • Senza conservanti",
+          "grade": "Grado Alimentare • Qualità Export • Per industria e commercio",
+          "minOrder": "100 Chilogrammi"
+        }
+      },
+      "fp-watermelon": {
+        "name": "Polvere di Anguria",
+        "desc": "Polvere di anguria naturale al 100% ottenuta da frutti maturi, rinfrescante e idratante per bevande, cocktail analcolici e cosmesi.",
+        "details": {
+          "applications": "• Frullati\n• Bevande\n• Preparati per bevande istantanee\n• Dessert\n• Panificazione\n• Nutraceutica\n• Formulazioni cosmetiche & per la cura della pelle"
+        },
+        "pricing": "Contatta Desk Commerciale",
+        "spec": {
+          "origin": "India",
+          "availableForms": ["Polvere fine", "Polvere liofilizzata"],
+          "packaging": "Confezioni per uso alimentare da 500 g a 25 kg • Opzioni personalizzate",
+          "purity": "100% polvere di anguria, priva di coloranti e conservanti (purezza ≥99%)",
+          "grade": "Grado Alimentare • Qualità da Esportazione",
+          "minOrder": "100 Chilogrammi"
+        }
+      },
+
+      /* ==================== 4. PRODOTTI A BASE DI MORINGA ==================== */
+      "m-leaf-powder": {
+        "name": "Polvere di Foglie di Moringa",
+        "desc": "Polvere finissima ottenuta da foglie di moringa accuratamente raccolte ed essiccate all'ombra. Ricca di proteine vegetali, ferro e vitamine per integratori e smoothie.",
+        "details": {
+          "applications": "• Frullati & bevande vitali\n• Drink nutrizionali\n• Prodotti per il benessere & integratori\n• Alimenti funzionali\n• Zuppe & vellutate\n• Formulazioni a base di erbe"
+        },
+        "pricing": "Contatta Desk Commerciale",
+        "spec": {
+          "origin": "India",
+          "availableForms": ["Polvere fine", "Granulometrie personalizzate", "Grandi lotti"],
+          "packaging": "100 g, 250 g, 500 g, 1 kg, 5 kg, 10 kg, 20 kg & 25 kg",
+          "purity": "100% pura polvere di foglie di moringa",
+          "grade": "Grado Alimentare / Qualità da Esportazione",
+          "minOrder": "200 Chilogrammi"
+        }
+      },
+      "m-leaf-flakes": {
+        "name": "Fiocchi di Foglie di Moringa",
+        "desc": "Foglie di moringa delicatamente essiccate in forma di fiocchi, che preservano il colore verde brillante e il profumo erbaceo originale.",
+        "details": {
+          "applications": "• Tisane ed infusi d'erbe\n• Zuppe\n• Condimenti\n• Preparazioni culinarie\n• Miscele nutrienti"
+        },
+        "pricing": "Contatta Desk Commerciale",
+        "spec": {
+          "origin": "India",
+          "availableForms": ["Fiocchi essiccati", "Tagli personalizzati"],
+          "packaging": "Da 100 g a 25 kg",
+          "purity": "100% pura moringa",
+          "grade": "Grado Alimentare / Qualità da Esportazione",
+          "minOrder": "200 Chilogrammi"
         }
       },
       "m-tea": {
-        "name": "Tè alla Moringa",
-        "desc": "Foglie di moringa tagliate di prima qualità mescolate con erbe aromatiche per creare un infuso di benessere quotidiano altamente antiossidante e privo di caffeina.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Tè e Tisana alla Moringa",
+        "desc": "Foglie di moringa essiccate scelte, tagliate con precisione per la preparazione di un infuso d'erbe rigenerante, salutare e altamente digeribile.",
+        "details": {
+          "applications": "• Miscele di tisane alle erbe\n• Bevande per il benessere\n• Bustine da tè\n• Tè sfuso\n• Bevande funzionali"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Fattorie biologiche Latur, India",
-          "packaging": "Bustine di tè con filtro personalizzate in barattoli compositi",
-          "purity": "Certificato biologico USDA e APEDA",
-          "grade": "AAA+ Raw Leaf / Concentrated Standard",
-          "minOrder": "200 chilogrammi"
+          "origin": "India",
+          "availableForms": ["Foglie sfuse", "Taglio fine", "Taglio per bustine da tè"],
+          "packaging": "Confezioni retail, bustine da tè & sacchi industriali",
+          "purity": "100% pura moringa",
+          "grade": "Grado Alimentare / Qualità da Esportazione",
+          "minOrder": "200 Chilogrammi"
         }
       },
-      "m-extract": {
-        "name": "Estratto di Moringa",
-        "desc": "Estratto di foglie di moringa bioattivo ad alta potenza standardizzato per i rapporti di flavonoidi totali e saponina, per uso clinico.",
-        "pricing": "Contatta l'ufficio commerciale",
+      "m-seed-powder": {
+        "name": "Polvere di Semi di Moringa",
+        "desc": "Polvere finemente macinata da semi di moringa purificati per formulazioni nutraceutiche avanzate, cosmesi e usi industriali speciali.",
+        "details": {
+          "applications": "• Formulazioni nutraceutiche\n• Alimenti funzionali\n• Ricerca & ingredienti speciali\n• Preparati fitoterapici"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Fattorie biologiche Latur, India",
-          "packaging": "Contenitori in HDPE per uso alimentare",
-          "purity": "Certificato biologico USDA e APEDA",
-          "grade": "AAA+ Raw Leaf / Concentrated Standard",
-          "minOrder": "200 chilogrammi"
+          "origin": "India",
+          "availableForms": ["Polvere fine", "Specifiche su richiesta"],
+          "packaging": "1 kg, 5 kg, 10 kg & 25 kg",
+          "purity": "100% pura moringa",
+          "grade": "Grado Alimentare / Industriale a seconda della destinazione",
+          "minOrder": "200 Chilogrammi"
         }
       },
+      "m-seeds": {
+        "name": "Semi di Moringa",
+        "desc": "Semi di moringa indiani selezionati e puliti, ideali per semina agricola, estrazione di olio pregiato e lavorazioni nutraceutiche.",
+        "pricing": "Contatta Desk Commerciale",
+        "spec": {
+          "origin": "India",
+          "availableForms": ["Semi interi", "Semi puliti & selezionati"],
+          "packaging": "1 kg, 5 kg, 10 kg, 25 kg & grandi imballaggi",
+          "purity": "100% pura moringa",
+          "grade": "Qualità da Esportazione",
+          "minOrder": "200 Chilogrammi"
+        }
+      },
+      "m-seed-oil": {
+        "name": "Olio di Semi di Moringa (Olio di Ben)",
+        "desc": "Pregiato olio spremuto a freddo estratto da semi di moringa, particolarmente rinomato nella cosmesi d'élite, nei trattamenti anti-età e per la cura dei capelli.",
+        "details": {
+          "applications": "• Cosmesi\n• Formulazioni per la cura della pelle\n• Prodotti tricologici e per capelli\n• Trattamenti corpo\n• Miscele di oli naturali"
+        },
+        "pricing": "Contatta Desk Commerciale",
+        "spec": {
+          "origin": "India",
+          "availableForms": ["Olio filtrato", "Gradi raffinati secondo specifica"],
+          "packaging": "100 ml, 250 ml, 500 ml, 1 L, 5 L & fusti industriali",
+          "purity": "100% puro olio di moringa",
+          "grade": "Grado Cosmetico / Industriale",
+          "minOrder": "200 Chilogrammi"
+        }
+      },
+      "m-leaf-extract": {
+        "name": "Estratto di Foglie di Moringa",
+        "desc": "Estratto altamente concentrato da foglie di moringa con tenore standardizzato di bioflavonoidi per integratori dietetici e prodotti farmaceutici.",
+        "details": {
+          "applications": "• Nutraceutica\n• Integratori alimentari\n• Alimenti funzionali\n• Formulazioni erboristiche\n• Bevande"
+        },
+        "pricing": "Contatta Desk Commerciale",
+        "spec": {
+          "origin": "India",
+          "availableForms": ["Estratto in polvere", "Estratti standardizzati"],
+          "packaging": "1 kg, 5 kg, 10 kg & 25 kg",
+          "purity": "100% pura moringa",
+          "grade": "Grado Alimentare / Nutraceutico",
+          "minOrder": "200 Chilogrammi"
+        }
+      },
+      "m-capsules": {
+        "name": "Capsule & Compresse di Moringa",
+        "desc": "Integratori alimentari a base di moringa pronti all'uso, formulati secondo rigorosi standard normativi per marchi privati e distributori del benessere.",
+        "details": {
+          "applications": "• Integratori alimentari\n• Prodotti per il benessere\n• Linee a marchio privato (Private Label)"
+        },
+        "pricing": "Contatta Desk Commerciale",
+        "spec": {
+          "origin": "India",
+          "availableForms": ["Capsule", "Compresse"],
+          "packaging": "Flaconi, barattoli, blister, imballaggi secondari",
+          "purity": "100% pura moringa",
+          "grade": "Grado Integratore Alimentare",
+          "minOrder": "100 Chilogrammi"
+        }
+      },
+
+      /* ==================== 5. SEMI COMMESTIBILI & OLEOSI ==================== */
       "sd-flax": {
-        "name": "Semi di lino",
-        "desc": "Semi di lino biologici marrone scuro carichi di acidi grassi Omega-3, lavorati con selezionatori ottici avanzati per garantirne la purezza.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Semi di Lino",
+        "desc": "Semi di lino (Linum usitatissimum), ricchi di acidi grassi Omega-3 (ALA), fibre solubili, proteine e minerali. Ideali per panifici, muesli ed estrazione di olio spremuto a freddo.",
+        "details": {
+          "applications": "• Panificazione & pasticceria\n• Cereali per la colazione & granola\n• Alimenti salutari & integratori\n• Frullati & bevande funzionali\n• Estrazione di olio di lino spremuto a freddo\n• Mangimi zootecnici & avicoli\n• Industria alimentare"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Zone aride del Gujarat, India",
-          "packaging": "Sacchi di carta Kraft multistrato (25 kg)",
-          "purity": "99,9% pulito a macchina/pulito con sortex",
-          "grade": "Semi audaci di grado AAA per l'esportazione",
-          "minOrder": "500 chilogrammi"
+          "origin": "India",
+          "availableForms": ["Semi di lino interi", "Semi di lino bruni", "Semi di lino dorati", "Farina di lino", "Olio di lino spremuto a freddo"],
+          "packaging": "Sacchi in PP da 25 kg • Sacchi in PP da 50 kg • Sacchi in HDPE • Sacchi di carta • Big Bag (500–1000 kg) • Imballaggi per l'export",
+          "purity": "• 99% – 99,99% • Umidità: Max 8%",
+          "grade": "Puliti a macchina • Selezionati Sortex • Qualità da Esportazione",
+          "minOrder": "500 Chilogrammi"
         }
       },
       "sd-pumpkin": {
-        "name": "Semi di zucca",
-        "desc": "Semi di zucca premium pronti per l'esportazione accuratamente puliti e classificati per semi dietetici, cereali ed estrazione di olio industriale.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Semi di Zucca",
+        "desc": "Nutrienti semi di zucca commestibili (pepite) ricchi di zinco, magnesio, grassi sani e proteine vegetali, eccellenti come snack o ingredienti gastronomici.",
+        "details": {
+          "applications": "• Snack salutari\n• Panificazione & pasticceria\n• Cereali per la colazione & muesli\n• Barrette & mix di frutta secca\n• Integratori dietetici\n• Guarnizione per insalate\n• Estrazione di olio\n• Industria alimentare",
+          "keyFeatures": "• Ricchi di proteine & acidi grassi insaturi\n• Straordinaria fonte naturale di zinco & magnesio\n• Elevata purezza e calibratura omogenea\n• Lavorazione igienica controllata\n• Standard internazionali di esportazione\n• Grandi forniture con imballaggi flessibili"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Zone aride del Gujarat, India",
-          "packaging": "Sacchi di carta Kraft multistrato (25 kg)",
-          "purity": "99,9% pulito a macchina/pulito con sortex",
-          "grade": "Semi audaci di grado AAA per l'esportazione",
-          "minOrder": "500 chilogrammi"
+          "origin": "India",
+          "availableForms": ["Semi di zucca interi", "Semi sgusciati", "Semi di zucca crudi", "Semi di zucca tostati"],
+          "packaging": "Sacchetti per alimenti da 10 kg • Sacchi in PP da 25 kg • Big Bag (500–1000 kg) • Private Label",
+          "purity": "• 99% – 99,99% • Umidità: Max 8%",
+          "grade": "Puliti a macchina • Selezionati Sortex • Qualità da Esportazione",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "sd-sesame": {
-        "name": "Semi di sesamo",
-        "desc": "Semi di sesamo croccanti e decorticati bianchi, classificati Auto-Sortex, che vantano un alto contenuto di olio e nocciola per le importazioni globali di prodotti da forno.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Semi di Sesamo",
+        "desc": "Semi di sesamo selezionati ad alto tenore di olio, ricchi di calcio, ferro e antiossidanti per tahina, panetteria, halva ed estrazione di olio alimentare.",
+        "details": {
+          "applications": "• Panificazione & confetteria\n• Tahina & pasta di sesamo\n• Estrazione di oli alimentari\n• Snack & barrette energetiche\n• Cereali per la colazione & granola\n• Condimenti & guarnizioni\n• Alimenti salutari & nutraceutica"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Zone aride del Gujarat, India",
-          "packaging": "Sacchi di carta Kraft multistrato (25 kg)",
-          "purity": "99,9% pulito a macchina/pulito con sortex",
-          "grade": "Sortex scafo autopulente premium",
-          "minOrder": "500 chilogrammi"
+          "origin": "India",
+          "availableForms": ["Sesamo bianco naturale", "Sesamo bianco decorticato", "Sesamo nero", "Sesamo bruno", "Sesamo tostato", "Olio di sesamo"],
+          "packaging": "Sacchi da 10 kg • Sacchi in PP da 25 kg • Sacchi in PP da 50 kg • Sacchi in carta kraft • Big Bag (500–1000 kg)",
+          "purity": "• 99% – 99,99% • Umidità: Max 8% • Impurità: Max 1%",
+          "grade": "Puliti a macchina • Selezionati Sortex • Qualità da Esportazione",
+          "minOrder": "500 Chilogrammi"
         }
       },
       "sd-sunflower": {
-        "name": "Semi di girasole",
-        "desc": "Semi di girasole premium pronti per l'esportazione accuratamente puliti e classificati per semi dietetici, cereali ed estrazione di olio industriale.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Semi di Girasole",
+        "desc": "Semi di girasole commestibili di prima scelta dal gusto dolce di nocciola, ricchi di vitamina E, grassi insaturi e proteine per forni e snack.",
+        "details": {
+          "applications": "• Snack salutari\n• Panificazione & pasticceria\n• Cereali per la colazione & muesli\n• Mix di frutta secca & barrette\n• Insalate & guarnizioni\n• Estrazione di olio da tavola\n• Mangimi zootecnici & per uccelli",
+          "keyFeatures": "• Ricchi di vitamina E & grassi buoni\n• Alto contenuto proteico e di fibre\n• Dimensione uniforme e qualità costante\n• Lavorati igienicamente\n• Qualità da esportazione\n• Disponibilità all'ingrosso"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Zone aride del Gujarat, India",
-          "packaging": "Sacchi di carta Kraft multistrato (25 kg)",
-          "purity": "99,9% pulito a macchina/pulito con sortex",
-          "grade": "Semi audaci di grado AAA per l'esportazione",
-          "minOrder": "500 chilogrammi"
+          "origin": "India",
+          "availableForms": ["Semi di girasole interi con guscio", "Semi di girasole decorticati", "Crudi", "Tostati", "Salati", "Olio di girasole"],
+          "packaging": "Sacchi da 10 kg • Sacchi in PP da 25 kg • Sacchi da 50 kg • Sacchi in carta kraft • Big Bag",
+          "purity": "• 99% – 99,99% • Umidità: Max 8% • Impurità: Max 1%",
+          "grade": "Puliti a macchina • Selezionati Sortex • Qualità da Esportazione",
+          "minOrder": "500 Chilogrammi"
         }
       },
       "sd-chia": {
         "name": "Semi di Chia",
-        "desc": "Semi di chia bianchi e neri biologici ad alto rigonfiamento, selezionati per rimuovere tutte le sostanze vegetali estranee, ricchi di fibre di mucillagine.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "desc": "I semi di chia (Salvia hispanica) sono autentici concentrati di nutrienti, ricchi di acidi grassi Omega-3 vegetali, fibre solubili e proteine per budini, bevande e muesli.",
+        "details": {
+          "applications": "• Cibi salutari & superfood\n• Smoothie & bevande funzionali\n• Panificazione & pasticceria\n• Cereali da colazione & granola\n• Barrette energetiche & snack\n• Budini & dessert\n• Integratori dietetici",
+          "keyFeatures": "• Ricchi di acidi grassi Omega-3\n• Eccellente fonte di fibre e proteine\n• Alto contenuto di calcio e magnesio\n• Naturalmente senza glutine\n• Lavorazione igienica\n• Conforme agli standard di export"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Madhya Pradesh, India",
-          "packaging": "Sacchi di carta Kraft multistrato (25 kg)",
-          "purity": "99,9% pulito a macchina/pulito con sortex",
-          "grade": "Semi audaci di grado AAA per l'esportazione",
-          "minOrder": "500 chilogrammi"
+          "origin": "India",
+          "availableForms": ["Semi di chia neri", "Semi di chia bianchi", "Semi di chia biologici", "Farina di semi di chia", "Olio di chia"],
+          "packaging": "Sacchi da 10 kg • Sacchi in PP da 25 kg • Sacchi in HDPE • Sacchi in carta kraft • Big Bag",
+          "purity": "• 99% – 99,99% • Umidità: Max 8% • Impurità: Max 1%",
+          "grade": "Puliti a macchina • Selezionati Sortex • Qualità da Esportazione",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "sd-watermelon": {
-        "name": "Semi di anguria",
-        "desc": "Semi di anguria premium pronti per l'esportazione accuratamente puliti e classificati per semi dietetici, cereali ed estrazione di olio industriale.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Semi di Anguria (Magaz)",
+        "desc": "Semi di anguria commestibili tradizionali (Magaz), decorticati o con guscio, ricchi di magnesio e proteine per dolci tradizionali indiani e snack salati.",
+        "details": {
+          "applications": "• Snack salutari e sfiziosi\n• Panificazione & pasticceria\n• Mix di frutta secca & barrette\n• Cereali per la colazione\n• Guarnizione per insalate\n• Dolci tradizionali & confetteria\n• Integratori nutrizionali"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Zone aride del Gujarat, India",
-          "packaging": "Sacchi di carta Kraft multistrato (25 kg)",
-          "purity": "99,9% pulito a macchina/pulito con sortex",
-          "grade": "Semi audaci di grado AAA per l'esportazione",
-          "minOrder": "500 chilogrammi"
+          "origin": "India",
+          "availableForms": ["Semi interi con guscio", "Semi di melone decorticati (Magaz)", "Crudi", "Tostati", "Salati", "Olio di semi di melone"],
+          "packaging": "Sacchi da 10 kg • Sacchi in PP da 25 kg • Sacchi da 50 kg • Sacchi in carta kraft • Big Bag",
+          "purity": "• 99% – 99,99% • Umidità: Max 8% • Impurità: Max 1%",
+          "grade": "Puliti a macchina • Selezionati Sortex • Qualità da Esportazione",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "sd-basil": {
-        "name": "Semi di basilico",
-        "desc": "Semi di basilico premium pronti per l'esportazione accuratamente puliti e classificati per semi dietetici, cereali ed estrazione di olio industriale.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Semi di Basilico (Sabja)",
+        "desc": "Semi di basilico dolce (Sabja Seeds) ad alto potere gelatinizzante e rinfrescante naturale, ricchi di fibre solubili e ferro per Falooda, bevande e budini.",
+        "details": {
+          "applications": "• Bevande rinfrescanti & funzionali\n• Falooda & dolci tradizionali\n• Smoothie & bevande detox\n• Guarnizioni per gelati & yogurt\n• Panificazione & pasticceria\n• Integratori alimentari\n• Prodotti per il controllo del peso"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Zone aride del Gujarat, India",
-          "packaging": "Sacchi di carta Kraft multistrato (25 kg)",
-          "purity": "99,9% pulito a macchina/pulito con sortex",
-          "grade": "Semi audaci di grado AAA per l'esportazione",
-          "minOrder": "500 chilogrammi"
+          "origin": "India",
+          "availableForms": ["Semi di basilico interi (Sabja)", "Semi di basilico dolce neri", "Puliti a macchina", "Selezionati Sortex", "Qualità biologica", "Polvere di semi di basilico"],
+          "packaging": "Sacchi da 10 kg • Sacchi in PP da 25 kg • Sacchi da 50 kg • Sacchi in carta kraft • Big Bag",
+          "purity": "• 99% – 99,99% • Umidità: Max 8% • Impurità: Max 1%",
+          "grade": "Puliti a macchina • Selezionati Sortex • Qualità da Esportazione",
+          "minOrder": "100 Chilogrammi"
         }
       },
+      /* ==================== 6. VERDURE DISIDRATATE ==================== */
       "dv-onion": {
-        "name": "Dehydrated Onion",
-        "desc": "Premium-quality dehydrated onion processed from fresh, carefully selected onions. Dehydration helps retain the natural onion flavour and aroma while providing longer shelf life and easy storage.\n\nApplications:\n• Used extensively in food processing, instant foods, soups, sauces, gravies, seasoning blends, snacks, ready-to-eat meals, spice mixes, hotels, restaurants and industrial food manufacturing.\n\nAvailable Forms:\n• Dehydrated Onion Flakes\n• Dehydrated Onion Chopped\n• Dehydrated Onion Minced\n• Dehydrated Onion Granules\n• Dehydrated Onion Powder",
-        "pricing": "Contact Trade Desk",
+        "name": "Cipolle Disidratate",
+        "desc": "Ottenute da cipolle fresche e accuratamente selezionate. Il processo di disidratazione preserva l'aroma pungente naturale e garantisce una lunga conservazione senza refrigerazione.",
+        "details": {
+          "applications": "• Ampio utilizzo in piatti pronti, zuppe liofilizzate, salse, miscele di spezie, snack, ristorazione collettiva e trasformazione alimentare industriale."
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "India – sourced from selected onion-growing regions",
-          "packaging": "5 kg, 10 kg, 20 kg and 25 kg food-grade packaging or customized bulk packaging with inner liner for moisture protection",
-          "purity": "100% Pure Onion • Retains natural flavour & aroma",
-          "grade": "Food-grade, Export Quality • Customized cuts & specifications available",
-          "minOrder": "500 Kilograms"
+          "origin": "India – dalle principali zone vocate per la cipolla",
+          "availableForms": ["Fiocchi di cipolla", "Cipolla tritata", "Cipolla sminuzzata (Minced)", "Granuli di cipolla", "Polvere di cipolla"],
+          "packaging": "Sacchi o cartoni per alimenti da 5 kg, 10 kg, 20 kg e 25 kg con liner interno barriera contro l'umidità",
+          "purity": "100% pura cipolla • Mantiene aroma naturale & sapore",
+          "grade": "Qualità Alimentare da Esportazione • Tagli personalizzati",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "dv-garlic": {
-        "name": "Dehydrated Garlic",
-        "desc": "Dehydrated Garlic is produced from fresh, carefully selected garlic cloves that are cleaned, sliced, dried, and processed under hygienic conditions. It retains the characteristic aroma, flavor, and nutritional benefits of fresh garlic while offering a longer shelf life and convenient storage.\n\nApplications:\n• Food Processing Industry\n• Seasoning & Spice Blends\n• Ready-to-Eat & Ready-to-Cook Foods\n• Soups & Sauces\n• Snacks & Namkeen\n• Instant Noodles & Pasta\n• Meat & Poultry Products\n• Pickles & Marinades\n• Restaurant & Catering Services\n\nAvailable Forms:\n• Garlic Flakes\n• Garlic Minced\n• Garlic Granules\n• Garlic Powder\n• Garlic Chopped\n• Garlic Kibbled",
-        "pricing": "Contact Trade Desk",
+        "name": "Aglio Disidratato",
+        "desc": "Prodotto con spicchi d'aglio puliti, affettati ed essiccati delicatamente. Conserva il sapore intenso e la freschezza caratteristica con una lunga stabilità a magazzino.",
+        "details": {
+          "applications": "• Industria alimentare\n• Condimenti & miscele di spezie\n• Piatti pronti & preparati veloci\n• Zuppe & salse\n• Snack & prodotti da forno salati\n• Noodle istantanei & pasta secca\n• Preparazioni di carne e pollame\n• Marinature & conserve\n• Ristorazione & catering"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "India (Sourced from Gujarat, Madhya Pradesh, and Rajasthan)",
-          "packaging": "10 kg Food Grade Poly Bags • 20 kg Corrugated Boxes • 25 kg HDPE Bags • 25 kg Paper Bags with Inner Liner • Private Label & Bulk Packaging Available",
-          "purity": "100% Pure Garlic • Hygienically Processed",
-          "grade": "Premium Export Grade • A Grade • Standard Grade • Customized Specifications Available",
-          "minOrder": "500 Kilograms"
+          "origin": "India (Gujarat, Madhya Pradesh & Rajasthan)",
+          "availableForms": ["Fiocchi d'aglio", "Aglio tritato (Minced)", "Granuli d'aglio", "Polvere d'aglio", "Aglio spezzato (Kibbled)"],
+          "packaging": "Sacchetti in polietilene da 10 kg • Scatole in cartone ondulato da 20 kg • Sacchi in HDPE/carta da 25 kg con liner • Private label",
+          "purity": "100% puro aglio • Lavorazione igienica",
+          "grade": "Qualità Premium Export • Grado A • Specifiche standard",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "dv-ginger": {
-        "name": "Dehydrated Ginger",
-        "desc": "Premium-quality dehydrated ginger prepared from carefully selected fresh ginger. It is hygienically processed and dried to preserve its natural aroma, flavour, colour, and functional properties. Suitable for food manufacturers, spice blenders, seasoning companies, and export markets.\n\nApplications:\n• Spice blends and masala manufacturing\n• Ginger tea and instant beverages\n• Soups, sauces & gravies\n• Bakery & confectionery products\n• Ready-to-eat and ready-to-cook foods\n• Seasonings and snack applications\n• Herbal and wellness formulations\n• Food processing & industrial applications\n\nAvailable Forms:\n• Ginger Powder\n• Ginger Flakes\n• Ginger Granules\n• Ginger Slices\n• Ginger Chopped/Cut",
-        "pricing": "Contact Trade Desk",
+        "name": "Zenzero Disidratato",
+        "desc": "Zenzero delicatamente disidratato con piccantezza avvolgente e pieno aroma, perfetto per miscele di spezie, panetteria, infusi e piatti pronti.",
+        "details": {
+          "applications": "• Miscele di spezie & Masala\n• Tè allo zenzero & bevande calde\n• Zuppe, salse & curry\n• Pasticceria & panificazione\n• Piatti pronti & cibi istantanei\n• Snack salati & insaporitori\n• Formulazioni erboristiche & benessere\n• Trasformazione alimentare industriale"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "India — sourced from selected ginger-growing regions and processed under hygienic conditions",
-          "packaging": "1 kg, 5 kg, 10 kg, 20 kg, 25 kg • Customized private-label packaging available",
-          "purity": "Uniform colour, aroma & flavour • Low-moisture dehydrated product",
-          "grade": "Premium Export Grade • Food Grade • Lab testing and export documentation available on request",
-          "minOrder": "500 Kilograms"
+          "origin": "India – da fonti selezionate con lavorazione igienica",
+          "availableForms": ["Polvere di zenzero", "Fiocchi di zenzero", "Granuli di zenzero", "Fette di zenzero", "Zenzero sminuzzato"],
+          "packaging": "1 kg, 5 kg, 10 kg, 20 kg, 25 kg • Confezionamento per marchi privati",
+          "purity": "Colore uniforme & sapore intenso • Bassa umidità residua",
+          "grade": "Qualità Premium Export • Grado Alimentare • Documentazione analitica su richiesta",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "dv-tomato": {
-        "name": "Dehydrated Tomato",
-        "desc": "Premium-quality tomatoes carefully selected, washed, sliced, and dehydrated under controlled conditions to retain their natural colour, flavour, aroma, and nutritional value.\n\nApplications:\n• Used in soups, sauces, gravies, instant foods, pizza toppings, pasta, seasoning blends, ready-to-eat meals, snacks, spice mixes, and food-processing applications.\n\nAvailable Forms:\n• Tomato Flakes\n• Tomato Slices\n• Tomato Granules\n• Tomato Powder\n• Tomato Chunks\n\nShelf Life & Storage:\n• Shelf Life: Typically 12–18 months when stored in a cool, dry place in sealed packaging.\n• Storage: Store in a cool, dry place away from direct sunlight and moisture.",
-        "pricing": "Contact Trade Desk",
+        "name": "Pomodori Disidratati",
+        "desc": "Pomodori maturati al sole, lavati, affettati e delicatamente essiccati per salvaguardare il colore brillante, la sapidità umami e il patrimonio nutrizionale.",
+        "details": {
+          "applications": "• Zuppe, salse, condimenti per pizza, pasta, insaporitori, pasti pronti, snack e produzioni alimentari industriali.",
+          "shelfLifeStorage": "• Durata: Tipicamente 12–18 mesi se conservati in luogo fresco e asciutto nella confezione sigillata originale.\n• Conservazione: Mantenere in luogo fresco, asciutto e al riparo dalla luce solare diretta."
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
           "origin": "India",
-          "packaging": "10 kg / 20 kg / 25 kg bulk food-grade bags or cartons with inner liner • Customized packaging available",
-          "purity": "100% Pure Tomato • Retains natural colour, flavour, aroma & nutrition",
-          "grade": "Food Grade / Export Grade (Customized specifications available as per buyer requirement)",
-          "minOrder": "500 Kilograms"
+          "availableForms": ["Fiocchi di pomodoro", "Fette di pomodoro", "Granuli di pomodoro", "Polvere di pomodoro", "Pezzi di pomodoro (Chunks)"],
+          "packaging": "Sacchi industriali o cartoni da 10 kg / 20 kg / 25 kg con liner interno • Imballaggi personalizzati",
+          "purity": "100% puro pomodoro • Preserva colore naturale & sapore pieno",
+          "grade": "Grado Alimentare / Qualità da Esportazione",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "dv-carrot": {
-        "name": "Dehydrated Carrot",
-        "desc": "Dehydrated Carrot is prepared from fresh, carefully selected carrots that are washed, sorted, cut, and gently dehydrated to reduce moisture while preserving their natural color, flavor, and nutritional properties. It offers convenient storage, longer shelf life, and consistent quality for food processing and culinary applications.\n\nApplications:\n• Soups, sauces & gravies\n• Ready-to-eat and instant foods\n• Seasoning & spice blends\n• Noodles, pasta & instant meals\n• Snacks and savory products\n• Bakery & savory bakery products\n• Baby food and nutritional mixes\n• Food-service and industrial food processing\n\nAvailable Forms:\n• Carrot Flakes\n• Carrot Granules\n• Carrot Powder\n• Carrot Slices\n• Carrot Dices",
-        "pricing": "Contact Trade Desk",
+        "name": "Carote Disidratate",
+        "desc": "Carote accuratamente essiccate dal colore arancione brillante, dolcezza naturale e ricchezza di beta-carotene per zuppe, noodle istantanei e omogeneizzati.",
+        "details": {
+          "applications": "• Zuppe, salse & stufati\n• Piatti pronti & cibi istantanei\n• Miscele di condimenti & verdure secche\n• Noodle & pasta\n• Snack salati\n• Prodotti da forno\n• Alimenti per l'infanzia & mix nutrizionali\n• Ristorazione professionale & grande industria"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
           "origin": "India",
-          "packaging": "100 g, 250 g, 500 g, 1 kg, 5 kg, 10 kg, 20–25 kg bulk packaging • Customized export packaging available",
-          "purity": "Gently Dehydrated • Preserves Natural Color & Flavor",
-          "grade": "Premium Food Grade • Standard Food Grade • Industrial Food Grade • Customized specifications available",
-          "minOrder": "500 Kilograms"
+          "availableForms": ["Fiocchi di carota", "Granuli di carota", "Polvere di carota", "Rondelle di carota", "Cubetti di carota (Dices)"],
+          "packaging": "Confezioni da 100 g a 25 kg • Imballaggi per esportazione su specifica",
+          "purity": "Disidratata con cura • Conserva colore naturale & sapore",
+          "grade": "Qualità Alimentare Premium • Grado Industriale",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "dv-beetroot": {
-        "name": "Dehydrated Beetroot",
-        "desc": "Dehydrated Beetroot is prepared from fresh, carefully selected beetroot that is cleaned, sliced, and dehydrated under controlled conditions to reduce moisture while preserving its natural colour, flavour, aroma, and nutritional properties. It offers a convenient, shelf-stable alternative to fresh beetroot.\n\nApplications:\n• Food & beverage manufacturing\n• Soups, sauces & gravies\n• Bakery & confectionery products\n• Smoothies, juices & health drinks\n• Seasoning and spice blends\n• Natural food colouring\n• Instant food preparations\n• Snack and ready-to-eat products\n• Nutraceutical and functional food applications\n\nAvailable Forms:\n• Beetroot Flakes\n• Beetroot Powder\n• Beetroot Granules\n• Beetroot Slices\n• Beetroot Dice",
-        "pricing": "Contact Trade Desk",
+        "name": "Barbabietola Disidratata",
+        "desc": "Fette, cubetti e fiocchi di barbabietola lavata e disidratata con cura, ideale come ingrediente vegetale nutriente o colorante naturale per alimenti.",
+        "details": {
+          "applications": "• Produzione alimentare & bevande\n• Zuppe, salse & vellutate\n• Prodotti da forno & pasticceria\n• Frullati & bevande salutari\n• Miscele di spezie & coloranti naturali\n• Colorazione pulita degli alimenti\n• Piatti istantanei\n• Snack & cibi funzionali"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "India — sourced from selected beetroot-growing regions and processed under controlled hygienic conditions",
-          "packaging": "100 g, 250 g, 500 g, 1 kg, 5 kg, 10 kg, 20 kg, 25 kg • Bulk export packaging: Food-grade inner liner with PP/HDPE outer",
-          "purity": "Controlled Hygienic Processing • Retains Natural Colour & Aroma",
-          "grade": "Food Grade • Export Grade • Premium Grade available on request • Custom specifications available",
-          "minOrder": "500 Kilograms"
+          "origin": "India – lavorata in condizioni igieniche controllate",
+          "availableForms": ["Fiocchi di barbabietola", "Polvere di barbabietola", "Granuli", "Fette", "Cubetti"],
+          "packaging": "Da 100 g a 25 kg • Imballaggio export all'ingrosso: liner per uso alimentare e sacco esterno in PP/HDPE",
+          "purity": "Lavorazione igienica controllata • Mantiene colore & aroma",
+          "grade": "Grado Alimentare • Qualità Export • Gradi premium su richiesta",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "dv-spinach": {
-        "name": "Dehydrated Spinach",
-        "desc": "Dehydrated Spinach is fresh spinach that is carefully washed, sorted, processed, and dehydrated to remove moisture while preserving its characteristic green colour, flavour, aroma, and nutritional value. It offers a convenient, shelf-stable alternative to fresh spinach and is suitable for food manufacturing and commercial applications.\n\nAvailable Forms & Applications:\n• Spinach Flakes\n• Spinach Granules\n• Spinach Powder\n• Spinach Chopped\n• Spinach Crushed\n\nStorage:\n• Store in a cool, dry place away from direct sunlight and moisture.",
-        "pricing": "Contact Trade Desk",
+        "name": "Spinaci Disidratati",
+        "desc": "Foglie di spinaci freschi accuratamente lavate ed essiccate per salvaguardare il colore verde vivo, il sapore erbaceo e le virtù nutrizionali.",
+        "details": {
+          "applications": "• Fiocchi di spinacio\n• Granuli di spinacio\n• Polvere di spinacio\n• Spinaci tritati grossolanamente\n• Spinaci spezzati",
+          "storage": "• Conservare in luogo fresco e asciutto, lontano da umidità e luce solare diretta."
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "India — sourced from selected spinach-growing regions and processed under controlled hygienic conditions",
-          "packaging": "100 g, 250 g, 500 g, 1 kg, 5 kg, 10 kg, 20 kg, 25 kg • Custom bulk packaging as per buyer requirement",
-          "purity": "Characteristic Green Colour & Natural Flavor Preserved",
-          "grade": "Food Grade • Export Grade • Industrial/Commercial Grade • Customized specifications available",
-          "minOrder": "500 Kilograms"
+          "origin": "India",
+          "availableForms": ["Fiocchi di spinacio", "Granuli di spinacio", "Polvere di spinacio", "Spinaci tritati", "Spinaci spezzati"],
+          "packaging": "Da 100 g a 25 kg • Imballaggi industriali personalizzati",
+          "purity": "Colore verde caratteristico & aroma naturale preservati",
+          "grade": "Grado Alimentare • Qualità Export • Grado Industriale",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "dv-cabbage": {
-        "name": "Dehydrated Cabbage",
-        "desc": "Dehydrated Cabbage is made from fresh, quality cabbage that is carefully cleaned, cut, and dehydrated to remove moisture while preserving its natural flavour, colour, and nutritional properties. It offers longer shelf life, easy storage, and convenient usage without refrigeration.\n\nApplications:\n• Instant soups & soup mixes\n• Noodles, pasta & ready-to-eat meals\n• Pickles and chutneys\n• Spice & seasoning blends\n• Snack seasonings\n• Sauces, gravies & curry mixes\n• Instant food products\n• Bakery & savoury products\n• Food-service and industrial food processing\n\nAvailable Forms:\n• Flakes\n• Granules\n• Powder\n• Slices\n• Dices\n\nStorage:\n• Store in a cool, dry place away from direct sunlight and moisture.",
-        "pricing": "Contact Trade Desk",
+        "name": "Cavolo Disidratato",
+        "desc": "Cavolo bianco tagliato pulito ed essiccato per minestre istantanee, preparazioni per noodle, miscele di verdure e cucine industriali.",
+        "details": {
+          "applications": "• Zuppe istantanee & buste liofilizzate\n• Noodle, pasta & piatti pronti\n• Chutney & sottaceti\n• Miscele di verdure & condimenti\n• Insaporitori per snack\n• Salse & preparazioni al curry\n• Pasticceria salata & ripieni\n• Ristorazione collettiva & industria conserviera"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "India – sourced from selected cabbage-growing regions and processed under controlled hygienic conditions",
-          "packaging": "5 kg, 10 kg, 20 kg, 25 kg, 50 kg • Customized packaging available on request",
-          "purity": "Cleaned, Cut & Dehydrated • Preserves Natural Flavour & Colour",
-          "grade": "Food Grade • Export Grade • Premium Grade • Industrial / Bulk Grade • Customized specifications available",
-          "minOrder": "500 Kilograms"
+          "origin": "India",
+          "availableForms": ["Fiocchi", "Granuli", "Polvere", "Strisce/Fette", "Cubetti"],
+          "packaging": "5 kg, 10 kg, 20 kg, 25 kg, 50 kg • Imballaggi personalizzati",
+          "purity": "Pulito, tagliato ed essiccato • Gusto naturale preservato",
+          "grade": "Grado Alimentare • Qualità Export • Forniture all'Ingrosso",
+          "minOrder": "100 Chilogrammi"
         }
       },
+
+      /* ==================== 7. FRUTTA DISIDRATATA ==================== */
       "df-banana": {
-        "name": "Fette di banane",
-        "desc": "Rondelle di banana Sweet Cavendish disidratate naturalmente senza conservanti chimici, perfette per mix snack biologici.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Fette di Banana",
+        "desc": "Fette di banana essiccata da frutti maturi, croccanti o morbide, ricche di dolcezza naturale per muesli, barrette e snack sani.",
+        "details": {
+          "applications": "• Cereali per la colazione\n• Granola & muesli\n• Mix di frutta secca & barrette\n• Pasticceria\n• Confetteria\n• Snack sfiziosi\n• Frullati\n• Dessert\n• Alimenti per bambini\n• Industria alimentare"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Altopiani di Wayanad, India",
-          "packaging": "Sacchi in polietilene sottovuoto in cartoni master (10kg)",
-          "purity": "Senza zuccheri aggiunti, solfiti o coloranti",
-          "grade": "Fette premium a taglio lungo",
-          "minOrder": "500 chilogrammi"
+          "origin": "India",
+          "availableForms": ["Fette", "Chips", "Cubetti", "Pezzi", "Fiocchi", "Polvere"],
+          "packaging": "Da 100 g a 25 kg • Imballaggi all'ingrosso su misura",
+          "purity": "Senza zuccheri aggiunti, senza solfiti, senza coloranti",
+          "grade": "Grado Alimentare • Qualità Export • Grado Industriale",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "df-mango": {
-        "name": "Fette Di Mango",
-        "desc": "Strisce di mango Alphonso e Kesar affettate a mano e essiccate all'aria per conservare la dolce fragranza tropicale e la consistenza morbida e gommosa.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Strisce di Mango",
+        "desc": "Manghi maturati al sole tagliati in gustose strisce e delicatamente essiccati, con pieno sapore tropicale e ottima consistenza al morso.",
+        "details": {
+          "applications": "• Snack\n• Mix di frutta secca\n• Cereali\n• Prodotti da forno\n• Confetteria\n• Dessert\n• Frullati\n• Preparazioni di frutta\n• Industria alimentare"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Frutteti di Ratnagiri, India",
-          "packaging": "Sacchi in polietilene sottovuoto in cartoni master (10kg)",
-          "purity": "Senza zuccheri aggiunti, solfiti o coloranti",
-          "grade": "Fette premium a taglio lungo",
-          "minOrder": "500 chilogrammi"
+          "origin": "India",
+          "availableForms": ["Fiocchi", "Pezzi", "Polvere", "Strisce/Fette", "Cubetti", "Chunks"],
+          "packaging": "Da 100 g a 25 kg • Confezioni grandi",
+          "purity": "Senza zuccheri aggiunti, senza solfiti, senza coloranti",
+          "grade": "Grado Alimentare • Qualità Export • Grado Industriale",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "df-pineapple": {
-        "name": "Fette Di Ananas",
-        "desc": "Fette disidratate premium di ananas biologico maturato al sole, strutturate per sacchetti di alimenti gourmet e additivi per cereali.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Fette di Ananas",
+        "desc": "Pezzi di ananas essiccato agro-dolci da frutti tropicali maturi, aromatici e gustosi per prodotti da forno, muesli e snack.",
+        "details": {
+          "applications": "• Pasticceria\n• Confetteria\n• Cereali & muesli\n• Granola & mix di frutta secca\n• Dessert & snack\n• Bevande & miscele di frutta\n• Preparazioni allo yogurt\n• Industria alimentare"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Maharashtra, India",
-          "packaging": "Sacchi in polietilene sottovuoto in cartoni master (10kg)",
-          "purity": "Senza zuccheri aggiunti, solfiti o coloranti",
-          "grade": "Fette premium a taglio lungo",
-          "minOrder": "500 chilogrammi"
+          "origin": "India",
+          "availableForms": ["Fiocchi", "Chunks", "Polvere", "Fette", "Cubetti", "Pezzi"],
+          "packaging": "Da 100 g a 25 kg • Grandi confezioni",
+          "purity": "Senza zuccheri aggiunti, senza solfiti, senza coloranti",
+          "grade": "Grado Alimentare • Qualità Export • Grado Industriale",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "df-apple": {
-        "name": "Fette di mela",
-        "desc": "Fette disidratate premium di mele biologiche maturate al sole, strutturate per sacchetti di alimenti gourmet e additivi per cereali.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Fette di Mela",
+        "desc": "Anelli e pezzi di mela essiccata da frutti freschi e croccanti, dal profumo fruttato tipico per tisane, muesli e snack salutari.",
+        "details": {
+          "applications": "• Cereali & granola\n• Panificazione e pasticceria\n• Confetteria\n• Mix di snack\n• Miscele di tisane\n• Dessert\n• Salse & preparazioni alla frutta\n• Industria alimentare"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Maharashtra, India",
-          "packaging": "Sacchi in polietilene sottovuoto in cartoni master (10kg)",
-          "purity": "Senza zuccheri aggiunti, solfiti o coloranti",
-          "grade": "Fette premium a taglio lungo",
-          "minOrder": "500 chilogrammi"
+          "origin": "India",
+          "availableForms": ["Fiocchi", "Chunks", "Polvere", "Fette", "Cubetti", "Pezzi"],
+          "packaging": "Da 100 g a 25 kg • Grandi confezioni",
+          "purity": "Senza zuccheri aggiunti, senza solfiti, senza coloranti",
+          "grade": "Grado Alimentare • Qualità Export • Grado Industriale",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "df-papaya": {
-        "name": "Fette Di Papaia",
-        "desc": "Fette disidratate premium di papaya biologica maturata al sole, strutturate per sacchetti di alimenti gourmet e additivi per cereali.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Fette di Papaya",
+        "desc": "Pezzi di papaya selezionata essiccati delicatamente, ricchi di fibre e dolcezza fruttata per barrette, panificati e snack.",
+        "details": {
+          "applications": "• Prodotti da forno\n• Dolciumi\n• Miscele di frutta secca\n• Cereali & granola\n• Snack energizzanti\n• Dessert\n• Bevande & lavorazioni alimentari"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Maharashtra, India",
-          "packaging": "Sacchi in polietilene sottovuoto in cartoni master (10kg)",
-          "purity": "Senza zuccheri aggiunti, solfiti o coloranti",
-          "grade": "Fette premium a taglio lungo",
-          "minOrder": "500 chilogrammi"
+          "origin": "India",
+          "availableForms": ["Fiocchi", "Chunks", "Polvere", "Fette", "Cubetti", "Pezzi"],
+          "packaging": "Da 100 g a 25 kg • Grandi confezioni",
+          "purity": "Senza zuccheri aggiunti, senza solfiti, senza coloranti",
+          "grade": "Grado Alimentare • Qualità Export • Grado Industriale",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "df-strawberry": {
-        "name": "Fette Di Fragola",
-        "desc": "Fette disidratate premium di fragole biologiche maturate al sole, strutturate per sacchetti di alimenti gourmet e additivi per cereali.",
-        "pricing": "Contatta l'ufficio commerciale",
+        "name": "Fette di Fragola",
+        "desc": "Fette di fragola liofilizzate o essiccate ad aria, dal colore rosso vivo e sapore fruttato per cioccolatini, cereali e tè aromatizzati.",
+        "details": {
+          "applications": "• Cereali & granola\n• Prodotti da forno & pasticceria\n• Cioccolato & praline\n• Dessert & gelati\n• Yogurt & smoothie\n• Mix di frutta secca\n• Bevande & cocktail"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
-          "origin": "Maharashtra, India",
-          "packaging": "Sacchi in polietilene sottovuoto in cartoni master (10kg)",
-          "purity": "Senza zuccheri aggiunti, solfiti o coloranti",
-          "grade": "Fette premium a taglio lungo",
-          "minOrder": "500 chilogrammi"
+          "origin": "India",
+          "availableForms": ["Fiocchi", "Metà", "Polvere", "Fette", "Cubetti", "Pezzi", "Spezzati"],
+          "packaging": "Da 100 g a 25 kg • Confezioni grandi",
+          "purity": "Senza zuccheri aggiunti, senza solfiti, senza coloranti",
+          "grade": "Grado Alimentare • Qualità Export • Grado Industriale",
+          "minOrder": "100 Chilogrammi"
         }
       },
       "df-guava": {
-        "name": "Fette di guava",
-        "desc": "Fette disidratate premium di fette di guava biologica maturata al sole, strutturate per sacchetti di alimenti gourmet e additivi per cereali.",
-        "pricing": "Contatta l'ufficio commerciale",
-        "spec": {
-          "origin": "Maharashtra, India",
-          "packaging": "Sacchi in polietilene sottovuoto in cartoni master (10kg)",
-          "purity": "Senza zuccheri aggiunti, solfiti o coloranti",
-          "grade": "Fette premium a taglio lungo",
-          "minOrder": "500 chilogrammi"
-        }
-      },
-      "fl-onion": {
-        "name": "Fiocchi Di Cipolla",
-        "desc": "Fiocchi di cipolla rossa e bianca da 10 mm tagliati perfettamente, sistematicamente essiccati all'aria per trattenere l'allicina dolce naturale, ideali per tagliatelle e salse fast food.",
-        "pricing": "Contatta l'ufficio commerciale",
-        "spec": {
-          "origin": "Valle di Nashik, India",
-          "packaging": "Scatole in doppio cartone ondulato con rivestimento termosaldato",
-          "purity": "Umidità < 5% garantita, zero polvere",
-          "grade": "Taglio a scaglie gourmet (10-12 mm)",
-          "minOrder": "500 chilogrammi"
-        }
-      },
-      "fl-garlic": {
-        "name": "Scaglie Di Aglio",
-        "desc": "Fiocchi di aglio disidratato divisi in modo pulito, offrendo scorza di allium tagliente e rapida idratazione per pacchetti di piatti pronti.",
-        "pricing": "Contatta l'ufficio commerciale",
-        "spec": {
-          "origin": "Altopiano di Malwa, India",
-          "packaging": "Scatole in doppio cartone ondulato con rivestimento termosaldato",
-          "purity": "Umidità < 5% garantita, zero polvere",
-          "grade": "Taglio a scaglie gourmet (10-12 mm)",
-          "minOrder": "500 chilogrammi"
-        }
-      },
-      "fl-potato": {
-        "name": "Fiocchi Di Patate",
-        "desc": "Fiocchi di patate disidratate premium scaglie essiccate per preservare l'intensità del colore e la struttura cellulare per pasti gourmet veloci.",
-        "pricing": "Contatta l'ufficio commerciale",
-        "spec": {
-          "origin": "Maharashtra, India",
-          "packaging": "Scatole in doppio cartone ondulato con rivestimento termosaldato",
-          "purity": "Umidità < 5% garantita, zero polvere",
-          "grade": "Taglio a scaglie gourmet (10-12 mm)",
-          "minOrder": "500 chilogrammi"
-        }
-      },
-      "fl-tomato": {
-        "name": "Scaglie Di Pomodoro",
-        "desc": "Scaglie di pomodoro disidratato premium scaglie essiccate per preservare l'intensità del colore e la struttura cellulare per pasti gourmet veloci.",
-        "pricing": "Contatta l'ufficio commerciale",
-        "spec": {
-          "origin": "Maharashtra, India",
-          "packaging": "Scatole in doppio cartone ondulato con rivestimento termosaldato",
-          "purity": "Umidità < 5% garantita, zero polvere",
-          "grade": "Taglio a scaglie gourmet (10-12 mm)",
-          "minOrder": "500 chilogrammi"
-        }
-      },
-      "fl-beetroot": {
-        "name": "Fiocchi di barbabietola",
-        "desc": "Scaglie di barbabietola rossa disidratata premium scaglie essiccate per preservare l'intensità del colore e la struttura cellulare per pasti gourmet veloci.",
-        "pricing": "Contatta l'ufficio commerciale",
-        "spec": {
-          "origin": "Maharashtra, India",
-          "packaging": "Scatole in doppio cartone ondulato con rivestimento termosaldato",
-          "purity": "Umidità < 5% garantita, zero polvere",
-          "grade": "Taglio a scaglie gourmet (10-12 mm)",
-          "minOrder": "500 chilogrammi"
-        }
-      },
-      "fl-carrot": {
-        "name": "Fiocchi Di Carota",
-        "desc": "Fiocchi di carota disidratata premium scaglie essiccate per preservare l'intensità del colore e la struttura cellulare per pasti gourmet veloci.",
-        "pricing": "Contatta l'ufficio commerciale",
-        "spec": {
-          "origin": "Maharashtra, India",
-          "packaging": "Scatole in doppio cartone ondulato con rivestimento termosaldato",
-          "purity": "Umidità < 5% garantita, zero polvere",
-          "grade": "Taglio a scaglie gourmet (10-12 mm)",
-          "minOrder": "500 chilogrammi"
-        }
-      },
-      "fl-spinach": {
-        "name": "Fiocchi Di Spinaci",
-        "desc": "Scaglie di spinaci disidratati premium scaglie essiccate per preservare l'intensità del colore e la struttura cellulare per pasti gourmet veloci.",
-        "pricing": "Contatta l'ufficio commerciale",
-        "spec": {
-          "origin": "Maharashtra, India",
-          "packaging": "Scatole in doppio cartone ondulato con rivestimento termosaldato",
-          "purity": "Umidità < 5% garantita, zero polvere",
-          "grade": "Taglio a scaglie gourmet (10-12 mm)",
-          "minOrder": "500 chilogrammi"
-        }
-      },
-      "fl-mixedveg": {
-        "name": "Fiocchi Di Verdure Miste",
-        "desc": "Fiocchi di verdure miste disidratate di prima qualità essiccate per preservare l'intensità del colore e la consistenza cellulare per pasti gourmet veloci.",
-        "pricing": "Contatta l'ufficio commerciale",
-        "spec": {
-          "origin": "Maharashtra, India",
-          "packaging": "Scatole in doppio cartone ondulato con rivestimento termosaldato",
-          "purity": "Umidità < 5% garantita, zero polvere",
-          "grade": "Taglio a scaglie gourmet (10-12 mm)",
-          "minOrder": "500 chilogrammi"
-        }
-      },
-      "m-leaf-powder": {
-        "name": "Moringa Leaf Powder",
-        "desc": "Finely processed powder made from carefully selected moringa leaves. Suitable for food, wellness, nutraceutical and herbal applications.",
-        "pricing": "Contact Trade Desk",
+        "name": "Fette di Guava",
+        "desc": "Pezzi di guava tropicale essiccata con piacevole profumo fruttato e concentrazione di nutrienti naturali per muesli, barrette e dolci.",
+        "details": {
+          "applications": "• Snack & spuntini\n• Miscele di frutta\n• Cereali & granola\n• Prodotti da forno & pasticceria\n• Bevande & dessert\n• Frullati\n• Industria alimentare"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
           "origin": "India",
-          "packaging": "100 g, 250 g, 500 g, 1 kg, 5 kg, 10 kg, 20 kg & 25 kg",
-          "purity": "100% Moringa Leaf Powder",
-          "grade": "Food Grade / Export Grade",
-          "minOrder": "200 Kilograms"
+          "availableForms": ["Fiocchi", "Chunks", "Polvere", "Fette", "Cubetti", "Pezzi"],
+          "packaging": "Da 100 g a 25 kg • Grandi confezioni",
+          "purity": "Senza zuccheri aggiunti, senza solfiti, senza coloranti",
+          "grade": "Grado Alimentare • Qualità Export • Grado Industriale",
+          "minOrder": "100 Chilogrammi"
         }
       },
-      "m-leaf-flakes": {
-        "name": "Moringa Leaf Flakes",
-        "desc": "Carefully dried moringa leaves processed into flakes while maintaining their natural green colour and characteristic aroma.",
-        "pricing": "Contact Trade Desk",
+      "df-Orange": {
+        "name": "Fette di Arancia",
+        "desc": "Fette e rondelle di arancia essiccata con intenso aroma agrumato per bevande calde e fredde, decorazioni, pasticceria e spezie per vin brûlé.",
+        "details": {
+          "applications": "• Miscele di tè\n• Bevande & cocktail\n• Pasticceria\n• Confetteria\n• Dessert & cereali\n• Mix di snack\n• Guarnizione & decorazione piatti\n• Salse & condimenti"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
           "origin": "India",
-          "packaging": "100 g–25 kg",
-          "purity": "100% Pure Moringa",
-          "grade": "Food Grade / Export Grade",
-          "minOrder": "200 Kilograms"
+          "availableForms": ["Fiocchi", "Rondelle (Wheels)", "Polvere", "Fette", "Scorze (Zest)", "Pezzi"],
+          "packaging": "Da 100 g a 25 kg • Grandi confezioni",
+          "purity": "Senza zuccheri aggiunti, senza solfiti, senza coloranti",
+          "grade": "Grado Alimentare • Qualità Export • Grado Industriale",
+          "minOrder": "100 Chilogrammi"
         }
       },
-      "m-seed-powder": {
-        "name": "Moringa Seed Powder / Murungai Vidhai Powder l Drumstick Seed Powder",
-        "desc": "Finely processed moringa seed powder suitable for selected food, nutraceutical and industrial applications, subject to buyer specifications.",
-        "pricing": "Contact Trade Desk",
+      "df-Lemon": {
+        "name": "Fette di Limone",
+        "desc": "Rondelle e scorze di limone essiccato con vivace acidità agrumata e aroma fresco per tè, cocktail, marinature e pasticceria fine.",
+        "details": {
+          "applications": "• Miscele per tè & infusi\n• Bevande\n• Pasticceria & dessert\n• Dolciumi\n• Condimenti & salse\n• Marinature\n• Decorazione & guarnizione\n• Produzione alimentare"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
           "origin": "India",
-          "packaging": "1 kg, 5 kg, 10 kg & 25 kg",
-          "purity": "100% Pure Moringa",
-          "grade": "Food / Industrial Grade depending on application",
-          "minOrder": "200 Kilograms"
+          "availableForms": ["Fette", "Rondelle", "Pezzi", "Scorze", "Zeste", "Fiocchi", "Polvere"],
+          "packaging": "Da 100 g a 25 kg • Grandi confezioni",
+          "purity": "Senza zuccheri aggiunti, senza solfiti, senza coloranti",
+          "grade": "Grado Alimentare • Qualità Export • Grado Industriale",
+          "minOrder": "100 Chilogrammi"
         }
       },
-      "m-seeds": {
-        "name": "Moringa Seeds",
-        "desc": "Carefully selected and cleaned moringa seeds sourced from India for food, agricultural, processing and other specified applications.",
-        "pricing": "Contact Trade Desk",
+      "df-Watermelon": {
+        "name": "Fette di Anguria",
+        "desc": "Pezzi di anguria delicatamente essiccati con dolce sapore fruttato per snack estivi, muesli e prodotti da forno.",
+        "details": {
+          "applications": "• Snack alla frutta\n• Mix di frutta secca\n• Cereali & muesli\n• Granola\n• Pasticceria & dolciumi\n• Dessert\n• Bevande\n• Miscele di frutta"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
           "origin": "India",
-          "packaging": "1 kg, 5 kg, 10 kg, 25 kg & customized bulk packing",
-          "purity": "100% Pure Moringa",
-          "grade": "Export Grade",
-          "minOrder": "200 Kilograms"
+          "availableForms": ["Fette", "Cubetti", "Pezzi", "Fiocchi", "Polvere"],
+          "packaging": "Da 100 g a 25 kg • Grandi confezioni",
+          "purity": "Senza zuccheri aggiunti, senza solfiti, senza coloranti",
+          "grade": "Grado Alimentare • Qualità Export • Grado Industriale",
+          "minOrder": "100 Chilogrammi"
         }
       },
-      "m-seed-oil": {
-        "name": "Moringa Seed Oil",
-        "desc": "Premium oil obtained from moringa seeds, suitable for cosmetic, personal-care, wellness and industrial applications depending on specification.",
-        "pricing": "Contact Trade Desk",
+      "df-Jackfruit": {
+        "name": "Fette di Jackfruit",
+        "desc": "Pezzi di jackfruit tropicale essiccato dal sapore distintivo e piacevole consistenza al morso per snack e miscele esotiche.",
+        "details": {
+          "applications": "• Snack\n• Mix di frutta secca\n• Cereali & granola\n• Prodotti da forno & dolciumi\n• Dessert\n• Miscele di frutta\n• Bevande\n• Trasformazione alimentare"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
           "origin": "India",
-          "packaging": "100 ml, 250 ml, 500 ml, 1 L, 5 L & bulk",
-          "purity": "100% Pure Moringa",
-          "grade": "Cosmetic / Industrial Grade",
-          "minOrder": "200 Kilograms"
+          "availableForms": ["Fette", "Chunks", "Pezzi", "Cubetti", "Fiocchi", "Polvere"],
+          "packaging": "Da 100 g a 25 kg • Grandi confezioni",
+          "purity": "Senza zuccheri aggiunti, senza solfiti, senza coloranti",
+          "grade": "Grado Alimentare • Qualità Export • Grado Industriale",
+          "minOrder": "100 Chilogrammi"
         }
       },
-      "m-leaf-extract": {
-        "name": "Moringa Leaf Extract",
-        "desc": "Concentrated moringa leaf extract designed for use as an ingredient in nutraceutical, herbal and functional-food formulations.",
-        "pricing": "Contact Trade Desk",
+      "df-Amla": {
+        "name": "Pezzi di Amla",
+        "desc": "Pezzi essiccati di uva spina indiana ricchi di vitamina C naturale e tannini salutari, tradizionalmente versatili in nutrizione e benessere.",
+        "details": {
+          "applications": "• Prodotti erboristici\n• Alimenti funzionali\n• Snack salutari\n• Confetteria\n• Bevande & miscele per tisane\n• Preparazioni dietetiche\n• Miscele di frutta"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
           "origin": "India",
-          "packaging": "1 kg, 5 kg, 10 kg & 25 kg",
-          "purity": "100% Pure Moringa",
-          "grade": "Food / Nutraceutical Grade as specified",
-          "minOrder": "200 Kilograms"
+          "availableForms": ["Fette", "Pezzi", "Cubetti", "Fiocchi", "Spezzati", "Polvere"],
+          "packaging": "Da 100 g a 25 kg • Grandi confezioni",
+          "purity": "Senza zuccheri aggiunti, senza solfiti, senza coloranti",
+          "grade": "Grado Alimentare • Qualità Export • Grado Industriale",
+          "minOrder": "100 Chilogrammi"
         }
       },
-      "m-capsules": {
-        "name": "Moringa Capsules / Tablets",
-        "desc": "Moringa-based dietary supplement products manufactured according to applicable specifications and regulatory requirements.",
-        "pricing": "Contact Trade Desk",
+      "df-Coconut": {
+        "name": "Cocco Disidratato",
+        "desc": "Scaglie, fiocchi e chips da cocco fresco e maturo, dal ricco profumo di noce per pasticceria, cioccolato, curry e dessert.",
+        "details": {
+          "applications": "• Pasticceria & panificazione\n• Cioccolato & praline\n• Cereali & muesli\n• Dessert & gelati\n• Curry & salse\n• Snack sfiziosi\n• Industria alimentare"
+        },
+        "pricing": "Contatta Desk Commerciale",
         "spec": {
           "origin": "India",
-          "packaging": "Bottles, jars, cartons",
-          "purity": "100% Pure Moringa",
-          "grade": "Dietary Supplement Grade",
-          "minOrder": "200 Kilograms"
+          "availableForms": ["Cocco rapè", "Fiocchi", "Chips", "Strisce", "Fette", "Cubetti", "Polvere"],
+          "packaging": "Da 100 g a 25 kg • Grandi confezioni",
+          "purity": "Senza zuccheri aggiunti, senza solfiti, senza coloranti",
+          "grade": "Grado Alimentare • Qualità Export • Grado Industriale",
+          "minOrder": "100 Chilogrammi"
+        }
+      },
+      "df-Kiwi": {
+        "name": "Fette di Kiwi",
+        "desc": "Fette di kiwi disidratate dal gusto fresco e acidulo e brillante colore verde per muesli, dessert, cioccolato e mix pregiati.",
+        "details": {
+          "applications": "• Cereali & granola\n• Mix di frutta secca\n• Prodotti da forno\n• Dolciumi & cioccolato\n• Dessert & gelati\n• Yogurt & smoothie\n• Snack"
+        },
+        "pricing": "Contatta Desk Commerciale",
+        "spec": {
+          "origin": "India",
+          "availableForms": ["Fette", "Cubetti", "Pezzi", "Chunks", "Fiocchi", "Polvere"],
+          "packaging": "Da 100 g a 25 kg • Grandi confezioni",
+          "purity": "Senza zuccheri aggiunti, senza solfiti, senza coloranti",
+          "grade": "Grado Alimentare • Qualità Export • Grado Industriale",
+          "minOrder": "100 Chilogrammi"
+        }
+      },
+      "df-Pomegranate": {
+        "name": "Arilli di Melograno (Chicchi)",
+        "desc": "Chicchi di melograno delicatamente essiccati dal colore rosso rubino e gusto dolce-acidulo per cioccolato, muesli, insalate e infusi.",
+        "details": {
+          "applications": "• Cereali & granola\n• Mix di frutta secca & barrette\n• Pasticceria & panificazione\n• Dessert & gelati\n• Bevande & tisane\n• Snack\n• Produzione alimentare"
+        },
+        "pricing": "Contatta Desk Commerciale",
+        "spec": {
+          "origin": "India",
+          "availableForms": ["Arilli (Chicchi)", "Semi", "Pezzi", "Fiocchi", "Spezzati", "Polvere"],
+          "packaging": "Da 100 g a 25 kg • Grandi confezioni",
+          "purity": "Senza zuccheri aggiunti, senza solfiti, senza coloranti",
+          "grade": "Grado Alimentare • Qualità Export • Grado Industriale",
+          "minOrder": "100 Chilogrammi"
+        }
+      },
+
+      /* ==================== 8. PRODOTTI PANCHGAVYA & GOMAY ==================== */
+      "pg-ganesh": {
+        "name": "Idolo di Ganesh in Gomay",
+        "desc": "Statua di Ganesh creata a mano secondo la tradizione con puro sterco di mucca indigena (Gomay) e leganti vegetali naturali. Completamente biodegradabile ed ecologica per celebrazioni festive.",
+        "details": {
+          "applications": "• Ganesh Chaturthi\n• Puja domestiche & devozione\n• Decorazione per casa e ufficio\n• Ricorrenze festive\n• Doni spirituali\n• Celebrazioni ecologiche",
+          "benefits": "• Favorisce festeggiamenti rispettosi della natura\n• Realizzato con materie prime 100% naturali\n• Tradizionale maestria artigianale indiana\n• Totalmente biodegradabile nell'acqua o nel suolo\n• Armoniosa alternativa alle statue in gesso inquinanti"
+        },
+        "pricing": "Contatta Desk Commerciale",
+        "spec": {
+          "origin": "India",
+          "availableForms": ["2 pollici", "3 pollici", "7 pollici", "Dimensioni e design personalizzati"],
+          "packaging": "Imballaggio protettivo antiurto • Scatole regalo • Confezioni multiple • Imballaggio per l'export",
+          "purity": "Naturale • Ecologico • Fatto a mano",
+          "grade": "Artigianato Tradizionale Sacro",
+          "minOrder": "100 Unità"
+        }
+      },
+      "pg-shreeyantra": {
+        "name": "Shree Yantra in Gomay",
+        "desc": "Sacro rilievo dello Shree Yantra, scolpito artigianalmente in Gomay ed essenze vegetali secondo le millenarie geometrie sacre dei templi vedici.",
+        "details": {
+          "applications": "• Stanze di preghiera & Puja\n• Arredamento domestico armonico\n• Uffici & ambienti di lavoro\n• Templi\n• Sale di meditazione e yoga\n• Regali spirituali di pregio",
+          "benefits": "• Simbolismo spirituale autentico\n• Materiali puramente naturali ed ecologici\n• Ideale per meditazione e concentrazione\n• Raffinato dono culturale\n• Decorazione consapevole e sostenibile"
+        },
+        "pricing": "Contatta Desk Commerciale",
+        "spec": {
+          "origin": "India",
+          "availableForms": ["Formato standard", "Da parete", "Da tavolo con supporto", "Design personalizzati"],
+          "packaging": "Imballaggio protettivo • Confezione regalo • Imballaggio per esportazione",
+          "purity": "Naturale • Ecologico • Lavorato a mano",
+          "grade": "Artigianato Tradizionale Sacro",
+          "minOrder": "100 Unità"
+        }
+      },
+      "pg-shubhlabh": {
+        "name": "Shubh Labh in Gomay",
+        "desc": "Set propiziatorio Shubh Labh per ingressi, porte e ambienti sacri, lavorato a mano in puro Gomay naturale per benedire dimore e attività commerciali.",
+        "details": {
+          "applications": "• Decorazione per porte e ingressi\n• Spazi di preghiera & Puja\n• Negozi & boutique commerciali\n• Uffici\n• Festività di Diwali\n• Doni benaugurali"
+        },
+        "pricing": "Contatta Desk Commerciale",
+        "spec": {
+          "origin": "India",
+          "availableForms": ["Set Shubh-Labh", "Da appendere alla parete", "Montaggio a porta", "Supporto da tavolo"],
+          "packaging": "Confezione singola • Set regalo • Imballaggi all'ingrosso",
+          "purity": "Naturale • Ecologico • Lavorato a mano",
+          "grade": "Artigianato Tradizionale Sacro",
+          "minOrder": "100 Set"
+        }
+      },
+      "pg-mobilestand": {
+        "name": "Supporto per Smartphone in Gomay",
+        "desc": "Supporto da scrivania ecologico per telefoni cellulari, realizzato in Gomay pressato e resine vegetali. Unisce materiali tradizionali e praticità moderna.",
+        "details": {
+          "applications": "• Supporto per smartphone\n• Scrivanie da lavoro & home office\n• Postazioni d'ufficio\n• Comodini\n• Regalo aziendale sostenibile"
+        },
+        "pricing": "Contatta Desk Commerciale",
+        "spec": {
+          "origin": "India",
+          "availableForms": ["Supporto standard", "Design orizzontale", "Design verticale", "Modelli su misura"],
+          "packaging": "Imballo protettivo • Scatola regalo • Forniture all'ingrosso",
+          "purity": "Naturale • Ecologico • Lavorato a mano",
+          "grade": "Artigianato Tradizionale",
+          "minOrder": "100 Unità"
+        }
+      },
+      "pg-antiradiation": {
+        "name": "Placchetta Anti-Radiazioni in Gomay",
+        "desc": "Placchetta compatta in Gomay formulata secondo principi ayurvedici per l'applicazione su smartphone e dispositivi elettronici contro l'inquinamento elettromagnetico.",
+        "details": {
+          "applications": "• Telefoni cellulari & smartphone\n• Computer portatili & tablet\n• Router Wi-Fi & monitor\n• Postazioni d'ufficio\n• Accessorio per il benessere quotidiano"
+        },
+        "pricing": "Contatta Desk Commerciale",
+        "spec": {
+          "origin": "India",
+          "availableForms": ["Circolare", "Quadrata", "Forme decorative", "Design personalizzati"],
+          "packaging": "Bustina singola • Confezioni regalo • Grandi lotti",
+          "purity": "Naturale • Ecologico • Lavorato a mano",
+          "grade": "Artigianato Tradizionale",
+          "minOrder": "500 Unità"
+        }
+      },
+      "pg-dhoop": {
+        "name": "Incenso Dhoop Panchgavya",
+        "desc": "Incenso rituale tradizionale composto da erbe ayurvediche Panchgavya, resine naturali e legni aromatici per purificare gli ambienti durante la preghiera e la meditazione.",
+        "details": {
+          "applications": "• Puja quotidiana\n• Meditazione & yoga\n• Spazi di preghiera\n• Templi\n• Purificazione dell'aria negli ambienti\n• Cerimonie spirituali\n• Rituali sacri"
+        },
+        "pricing": "Contatta Desk Commerciale",
+        "spec": {
+          "origin": "India",
+          "availableForms": ["Bastoncini Dhoop", "Coni Dhoop", "Coppette Dhoop (Cups)", "Tavolette", "Formati personalizzati"],
+          "packaging": "10 pz • 20 pz • 50 pz • 100 pz • 250 g • 500 g • Imballaggio per esportazione",
+          "purity": "Naturale • Ecologico • Totalmente privo di carbone",
+          "grade": "Qualità Rituale Sacra",
+          "minOrder": "200 Confezioni"
+        }
+      },
+      "pg-diya": {
+        "name": "Diya (Lampada a Olio) in Panchgavya",
+        "desc": "Lampade tradizionali a olio festive modellate a mano in Gomay e leganti naturali. Al termine dell'accensione bruciano completamente trasformandosi in pura cenere naturale per concimare la terra.",
+        "details": {
+          "applications": "• Festa di Diwali & Festival delle Luci\n• Puja & devozione quotidiana\n• Cerimonie religiose\n• Templi\n• Illuminazione serena degli spazi\n• Doni festivi tradizionali"
+        },
+        "pricing": "Contatta Desk Commerciale",
+        "spec": {
+          "origin": "India",
+          "availableForms": ["Diya singola", "Set di Diya", "Diya decorative", "Confezioni regalo festive"],
+          "packaging": "Pezzi singoli • Confezioni da 2/4/6/12 • Scatole regalo • Imballaggi industriali",
+          "purity": "Naturale • Ecologico • Totalmente compostabile",
+          "grade": "Artigianato Tradizionale Sacro",
+          "minOrder": "500 Unità"
+        }
+      },
+      "pg-havansamagri": {
+        "name": "Panchgavya Havan Samagri",
+        "desc": "Autentica miscela rituale composta da erbe sacre, ingredienti Panchgavya, puro ghee e radici aromatiche per cerimonie del fuoco vedico (Homa e Yagna).",
+        "details": {
+          "applications": "• Havan\n• Yagna\n• Puja\n• Cerimonie religiose\n• Rituali nei templi\n• Cerimonie tradizionali",
+          "benefits": "• Autentica ricetta vedica tradizionale\n• Erbe pure naturali selezionate a mano\n• Specificamente formulata per cerimonie del fuoco sacro"
+        },
+        "pricing": "Contatta Desk Commerciale",
+        "spec": {
+          "origin": "India",
+          "availableForms": ["Polvere", "Granulare", "Miscela di erbe", "Miscela tradizionale", "Formulazioni su richiesta"],
+          "packaging": "Confezioni da 500 g • 1 kg • 5 kg • 25 kg all'ingrosso",
+          "purity": "Naturale • Pura miscela rituale",
+          "grade": "Qualità Rituale • Qualità da Esportazione",
+          "minOrder": "200 Chilogrammi"
         }
       }
     }
-  },
-  "seo": {
-    "homeTitle": "Santuario di DharaAveda | Guarigione quantistica riparativa ed esportazioni di benessere premium",
-    "homeDesc": "DharaAveda Sanctuary unisce la classica terapia con fiori selvatici di Bach, l'allineamento dei chakra Usui Reiki, oli cromo-essenziali Aura-Soma e armonizzazioni sonore.",
-    "exportTitle": "Divisione del commercio agricolo | Santuario di Dhara Aveda",
-    "exportDesc": "Cardamomo verde premium di provenienza diretta, pura resina Shilajit ed estratti organici di aromaterapia. Conformità APEDA e SGS autorizzata.",
-    "wellnessTitle": "Santuario Quantico Restaurativo e Terapie | Dhara Aveda",
-    "wellnessDesc": "Prova Usui Reiki, consultazioni sui fiori di Bach e terapia del suono a 432 Hz nel nostro santuario Wayanad in Kerala.",
-    "bookingTitle": "Pianifica la tua residenza di attivazione | Dhara Aveda",
-    "bookingDesc": "Prenota la tua sessione riservata per l'allineamento Reiki, le consultazioni sui fiori di Bach o la guarigione del suono profondo.",
-    "contactTitle": "Contatta lo Sportello del Consiglio | Dhara Aveda",
-    "contactDesc": "Mettiti in contatto per spedizioni agricole all'ingrosso, contratti su materie prime o ammissioni al benessere del santuario."
   }
 };

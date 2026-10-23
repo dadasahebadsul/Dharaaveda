@@ -83,11 +83,12 @@ const ProductModal: React.FC<ProductModalProps> = ({ category, onClose, onInquir
             {/* Category Intro Card inside Modal */}
             <div className="p-6 rounded-2xl bg-slate-50 border border-gray-200 text-left">
               <p className="text-xs sm:text-sm text-gray-600 leading-relaxed max-w-4xl font-sans whitespace-pre-line">
-                {category.id === "spices"
-                  ? `At Dharaaveda Global Exim, we combine careful sourcing with controlled processing to deliver consistent quality across every shipment. Our products are processed under stringent hygiene and quality-control practices, with appropriate testing and documentation to meet applicable food-safety and export requirements.
+               {category.id === "spices"
+                 ? (t.product.spicesIntroduction ||
+                     `At Dharaaveda Global Exim, we combine careful sourcing with controlled processing to deliver consistent quality across every shipment. Our products are processed under stringent hygiene and quality-control practices, with appropriate testing and documentation to meet applicable food-safety and export requirements.
 
-            From whole spices and aromatic ingredients to finely milled culinary powders, we focus on preserving natural flavour, aroma, colour and nutritional quality throughout processing, packaging and transit.`
-                  : catDesc}
+               From whole spices and aromatic ingredients to finely milled culinary powders, we focus on preserving natural flavour, aroma, colour and nutritional quality throughout processing, packaging and transit.`)
+                 : catDesc}
               </p>
             </div>
 
@@ -105,7 +106,10 @@ const ProductModal: React.FC<ProductModalProps> = ({ category, onClose, onInquir
                 const pTrans = t.products?.items?.[p.id];
                 const pName = pTrans?.name || p.name;
                 const pDesc = pTrans?.desc || p.description;
-                const pDetails = p.details;
+                const pDetails = {
+                  ...p.details,
+                  ...(pTrans?.details || {}),
+                };
                 const pPricing = pTrans?.pricing || p.pricing;
                 const pOrigin = pTrans?.spec?.origin || p.specifications.origin;
                 const pPurity = pTrans?.spec?.purity || p.specifications.purity;
@@ -135,7 +139,7 @@ const ProductModal: React.FC<ProductModalProps> = ({ category, onClose, onInquir
                         sizes="(max-width: 768px) 100vw, 30vw"
                       />
                       <div className="absolute top-2 left-2 bg-white border border-orange-500/20 px-2 py-1 rounded text-[8px] font-mono tracking-wider text-orange-500">
-                        ORIGIN {idx + 1}
+                       {t.product.metadataOrigin || "ORIGIN"} {idx + 1}
                       </div>
                     </div>
 
@@ -159,52 +163,52 @@ const ProductModal: React.FC<ProductModalProps> = ({ category, onClose, onInquir
                          {[
                            {
                              id: "about",
-                             title: "About the Product",
+                            title: t.product.aboutProduct || "About the Product",
                              content: pDetails?.about,
                            },
                        {
                          id: "applications",
-                         title: "Applications",
+                         title: t.product.applications || "Applications",
                          content: pDetails?.applications,
                        },
                        {
                          id: "keyFeatures",
-                         title: "Key Features",
+                        title: t.product.keyFeatures || "Key Features",
                          content: pDetails?.keyFeatures,
                        },
                        {
                          id: "shelfLifeStorage",
-                         title: "Shelf Life & Storage",
+                         title: t.product.shelfLifeStorage || "Shelf Life & Storage",
                          content: pDetails?.shelfLifeStorage,
                        },
                        {
                          id: "storage",
-                         title: "Storage",
+                         title: t.product.storage || "Storage",
                          content: pDetails?.storage,
                        },
                            {
                              id: "availableCurcuminGrades",
-                             title: "Available Curcumin Grades",
+                             title: t.product.availableCurcuminGrades || "Available Curcumin Grades",
                              content: pDetails?.availableCurcuminGrades,
                            },
                            {
                              id: "qualityTesting",
-                             title: "Quality & Lab Testing",
+                             title: t.product.qualityTesting || "Quality & Lab Testing",
                              content: pDetails?.qualityTesting,
                            },
                            {
                              id: "benefitsHighCurcumin",
-                             title: "Benefits of High-Curcumin Turmeric",
+                             title: t.product.benefitsHighCurcumin || "Benefits of High-Curcumin Turmeric",
                              content: pDetails?.benefitsHighCurcumin,
                            },
                            {
                              id: "gradeApplications",
-                             title: "Grade & Applications",
+                             title: t.product.gradeApplications || "Grade & Applications",
                              content: pDetails?.gradeApplications,
                            },
                        {
                          id: "benefits",
-                         title: "Benefits",
+                         title: t.product.benefits || "Benefits",
                          content: pDetails?.benefits,
                        },
                          ]
@@ -238,7 +242,7 @@ const ProductModal: React.FC<ProductModalProps> = ({ category, onClose, onInquir
                                    }
                                    className="mt-1 text-orange-600 font-medium hover:underline"
                                  >
-                                   {isExpanded ? "Less" : "More"}
+                                   {isExpanded ? (t.product.less || "Less") : (t.product.more || "More")}
                                  </button>
                                </div>
                              );
@@ -323,7 +327,7 @@ const ProductModal: React.FC<ProductModalProps> = ({ category, onClose, onInquir
                                 <Boxes className="w-4 h-4 text-orange-500" />
                               </span>
                               <span className="uppercase text-gray-700 text-sm font-bold tracking-widest">
-                                AVAILABLE FORMS
+                              {t.product.availableForms || "AVAILABLE FORMS"}
                               </span>
                             </div>
 

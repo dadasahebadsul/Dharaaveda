@@ -123,7 +123,7 @@ export default function Footer() {
 
               {/* Instagram */}
               <a
-                href="https://www.instagram.com/pure_bachhealing?utm_source=qr&igsh=MWU0cG5zc25mY3R4Yg=="
+                href="https://www.instagram.com/dharaaveda_global_exim?stkn=NmY0ZHV5MDEzNTlz"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
@@ -154,7 +154,7 @@ export default function Footer() {
 
               {/* Facebook */}
               <a
-                href="https://www.facebook.com/"
+                href="https://www.facebook.com/profile.php?id=61589766642612"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
@@ -185,7 +185,7 @@ export default function Footer() {
 
               {/* X */}
               <a
-                href="https://x.com/"
+                href="https://www.linkedin.com/in/dharaaveda-global-exim-import-export/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="X"
