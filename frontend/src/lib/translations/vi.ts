@@ -945,7 +945,7 @@ export const translations: StaticTranslations = {
     "serviceBookBtn": "Đặt lịch Tư vấn",
     "serviceScheduleBtn": "Lên lịch Phiên Chữa lành",
     "serviceRequestBtn": "Yêu cầu Cuộc hẹn",
-    "viewAllTestimonials": "Xem Tất cả Lời chứng thực",
+
 
     "closeScheduler": "Đóng Lịch hẹn",
     "bookingLoading": "Đang tải hệ thống đặt lịch khu nghỉ dưỡng...",
@@ -964,10 +964,10 @@ export const translations: StaticTranslations = {
     "reviewPhotoPlaceholder": "Hoặc dán URL hình ảnh tùy chọn...",
     "reviewRatingSuffix": "Sao",
 
-    "ratingTitle": "Đánh Giá Hài Lòng Tổng Hợp",
+
 
     "ratingSubtitle": "Dựa trên {count} lời chứng thực rung động chữa lành đã được xác minh.",
-    "writeReview": "Viết Đánh giá",
+
 
     "aboutFounderName": "Tiến sĩ Vikranti",
     "aboutFounderRole": "Người Sáng Lập & Chuyên Gia Hòa Âm Năng Lượng",

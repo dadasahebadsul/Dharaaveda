@@ -884,7 +884,7 @@ export const translations: StaticTranslations = {
     "testimonialsNoData": "คำรับรองจากลูกค้าจะแสดงที่นี่เมื่อมีข้อมูล",
     "ratingTitle": "ระดับความพึงพอใจของลูกค้า",
     "ratingSub": "อิงจากคำรับรองของลูกค้า {count} รายการ",
-    "writeReview": "เขียนรีวิว",
+
 
     "reviewsBadge": "ความประทับใจจากผู้มาเยือน",
     "reviewsTitle": "ความคิดเห็นและข้อเสนอแนะ",
@@ -945,7 +945,7 @@ export const translations: StaticTranslations = {
     "serviceBookBtn": "จองเวลาปรึกษา",
     "serviceScheduleBtn": "นัดหมายเซสชันการเยียวยา",
     "serviceRequestBtn": "ขอนัดหมายเวลา",
-    "viewAllTestimonials": "ดูคำรับรองทั้งหมด",
+
 
     "closeScheduler": "ปิดตารางนัดหมาย",
     "bookingLoading": "กำลังโหลดระบบนัดหมายสถานพักฟื้น...",
@@ -964,7 +964,7 @@ export const translations: StaticTranslations = {
     "reviewPhotoPlaceholder": "หรือวาง URL รูปภาพ (ไม่บังคับ)...",
     "reviewRatingSuffix": "ดาว",
 
-    "ratingTitle": "คะแนนความพึงพอใจโดยรวม",
+
 
     "ratingSubtitle": "อิงจากคำรับรองแห่งการเยียวยาที่ผ่านการยืนยันแล้ว {count} รายการ",
     "writeReview": "เขียนรีวิว",

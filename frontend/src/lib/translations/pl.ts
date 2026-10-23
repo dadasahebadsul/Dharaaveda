@@ -946,7 +946,7 @@ export const translations: StaticTranslations = {
     "serviceBookBtn": "Zarezerwuj Konsultację",
     "serviceScheduleBtn": "Zaplanuj Sesję Terapii",
     "serviceRequestBtn": "Poproś o Termin",
-    "viewAllTestimonials": "Zobacz Wszystkie Opinie",
+
 
     "closeScheduler": "Zamknij Kalendarz",
     "bookingLoading": "Ładowanie panelu rezerwacji...",
@@ -965,10 +965,10 @@ export const translations: StaticTranslations = {
     "reviewPhotoPlaceholder": "Lub wklej URL do zdjęcia...",
     "reviewRatingSuffix": "Gwiazdek",
 
-    "ratingTitle": "Zintegrowana Ocena Satysfakcji",
+
 
     "ratingSubtitle": "Na podstawie {count} zweryfikowanych opinii o rezonansie duchowym.",
-    "writeReview": "Napisz Opinię",
+
 
     "aboutFounderName": "Dr Vikranti",
     "aboutFounderRole": "Założycielka & Mistrzyni Rezonansu",

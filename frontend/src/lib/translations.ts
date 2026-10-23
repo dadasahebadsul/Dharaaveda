@@ -114,6 +114,7 @@ export interface StaticTranslations {
     }>;
   };
   booking: {
+      healingSubtitle?: string;
     clinic: string;
     sanctuary: string;
     desc: string;
@@ -194,6 +195,8 @@ export interface StaticTranslations {
     solarZenithSync: string;
     afternoonStarlight: string;
     wayanadSunsetCalm: string;
+    dateNoLongerAvailable: string;
+    phonePlaceholder?: string;
   };
   contact: {
     accessLines: string;
@@ -220,7 +223,18 @@ export interface StaticTranslations {
     errorFields: string;
     addressLine1?: string;
     addressLine2?: string;
-    dateNoLongerAvailable: string;
+
+    otpSend?: string;
+    otpSending?: string;
+    otpVerified?: string;
+    otpHeading?: string;
+    otpSentMessage?: string;
+    otpPlaceholder?: string;
+    otpVerify?: string;
+    otpVerifying?: string;
+    otpResend?: string;
+    otpRequired?: string;
+    phonePlaceholder: string;
   };
     testimonialTopics: {
       backToWellness: string;
@@ -294,6 +308,20 @@ export interface StaticTranslations {
     verifyingOtp: string;
     verifyOtp: string;
     emailVerified: string;
+    aboutProduct?: string;
+    applications?: string;
+    keyFeatures?: string;
+    shelfLifeStorage?: string;
+    storage?: string;
+    availableCurcuminGrades?: string;
+    qualityTesting?: string;
+    benefitsHighCurcumin?: string;
+    gradeApplications?: string;
+    benefits?: string;
+    more?: string;
+    less?: string;
+    availableForms?: string;
+    spicesIntroduction?: string;
   };
   wellness: {
      floatingCTAText: string;
@@ -320,6 +348,32 @@ export interface StaticTranslations {
     badgeInstagram: string;
     aboutBadge: string;
     aboutPhilosophyTitle: string;
+    aboutDefaultRole?: string;
+    aboutDefaultText?: string;
+    aboutDefaultPhilosophy?: string;
+    aboutFounderName?: string;
+    aboutFounderRole?: string;
+    aboutFounderDescription?: string;
+    aboutPhilosophyQuote?: string;
+    ratingSubtitle?: string;
+    closeScheduler?: string;
+    bookingLoading?: string;
+    footerCtaEyebrow?: string;
+    footerCtaTitle?: string;
+    footerCtaDesc?: string;
+    footerCtaButton?: string;
+    reviewModalEyebrow?: string;
+    reviewModalTitle?: string;
+    reviewModalDesc?: string;
+    reviewCityPlaceholder?: string;
+    reviewMessagePlaceholder?: string;
+    reviewPhotoPlaceholder?: string;
+    reviewRatingSuffix?: string;
+    scrollLeftLabel?: string;
+    scrollRightLabel?: string;
+    expandedReviewImageLabel?: string;
+    closeImagePreviewLabel?: string;
+    reviewMessageLabel?: string;
     faqBadge: string;
     faqTitle: string;
     faqDesc: string;
@@ -353,7 +407,16 @@ export interface StaticTranslations {
     reviewErrorName: string;
     reviewErrorContent: string;
     reviewErrorRating: string;
-    reviewsModality: string;
+    reviewsModality?: string;
+    modalityResidence?: string;
+    bookingConsultation?: string;
+    scheduleHealingSession?: string;
+    requestAppointment?: string;
+    viewAllTestimonials?: string;
+    customizedSessionNote?: string;
+    serviceBookBtn?: string;
+    serviceScheduleBtn?: string;
+    serviceRequestBtn?: string;
   };
     myBookings?: {
       badge: string;
@@ -385,6 +448,7 @@ export interface StaticTranslations {
       receiptShareFailed: string;
       receiptGenerateFailed: string;
       receiptShareFailedFallback: string;
+      bachFlowerTherapy?: string;
     };
    products: {
       categories: Record<string, {

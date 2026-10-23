@@ -644,7 +644,8 @@ export const translations: StaticTranslations = {
     "otpVerify": "ओटीपी सत्यापित करें",
     "otpVerifying": "सत्यापित करें",
     "otpResend": "ओटीपी पुनः भेजें",
-    "otpRequired": "कृपया अपनी पूछताछ भेजने से पहले ओटीपी के साथ अपना ईमेल पता सत्यापित करें।"
+    "otpRequired": "कृपया अपनी पूछताछ भेजने से पहले ओटीपी के साथ अपना ईमेल पता सत्यापित करें।",
+    "phonePlaceholder": "अपना फ़ोन नंबर दर्ज करें",
   },
   testimonialTopics: {
     backToWellness: "कल्याण पृष्ठ पर वापस",
@@ -733,7 +734,7 @@ export const translations: StaticTranslations = {
     verifyingOtp: "सत्यापन हो रहा है...",
     verifyOtp: "OTP सत्यापित करें",
     emailVerified: "ईमेल सफलतापूर्वक सत्यापित हो गया",
-    phonePlaceholder: "फ़ोन नंबर दर्ज करें",
+
   },
   "wellness": {
     "floatingCTAText": "सत्र बुक करें",
@@ -759,7 +760,7 @@ export const translations: StaticTranslations = {
     "testimonialsNoData": "उपलब्ध होने पर ग्राहक प्रशंसापत्र यहां दिखाई देंगे।",
     "ratingTitle": "ग्राहक संतुष्टि रेटिंग",
     "ratingSub": "{count} ग्राहक प्रशंसापत्रों पर आधारित।",
-    "writeReview": "समीक्षा लिखें",
+
     "reviewsBadge": "ग्राहक समीक्षाएं",
     "reviewsTitle": "समीक्षाएं एवं प्रतिक्रिया",
     "reviewsDesc": "सोशल मीडिया और अन्य समीक्षा चैनलों पर ग्राहकों द्वारा साझा की गई प्रतिक्रिया देखें।",
@@ -815,7 +816,7 @@ export const translations: StaticTranslations = {
     "serviceBookBtn": "परामर्श बुक करें",
     "serviceScheduleBtn": "उपचार सत्र निर्धारित करें",
     "serviceRequestBtn": "अपॉइंटमेंट का अनुरोध करें",
-    "viewAllTestimonials": "सभी प्रशंसापत्र देखें",
+
     "closeScheduler": "शेड्यूलर बंद करें",
     "bookingLoading": "अभयारण्य बुकिंग इंटरफ़ेस लोड हो रहा है...",
     "footerCtaEyebrow": "अपनी संरेखण यात्रा आरंभ करें",
@@ -829,7 +830,7 @@ export const translations: StaticTranslations = {
     "reviewMessagePlaceholder": "समीक्षा संदेश*",
     "reviewPhotoPlaceholder": "या कस्टम फोटो URL दर्ज करें...",
     "reviewRatingSuffix": "सितारे (Stars)",
-    "ratingTitle": "संतोष रेटिंग",
+
     "ratingSubtitle": "{count} सत्यापित आध्यात्मिक गूंज प्रशंसापत्रों पर आधारित।",
     "writeReview": "समीक्षा लिखें",
     "aboutFounderName": "डॉ. विक्रांती",

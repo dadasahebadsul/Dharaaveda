@@ -807,7 +807,6 @@ export const translations: StaticTranslations = {
   "serviceBookBtn": "Book Consultation",
   "serviceScheduleBtn": "Schedule Healing Session",
   "serviceRequestBtn": "Request Appointment",
-  "viewAllTestimonials": "View All Testimonials",
 
 "closeScheduler": "Close Scheduler",
 "bookingLoading": "Loading sanctuary booking interface...",
@@ -826,10 +825,10 @@ export const translations: StaticTranslations = {
 "reviewPhotoPlaceholder": "Or input custom photo URL...",
 "reviewRatingSuffix": "Stars",
 
-"ratingTitle": "Attuned Satisfaction Rating",
+
 
 "ratingSubtitle": "Based on {count} verified spiritual resonance testimonials.",
-"writeReview": "Write a Review",
+
 
 "aboutFounderName": "Dr. Vikranti",
 "aboutFounderRole": "Founder & Resonance Alchemist",

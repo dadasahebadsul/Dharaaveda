@@ -946,7 +946,7 @@ export const translations: StaticTranslations = {
     "serviceBookBtn": "Pesan Konsultasi",
     "serviceScheduleBtn": "Jadwalkan Sesi Terapi",
     "serviceRequestBtn": "Minta Janji Temu",
-    "viewAllTestimonials": "Lihat Semua Testimoni",
+
 
     "closeScheduler": "Tutup Penjadwal",
     "bookingLoading": "Memuat antarmuka pemesanan suaka...",
@@ -965,10 +965,10 @@ export const translations: StaticTranslations = {
     "reviewPhotoPlaceholder": "Atau masukkan URL foto khusus...",
     "reviewRatingSuffix": "Bintang",
 
-    "ratingTitle": "Penilaian Kepuasan Terpadu",
+
 
     "ratingSubtitle": "Berdasarkan {count} testimoni resonansi spiritual terverifikasi.",
-    "writeReview": "Tulis Ulasan",
+
 
     "aboutFounderName": "Dr. Vikranti",
     "aboutFounderRole": "Pendiri & Alkemis Resonansi",
