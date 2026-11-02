@@ -245,11 +245,46 @@ export default function Home() {
       name: "Marie Lindqvist",
       role: "Wellness Client",
       city: "Stockholm, Sweden",
-      content: lang === "hi"
-        ? "डॉ. विक्रांति के साथ उसुई रेकी और बाख फ्लावर थेरेपी ने मेरे तंत्रिका तंत्र को पूरी तरह से शांत कर दिया। तनाव और कोशिकीय थकान से राहत के लिए यह एक पवित्र स्थान है।"
-        : lang === "mr"
-        ? "डॉ. विक्रांती यांच्या मार्गदर्शनाखाली उसुई रेकी आणि बाक फ्लॉवर थेरपीने माझ्या मज्जासंस्थेला पूर्णपणे पूर्ववत केले. जुना ताण आणि थकवा दूर करण्यासाठी हे सर्वोत्तम स्थान आहे."
-        : "The Usui Reiki and Bach Flower cycles with Dr. Vikranti completely restored my nervous system after years of chronic stress. A truly sacred space.",
+
+content:
+  lang === "hi"
+    ? "थेरेपिस्ट विक्रांति के साथ रेखानोहो थेरेपी और बाख फ्लावर थेरेपी ने वर्षों के पुराने तनाव के बाद मेरे तंत्रिका तंत्र को पूरी तरह से स्वस्थ होने में मदद की। उपचार, शांति और भावनात्मक नवीनीकरण के लिए यह वास्तव में एक पवित्र स्थान है।"
+    : lang === "mr"
+    ? "थेरपिस्ट विक्रांती यांच्या मार्गदर्शनाखाली रेखानोहो थेरपी आणि बाख फ्लॉवर थेरपीमुळे अनेक वर्षांच्या दीर्घकालीन तणावानंतर माझी मज्जासंस्था पूर्णपणे पूर्ववत झाली. उपचार, शांतता आणि भावनिक नवचैतन्यासाठी हे खरोखरच एक पवित्र स्थान आहे."
+    : lang === "ar"
+    ? "ساعدني علاج ريخانوهو وعلاج زهور باخ مع المعالجة فيكرانتي على استعادة توازن جهازي العصبي تمامًا بعد سنوات من التوتر المزمن. إنه مكان مقدس حقًا للشفاء والسلام والتجدد العاطفي."
+    : lang === "de"
+    ? "Die Rekkhanoho-Therapie und die Bachblütentherapie bei der Therapeutin Vikranti haben mein Nervensystem nach Jahren chronischen Stresses vollständig wieder ins Gleichgewicht gebracht. Ein wahrhaft heiliger Ort für Heilung, Frieden und emotionale Erneuerung."
+    : lang === "es"
+    ? "La terapia Rekkhanoho y la terapia floral de Bach con la terapeuta Vikranti restauraron por completo mi sistema nervioso después de años de estrés crónico. Un espacio verdaderamente sagrado para la sanación, la paz y la renovación emocional."
+    : lang === "fr"
+    ? "La thérapie Rekkhanoho et la thérapie par les fleurs de Bach avec la thérapeute Vikranti ont complètement rétabli mon équilibre nerveux après des années de stress chronique. Un espace véritablement sacré dédié à la guérison, à la paix et au renouveau émotionnel."
+    : lang === "id"
+    ? "Terapi Rekkhanoho dan Terapi Bach Flower bersama terapis Vikranti benar-benar membantu memulihkan sistem saraf saya setelah bertahun-tahun mengalami stres kronis. Tempat yang sungguh istimewa untuk penyembuhan, kedamaian, dan pembaruan emosional."
+    : lang === "it"
+    ? "La terapia Rekkhanoho e la terapia con i fiori di Bach con la terapeuta Vikranti hanno completamente riequilibrato il mio sistema nervoso dopo anni di stress cronico. Uno spazio davvero sacro per la guarigione, la pace e il rinnovamento emotivo."
+    : lang === "ja"
+    ? "セラピストのヴィクランティによるレッカノホセラピーとバッチフラワーセラピーは、長年の慢性的なストレスで乱れていた私の神経系を完全に整えてくれました。癒しと安らぎ、そして心の再生のための、本当に神聖な空間です。"
+    : lang === "ko"
+    ? "테라피스트 비크란티와 함께한 레카노호 테라피와 바흐 플라워 테라피는 수년간의 만성 스트레스로 지친 제 신경계를 완전히 회복시켜 주었습니다. 치유와 평화, 정서적 회복을 위한 진정으로 신성한 공간입니다."
+    : lang === "nl"
+    ? "De Rekkhanoho-therapie en Bachbloesemtherapie bij therapeute Vikranti hebben mijn zenuwstelsel volledig hersteld na jaren van chronische stress. Een werkelijk bijzondere plek voor genezing, rust en emotionele vernieuwing."
+    : lang === "pl"
+    ? "Terapia Rekkhanoho i terapia kwiatami Bacha u terapeutki Vikranti całkowicie przywróciły równowagę mojego układu nerwowego po latach przewlekłego stresu. To naprawdę wyjątkowe miejsce, które sprzyja uzdrowieniu, spokojowi i odnowie emocjonalnej."
+    : lang === "pt"
+    ? "A terapia Rekkhanoho e a terapia floral de Bach com a terapeuta Vikranti restauraram completamente o equilíbrio do meu sistema nervoso após anos de stress crónico. Um espaço verdadeiramente especial para cura, paz e renovação emocional."
+    : lang === "ru"
+    ? "Терапия Рекканохо и терапия цветами Баха у терапевта Викранти помогли полностью восстановить баланс моей нервной системы после многих лет хронического стресса. Это поистине особенное место для исцеления, спокойствия и эмоционального обновления."
+    : lang === "th"
+    ? "การบำบัด Rekkhanoho และการบำบัดด้วยดอกไม้บาคกับนักบำบัด Vikranti ช่วยฟื้นฟูสมดุลของระบบประสาทของฉันอย่างสมบูรณ์ หลังจากเผชิญกับความเครียดเรื้อรังมาหลายปี เป็นสถานที่อันศักดิ์สิทธิ์อย่างแท้จริงสำหรับการเยียวยา ความสงบ และการฟื้นฟูจิตใจ"
+    : lang === "tr"
+    ? "Terapist Vikranti ile Rekkhanoho Terapisi ve Bach Çiçek Terapisi, yıllarca süren kronik stresin ardından sinir sistemimin dengesini tamamen yeniden kazanmama yardımcı oldu. Şifa, huzur ve duygusal yenilenme için gerçekten kutsal bir alan."
+    : lang === "vi"
+    ? "Liệu pháp Rekkhanoho và liệu pháp hoa Bach cùng chuyên gia trị liệu Vikranti đã giúp hệ thần kinh của tôi phục hồi hoàn toàn sau nhiều năm căng thẳng mãn tính. Đây thực sự là một không gian thiêng liêng dành cho sự chữa lành, bình an và đổi mới cảm xúc."
+    : lang === "zh"
+    ? "在治疗师 Vikranti 的帮助下，Rekkhanoho 疗法和巴赫花精疗法让我在经历多年慢性压力后，神经系统得到了全面恢复。这里是一个真正神圣的空间，带来疗愈、平静与情感上的焕新。"
+    : "Rekkhanoho Therapy and Bach Flower Therapy with therapist Vikranti completely restored my nervous system after years of chronic stress. A truly sacred space for healing, peace, and emotional renewal.",
+
       rating: 5,
       type: "therapy"
     },
@@ -265,18 +300,6 @@ export default function Home() {
       rating: 5,
       type: "export"
     },
-    {
-      name: "Heinrich Müller",
-      role: "Retreat Resident",
-      city: "Munich, Germany",
-      content: lang === "hi"
-        ? "वायनाड के वन विला में क्वार्ट्ज गायन ध्वनि तरंगों के सत्र ने मेरे शरीर को फिर से ऊर्जा से भर दिया। ईएमएफ विकिरण से मुक्त वातावरण अद्भुत था।"
-        : lang === "mr"
-        ? "वायनाडच्या जंगल विलामध्ये झालेल्या क्वार्ट्ज ध्वनी थेरपीच्या सत्राने शरीराला एक नवीन ऊर्जा दिली. विद्युत चुंबकीय गोंधळापासून मुक्त परिसर थक्क करणारा आहे."
-        : "The quartz sound healing attunements inside the Wayanad forest gardens felt like a biological reset. The absence of EMF noise was key.",
-      rating: 5,
-      type: "therapy"
-    }
   ];
 
   return (
