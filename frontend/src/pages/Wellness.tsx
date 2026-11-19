@@ -820,12 +820,10 @@ export default function Wellness() {
                   <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-therapy-500/5 rounded-full blur-3xl pointer-events-none" />
 
                   <div className="relative rounded-2xl overflow-hidden border border-therapy-500/30 w-[280px] sm:w-[320px] aspect-[4/5] shadow-2xl bg-white">
-                    <OptimizedImage
-                      src={aboutVikranti?.profileImage || IMAGES.therapy.founderPortrait}
-                      alt={aboutVikranti?.name || "Dr. Vikranti"}
-                      className="w-full h-full"
-                      imgClassName="filter brightness-95 saturation-95 transition-transform duration-700 group-hover:scale-105"
-                      sizes="(max-width: 640px) 280px, 320px"
+                    <img
+                      src="/images/wellness-practitioner.jpg"
+                      alt="Wellness Practitioner"
+                      className="w-full h-full object-cover"
                     />
                     
                     {/* Small aesthetic display corner accents inside */}
