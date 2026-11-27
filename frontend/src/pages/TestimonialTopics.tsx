@@ -233,7 +233,7 @@ export default function TestimonialTopics() {
         backgroundImage: "url('/images/testimonial-bg.png')",
       }}
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 py-12 sm:py-20">
+     <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-28 pb-12 sm:py-20">
 
         {/* Back */}
 

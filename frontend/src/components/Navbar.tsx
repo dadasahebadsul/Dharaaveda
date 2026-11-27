@@ -161,18 +161,18 @@ export default function Navbar() {
           <img
             src="/images/logo/Dharaaveda_Logo.png"
             alt="Dharaaveda Global Exim"
-            className="w-[58px] h-[58px] sm:w-[64px] sm:h-[64px] lg:w-[70px] lg:h-[70px] object-contain"
+            className="w-10 h-10 sm:w-[64px] sm:h-[64px] lg:w-[70px] lg:h-[70px] object-contain"
             decoding="async"
             fetchPriority="high"
           />
 
           {/* Brand Text */}
-          <div className="ml-3 flex flex-col justify-center">
-            <span className="text-[20px] sm:text-[22px] lg:text-[24px] tracking-[0.25em] font-light text-gray-900 whitespace-nowrap">
+          <div className="ml-2 sm:ml-3 flex flex-col justify-center">
+            <span className="text-[13px] sm:text-[22px] lg:text-[24px] tracking-[0.12em] sm:tracking-[0.25em] font-light text-gray-900 whitespace-nowrap">
               DHARA<span className="text-orange-500 font-semibold">AVEDA</span>
             </span>
 
-            <span className="mt-1 text-[7px] sm:text-[7.5px] lg:text-[8px] tracking-[0.28em] text-gray-500 uppercase whitespace-nowrap">
+            <span className="mt-0.5 sm:mt-1 text-[6px] sm:text-[7.5px] lg:text-[8px] tracking-[0.18em] sm:tracking-[0.28em] text-gray-500 uppercase whitespace-nowrap">
               GLOBAL EXIM
             </span>
           </div>
