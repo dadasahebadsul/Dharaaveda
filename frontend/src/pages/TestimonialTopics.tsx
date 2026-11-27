@@ -236,13 +236,7 @@ export default function TestimonialTopics() {
       <div className="max-w-7xl mx-auto px-6 sm:px-8 py-12 sm:py-20">
 
         {/* Back */}
-        <button
-          onClick={() => navigate("/wellness")}
-          className="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900 transition-colors mb-12"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          {t.backToWellness}
-        </button>
+
 
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-14">
